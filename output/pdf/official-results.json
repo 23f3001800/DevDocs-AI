@@ -1,0 +1,6957 @@
+{
+  "repository": {
+    "database_chunks": 248,
+    "retrieval/dense": {
+      "recall_at_k": 0.9565217391304348,
+      "precision_at_k": 0.19130434782608696,
+      "mrr": 0.8333333333333334,
+      "hit_rate": 0.9565217391304348,
+      "avg_latency_ms": 23.392716640028084,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "cookies.py",
+            "cookies.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "utils.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "exceptions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "auth.py",
+            "models.py",
+            "auth.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "status_codes.py",
+            "adapters.py",
+            "exceptions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "sessions.py",
+            "models.py",
+            "utils.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "_types.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "api.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "exceptions.py",
+            "sessions.py",
+            "utils.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "sessions.py",
+            "auth.py",
+            "auth.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "utils.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "utils.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "retrieval/bm25": {
+      "recall_at_k": 0.8695652173913043,
+      "precision_at_k": 0.17391304347826086,
+      "mrr": 0.6246376811594203,
+      "hit_rate": 0.8695652173913043,
+      "avg_latency_ms": 0.8905968000181019,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "utils.py",
+            "sessions.py",
+            "utils.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "models.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "api.py",
+            "sessions.py",
+            "models.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "utils.py",
+            "sessions.py",
+            "adapters.py",
+            "certs.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "exceptions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "utils.py",
+            "utils.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "api.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "models.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "help.py",
+            "_types.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "sessions.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "utils.py",
+            "utils.py",
+            "utils.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "api.py",
+            "utils.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "api.py",
+            "sessions.py",
+            "models.py",
+            "models.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "api.py",
+            "utils.py",
+            "sessions.py",
+            "utils.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "utils.py",
+            "adapters.py",
+            "utils.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "api.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "retrieval/hybrid": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.8108695652173913,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 5.027079040064564,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "cookies.py",
+            "utils.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "adapters.py",
+            "utils.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "_types.py",
+            "models.py",
+            "sessions.py",
+            "auth.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "exceptions.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "exceptions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "api.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "api.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "auth.py",
+            "auth.py",
+            "adapters.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "utils.py",
+            "sessions.py",
+            "auth.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "retrieval/rerank": {
+      "recall_at_k": 0.9130434782608695,
+      "precision_at_k": 0.1826086956521739,
+      "mrr": 0.827536231884058,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 3571.299067679974,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "utils.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "exceptions.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "adapters.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "models.py",
+            "status_codes.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "auth.py",
+            "sessions.py",
+            "utils.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py",
+            "structures.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/5/3": {
+      "recall_at_k": 0.8695652173913043,
+      "precision_at_k": 0.28985507246376807,
+      "mrr": 0.7971014492753623,
+      "hit_rate": 0.8695652173913043,
+      "avg_latency_ms": 830.9774524399654,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "api.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "auth.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "exceptions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "sessions.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/10/5": {
+      "recall_at_k": 0.9130434782608695,
+      "precision_at_k": 0.1826086956521739,
+      "mrr": 0.8297101449275361,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 2116.6183463999732,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "utils.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "auth.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "exceptions.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "adapters.py",
+            "cookies.py",
+            "exceptions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "auth.py",
+            "sessions.py",
+            "utils.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py",
+            "_types.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/5": {
+      "recall_at_k": 0.9130434782608695,
+      "precision_at_k": 0.1826086956521739,
+      "mrr": 0.827536231884058,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 3681.7630894000285,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "utils.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "exceptions.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "adapters.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "models.py",
+            "status_codes.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "auth.py",
+            "sessions.py",
+            "utils.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py",
+            "structures.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/40/5": {
+      "recall_at_k": 0.9130434782608695,
+      "precision_at_k": 0.1826086956521739,
+      "mrr": 0.8239130434782609,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 7083.158540959976,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "utils.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "exceptions.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "adapters.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py",
+            "models.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "models.py",
+            "status_codes.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "auth.py",
+            "sessions.py",
+            "utils.py",
+            "auth.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/8": {
+      "recall_at_k": 0.9565217391304348,
+      "precision_at_k": 0.11956521739130435,
+      "mrr": 0.8347826086956521,
+      "hit_rate": 0.9565217391304348,
+      "avg_latency_ms": 3947.1325764400353,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "utils.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py",
+            "structures.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "cookies.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "utils.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "api.py",
+            "sessions.py",
+            "exceptions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "models.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "utils.py",
+            "status_codes.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "hooks.py"
+          ],
+          "retrieved_ids": [
+            "hooks.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "_types.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "auth.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "auth.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "exceptions.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "exceptions.py",
+            "api.py",
+            "sessions.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "adapters.py",
+            "cookies.py",
+            "exceptions.py",
+            "adapters.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "cookies.py",
+            "sessions.py",
+            "api.py",
+            "api.py",
+            "sessions.py",
+            "models.py",
+            "utils.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.16666666666666666
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "api.py",
+            "models.py",
+            "models.py",
+            "models.py",
+            "api.py",
+            "utils.py",
+            "_types.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "sessions.py",
+            "sessions.py",
+            "utils.py",
+            "sessions.py",
+            "utils.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "models.py",
+            "sessions.py",
+            "utils.py",
+            "models.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "adapters.py"
+          ],
+          "retrieved_ids": [
+            "exceptions.py",
+            "utils.py",
+            "models.py",
+            "status_codes.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "auth.py"
+          ],
+          "retrieved_ids": [
+            "auth.py",
+            "auth.py",
+            "sessions.py",
+            "utils.py",
+            "auth.py",
+            "adapters.py",
+            "auth.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "utils.py"
+          ],
+          "retrieved_ids": [
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "sessions.py",
+            "adapters.py",
+            "sessions.py",
+            "auth.py",
+            "adapters.py"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "models.py"
+          ],
+          "retrieved_ids": [
+            "models.py",
+            "models.py",
+            "models.py",
+            "cookies.py",
+            "structures.py",
+            "cookies.py",
+            "_types.py",
+            "structures.py"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        }
+      ]
+    }
+  },
+  "pdf": {
+    "database_chunks": 423,
+    "retrieval/dense": {
+      "recall_at_k": 0.8913043478260869,
+      "precision_at_k": 0.2,
+      "mrr": 0.6623188405797101,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 4.911693439989904,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-36",
+            "page-103",
+            "page-110"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-104",
+            "page-103",
+            "page-105",
+            "page-20"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-89",
+            "page-19",
+            "page-103",
+            "page-20",
+            "page-20"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-73",
+            "page-125",
+            "page-103",
+            "page-19"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-99",
+            "page-22",
+            "page-29",
+            "page-99",
+            "page-29"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-24",
+            "page-98",
+            "page-66",
+            "page-101",
+            "page-35"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-88"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-97",
+            "page-34",
+            "page-35",
+            "page-98",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-34",
+            "page-34",
+            "page-99",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-92",
+            "page-101",
+            "page-99",
+            "page-100"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-98",
+            "page-99",
+            "page-23",
+            "page-99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-94",
+            "page-20",
+            "page-26",
+            "page-85"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-91",
+            "page-37",
+            "page-63",
+            "page-38"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-95",
+            "page-12",
+            "page-95",
+            "page-49",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-95",
+            "page-16",
+            "page-95",
+            "page-19",
+            "page-16"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-13",
+            "page-5",
+            "page-90",
+            "page-92"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-25",
+            "page-14",
+            "page-15"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-81",
+            "page-18",
+            "page-18",
+            "page-80",
+            "page-90"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-81",
+            "page-18",
+            "page-81",
+            "page-108"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-98",
+            "page-88",
+            "page-60",
+            "page-36"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-37",
+            "page-68",
+            "page-37",
+            "page-27"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-101",
+            "page-101",
+            "page-92",
+            "page-13",
+            "page-29"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-94",
+            "page-28",
+            "page-94",
+            "page-95",
+            "page-27"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        }
+      ]
+    },
+    "retrieval/bm25": {
+      "recall_at_k": 0.5869565217391305,
+      "precision_at_k": 0.13043478260869565,
+      "mrr": 0.5014492753623189,
+      "hit_rate": 0.6521739130434783,
+      "avg_latency_ms": 1.007185240068793,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-15",
+            "page-22",
+            "page-90",
+            "page-86"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-23",
+            "page-34",
+            "page-17"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-19",
+            "page-67",
+            "page-70",
+            "page-19"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-113",
+            "page-21",
+            "page-33"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-29",
+            "page-93",
+            "page-99",
+            "page-97"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-98",
+            "page-100",
+            "page-60",
+            "page-62",
+            "page-67"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-15",
+            "page-66",
+            "page-36",
+            "page-68",
+            "page-24"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-28",
+            "page-42",
+            "page-42",
+            "page-70"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-90",
+            "page-34",
+            "page-15",
+            "page-53",
+            "page-35"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-43",
+            "page-22",
+            "page-22",
+            "page-12"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-42",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-70",
+            "page-21",
+            "page-26"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-65",
+            "page-35",
+            "page-70",
+            "page-67"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-108",
+            "page-43",
+            "page-95",
+            "page-66",
+            "page-46"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-88",
+            "page-16",
+            "page-50",
+            "page-58",
+            "page-10"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-70",
+            "page-25",
+            "page-21",
+            "page-98"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-70",
+            "page-25",
+            "page-93",
+            "page-14"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-74",
+            "page-70",
+            "page-33",
+            "page-10",
+            "page-81"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-70",
+            "page-65",
+            "page-94",
+            "page-66",
+            "page-18"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-98",
+            "page-61",
+            "page-100",
+            "page-36",
+            "page-98"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-37",
+            "page-102",
+            "page-7",
+            "page-38"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-91",
+            "page-13",
+            "page-59",
+            "page-67",
+            "page-100"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-42",
+            "page-28",
+            "page-12",
+            "page-95",
+            "page-77"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        }
+      ]
+    },
+    "retrieval/hybrid": {
+      "recall_at_k": 0.7391304347826086,
+      "precision_at_k": 0.16521739130434784,
+      "mrr": 0.6847826086956522,
+      "hit_rate": 0.782608695652174,
+      "avg_latency_ms": 4.951030040083424,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-91",
+            "page-15",
+            "page-36"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-102",
+            "page-21",
+            "page-20",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-20",
+            "page-103",
+            "page-20",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-20",
+            "page-21",
+            "page-73",
+            "page-21"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-99",
+            "page-29",
+            "page-97",
+            "page-86"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-98",
+            "page-24",
+            "page-100",
+            "page-62",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-24",
+            "page-66",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-97",
+            "page-34",
+            "page-35",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-89",
+            "page-97",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-100",
+            "page-43",
+            "page-41"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-100",
+            "page-72"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-20",
+            "page-70"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-21",
+            "page-27",
+            "page-99",
+            "page-91"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-95",
+            "page-12",
+            "page-108",
+            "page-43",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-88",
+            "page-95",
+            "page-19",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-10",
+            "page-5",
+            "page-85",
+            "page-92"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-93",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-81",
+            "page-74",
+            "page-31",
+            "page-18",
+            "page-70"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-94",
+            "page-66"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-60",
+            "page-36",
+            "page-62"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-37",
+            "page-37",
+            "page-102",
+            "page-70"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-13",
+            "page-101",
+            "page-100",
+            "page-48",
+            "page-91"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-95",
+            "page-94",
+            "page-12",
+            "page-94"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "retrieval/rerank": {
+      "recall_at_k": 0.8695652173913043,
+      "precision_at_k": 0.19130434782608696,
+      "mrr": 0.8347826086956521,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 2026.6533920400072,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-89",
+            "page-36"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20",
+            "page-108",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-21",
+            "page-19",
+            "page-20",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-20",
+            "page-91"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29",
+            "page-101",
+            "page-99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67",
+            "page-60",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-66",
+            "page-86"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98",
+            "page-35",
+            "page-97"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-93",
+            "page-99",
+            "page-100"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-89",
+            "page-100"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-90"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-99",
+            "page-91",
+            "page-21",
+            "page-63"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66",
+            "page-95",
+            "page-50"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-109",
+            "page-68",
+            "page-108"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-10",
+            "page-90",
+            "page-92",
+            "page-85",
+            "page-11"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-64",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-86",
+            "page-74",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-36",
+            "page-60",
+            "page-43",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-101",
+            "page-37",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-29",
+            "page-13",
+            "page-101",
+            "page-67",
+            "page-91"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-24",
+            "page-77",
+            "page-12"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/5/3": {
+      "recall_at_k": 0.7391304347826086,
+      "precision_at_k": 0.2753623188405797,
+      "mrr": 0.7391304347826086,
+      "hit_rate": 0.782608695652174,
+      "avg_latency_ms": 484.6340116400097,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-19",
+            "page-20"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-21"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-66"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-92",
+            "page-93",
+            "page-100"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-91",
+            "page-63"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-90",
+            "page-20",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-74",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-60",
+            "page-98"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-37"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-13",
+            "page-101",
+            "page-67"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-77"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/10/5": {
+      "recall_at_k": 0.782608695652174,
+      "precision_at_k": 0.17391304347826086,
+      "mrr": 0.782608695652174,
+      "hit_rate": 0.8260869565217391,
+      "avg_latency_ms": 947.5926899999649,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-36",
+            "page-20"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20",
+            "page-34",
+            "page-23"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-21",
+            "page-19",
+            "page-20",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-91",
+            "page-89"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29",
+            "page-99",
+            "page-91"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67",
+            "page-60",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-66",
+            "page-88"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98",
+            "page-35",
+            "page-97"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-93",
+            "page-100",
+            "page-101"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-89",
+            "page-100"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-94"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-99",
+            "page-91",
+            "page-21",
+            "page-63"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66",
+            "page-95",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-109",
+            "page-68",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-10",
+            "page-90",
+            "page-92",
+            "page-85",
+            "page-20"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-64",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-86",
+            "page-74",
+            "page-81",
+            "page-18"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-36",
+            "page-60",
+            "page-43",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-37",
+            "page-67",
+            "page-27"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-13",
+            "page-101",
+            "page-67",
+            "page-91",
+            "page-109"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-24",
+            "page-77",
+            "page-95"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/5": {
+      "recall_at_k": 0.8695652173913043,
+      "precision_at_k": 0.19130434782608696,
+      "mrr": 0.8347826086956521,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 1810.3567066000508,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-89",
+            "page-36"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20",
+            "page-108",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-21",
+            "page-19",
+            "page-20",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-20",
+            "page-91"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29",
+            "page-101",
+            "page-99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67",
+            "page-60",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-66",
+            "page-86"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98",
+            "page-35",
+            "page-97"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-93",
+            "page-99",
+            "page-100"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-89",
+            "page-100"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-90"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-99",
+            "page-91",
+            "page-21",
+            "page-63"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66",
+            "page-95",
+            "page-50"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-109",
+            "page-68",
+            "page-108"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-10",
+            "page-90",
+            "page-92",
+            "page-85",
+            "page-11"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-64",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-86",
+            "page-74",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-36",
+            "page-60",
+            "page-43",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-101",
+            "page-37",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-29",
+            "page-13",
+            "page-101",
+            "page-67",
+            "page-91"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-24",
+            "page-77",
+            "page-12"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/40/5": {
+      "recall_at_k": 0.8695652173913043,
+      "precision_at_k": 0.19130434782608696,
+      "mrr": 0.8347826086956521,
+      "hit_rate": 0.9130434782608695,
+      "avg_latency_ms": 3347.1118797200324,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-34",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20",
+            "page-108",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-21",
+            "page-19",
+            "page-20",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-36",
+            "page-34"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29",
+            "page-29",
+            "page-101"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67",
+            "page-60",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-66",
+            "page-86"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98",
+            "page-35",
+            "page-97"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-93",
+            "page-99",
+            "page-100"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-89",
+            "page-100"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-73",
+            "page-26"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-99",
+            "page-91",
+            "page-21",
+            "page-63"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66",
+            "page-95",
+            "page-60"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-109",
+            "page-68",
+            "page-62"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-10",
+            "page-90",
+            "page-92",
+            "page-85",
+            "page-11"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-64",
+            "page-25"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-86",
+            "page-74",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-57",
+            "page-81"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-36",
+            "page-60",
+            "page-43",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-101",
+            "page-37",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-29",
+            "page-13",
+            "page-101",
+            "page-67",
+            "page-91"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-24",
+            "page-77",
+            "page-12"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/8": {
+      "recall_at_k": 0.9347826086956522,
+      "precision_at_k": 0.13043478260869565,
+      "mrr": 0.8402173913043478,
+      "hit_rate": 0.9565217391304348,
+      "avg_latency_ms": 1884.1136633599672,
+      "cases": 25,
+      "retrieval_cases": 23,
+      "unanswerable_cases": 2,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-89",
+            "page-36",
+            "page-91",
+            "page-108",
+            "page-103"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-02",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-21",
+            "page-20",
+            "page-108",
+            "page-34",
+            "page-11",
+            "page-23",
+            "page-98"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-03",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-21",
+            "page-19",
+            "page-20",
+            "page-103",
+            "page-19",
+            "page-123",
+            "page-67"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-20",
+            "page-91",
+            "page-89",
+            "page-21",
+            "page-124"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-05",
+          "relevant_ids": [
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-22",
+            "page-93",
+            "page-29",
+            "page-101",
+            "page-99",
+            "page-57",
+            "page-22",
+            "page-91"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-06",
+          "relevant_ids": [
+            "page-24"
+          ],
+          "retrieved_ids": [
+            "page-62",
+            "page-24",
+            "page-67",
+            "page-60",
+            "page-98",
+            "page-98",
+            "page-100",
+            "page-19"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-07",
+          "relevant_ids": [
+            "page-36"
+          ],
+          "retrieved_ids": [
+            "page-36",
+            "page-36",
+            "page-36",
+            "page-66",
+            "page-86",
+            "page-88",
+            "page-97",
+            "page-101"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-08",
+          "relevant_ids": [
+            "page-35"
+          ],
+          "retrieved_ids": [
+            "page-35",
+            "page-98",
+            "page-98",
+            "page-35",
+            "page-97",
+            "page-34",
+            "page-34",
+            "page-35"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89",
+            "page-34",
+            "page-98",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-10",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-93",
+            "page-92",
+            "page-93",
+            "page-99",
+            "page-100",
+            "page-101",
+            "page-86",
+            "page-97"
+          ],
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "REQ-11",
+          "relevant_ids": [
+            "page-23"
+          ],
+          "retrieved_ids": [
+            "page-23",
+            "page-99",
+            "page-23",
+            "page-89",
+            "page-100",
+            "page-23",
+            "page-22",
+            "page-72"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-12",
+          "relevant_ids": [
+            "page-26"
+          ],
+          "retrieved_ids": [
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-26",
+            "page-90",
+            "page-94",
+            "page-76",
+            "page-108"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-13",
+          "relevant_ids": [
+            "page-27",
+            "page-38"
+          ],
+          "retrieved_ids": [
+            "page-27",
+            "page-99",
+            "page-91",
+            "page-21",
+            "page-63",
+            "page-38",
+            "page-13",
+            "page-68"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-14",
+          "relevant_ids": [
+            "page-12"
+          ],
+          "retrieved_ids": [
+            "page-12",
+            "page-108",
+            "page-66",
+            "page-95",
+            "page-50",
+            "page-95",
+            "page-88",
+            "page-12"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-15",
+          "relevant_ids": [
+            "page-16",
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-16",
+            "page-19",
+            "page-109",
+            "page-68",
+            "page-108",
+            "page-95",
+            "page-16",
+            "page-82"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-16",
+          "relevant_ids": [
+            "page-11"
+          ],
+          "retrieved_ids": [
+            "page-10",
+            "page-90",
+            "page-92",
+            "page-85",
+            "page-11",
+            "page-20",
+            "page-89",
+            "page-17"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.2
+        },
+        {
+          "case_id": "REQ-17",
+          "relevant_ids": [
+            "page-15"
+          ],
+          "retrieved_ids": [
+            "page-85",
+            "page-25",
+            "page-14",
+            "page-64",
+            "page-25",
+            "page-93",
+            "page-83",
+            "page-15"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.125
+        },
+        {
+          "case_id": "REQ-18",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-86",
+            "page-74",
+            "page-57",
+            "page-81",
+            "page-18",
+            "page-91",
+            "page-63"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-19",
+          "relevant_ids": [
+            "page-18"
+          ],
+          "retrieved_ids": [
+            "page-18",
+            "page-18",
+            "page-66",
+            "page-57",
+            "page-81",
+            "page-81",
+            "page-60",
+            "page-108"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-20",
+          "relevant_ids": [
+            "page-19"
+          ],
+          "retrieved_ids": [
+            "page-19",
+            "page-36",
+            "page-60",
+            "page-43",
+            "page-98",
+            "page-36",
+            "page-60",
+            "page-62"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-21",
+          "relevant_ids": [
+            "page-37"
+          ],
+          "retrieved_ids": [
+            "page-102",
+            "page-37",
+            "page-101",
+            "page-37",
+            "page-67",
+            "page-27",
+            "page-85",
+            "page-37"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "REQ-22",
+          "relevant_ids": [
+            "page-29"
+          ],
+          "retrieved_ids": [
+            "page-29",
+            "page-13",
+            "page-101",
+            "page-67",
+            "page-91",
+            "page-109",
+            "page-100",
+            "page-48"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-23",
+          "relevant_ids": [
+            "page-28"
+          ],
+          "retrieved_ids": [
+            "page-28",
+            "page-27",
+            "page-24",
+            "page-77",
+            "page-12",
+            "page-95",
+            "page-25",
+            "page-34"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        }
+      ]
+    }
+  }
+}

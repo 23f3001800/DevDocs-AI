@@ -137,6 +137,7 @@ def run(
     retrieval_cases = 0
     ragas_records = {"question": [], "contexts": [], "answer": [], "ground_truth": []}
     case_results = []
+    generation_results = []
 
     for case in cases:
         started = time.perf_counter()
@@ -197,6 +198,16 @@ def run(
             answerability.append(float(response.has_answer == expected_answer))
             failures += int(expected_answer and not response.has_answer)
             hallucinations += int(not expected_answer and response.has_answer)
+            if include_case_results:
+                generation_results.append({
+                    "case_id": case["case_id"],
+                    "question": case["question"],
+                    "answer": response.answer,
+                    "sources": response.sources,
+                    "has_answer": response.has_answer,
+                    "expected_answer": expected_answer,
+                    "ground_truth_answer": case["ground_truth_answer"],
+                })
         latencies.append((time.perf_counter() - started) * 1000)
 
     scores = {**retrieval, **answer_scores}
@@ -213,6 +224,8 @@ def run(
         results.update(run_ragas(ragas_records))
     if include_case_results:
         results["case_results"] = case_results
+        if generation_results:
+            results["generation_results"] = generation_results
     return results
 
 

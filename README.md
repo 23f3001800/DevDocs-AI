@@ -59,26 +59,54 @@ Gemini is the only LLM provider. Without a server key the app falls back to a mo
 
 ### Independent open-source benchmark
 
-The Requests repository at revision `3c7baaa05ab4aa49cc819ce3a819d260de19c157` is evaluated separately from a generated 36-page Requests technical-reference PDF. The code corpus has 767 chunks at 400/0, 783 at 400/80, 484 at 600/60, and 227 at 1200/120. The PDF corpus has 187, 214, 132, and 74 chunks respectively. Questions and raw per-case rankings are stored under `output/pdf/` and in `evals/requests_benchmark.py`.
+The Requests repository at revision `3c7baaa05ab4aa49cc819ce3a819d260de19c157` is evaluated separately from the official 125-page Requests 2.34.2 documentation PDF downloaded from Read the Docs. Application chunking and isolated Chroma collections contain 248 code chunks and 423 PDF chunks. Code uses the configured 1200/100 character settings, and PDF text uses 600/60. Questions and reference answers remain in evaluation files. The PDF, extracted text, checksum, and raw rankings are saved under `output/pdf/`.
 
 | Corpus / strategy | Chunk / overlap | Recall@5 | MRR | Local retrieval ms |
 |---|---:|---:|---:|---:|
-| Requests code / Dense | 600 / 60 | 0.957 | 0.779 | 25 |
-| Requests code / BM25 | 600 / 60 | 0.870 | 0.528 | 35 |
-| Requests code / Hybrid | 600 / 60 | 1.000 | 0.753 | 35 |
-| Requests code / Reranking | 600 / 60 | 0.870 | 0.699 | 2722 |
-| Requests PDF / Dense | 600 / 60 | 1.000 | 0.928 | 17 |
-| Requests PDF / BM25 | 600 / 60 | 1.000 | 0.862 | 14 |
-| Requests PDF / Hybrid | 600 / 60 | 1.000 | 0.851 | 18 |
-| Requests PDF / Reranking | 600 / 60 | 1.000 | 0.783 | 470 |
+| Requests code / Dense | 1200 / 100 | 0.957 | 0.833 | 23 |
+| Requests code / BM25 | 1200 / 100 | 0.870 | 0.625 | 1 |
+| Requests code / Hybrid | 1200 / 100 | 1.000 | 0.811 | 5 |
+| Requests code / Reranking | 1200 / 100 | 0.913 | 0.828 | 3571 |
+| Official PDF / Dense | 600 / 60 | 0.891 | 0.662 | 5 |
+| Official PDF / BM25 | 600 / 60 | 0.587 | 0.501 | 1 |
+| Official PDF / Hybrid | 600 / 60 | 0.739 | 0.685 | 5 |
+| Official PDF / Reranking | 600 / 60 | 0.870 | 0.835 | 2027 |
 
-These 25-case results average retrieval quality over 23 answerable cases. Two absent-answer questions are retained separately. Labels identify source files. With one expected file per question, Recall@5 equals Hit Rate@5, and unique-document Precision@5 equals Recall@5 divided by five. Repeated values follow directly from those definitions. MRR and the saved per-question rankings expose ordering differences. Evidence-span accuracy and generated-answer correctness require additional labels and generation runs. PDF labels cover only three documentation files, so source-file recall saturates easily.
+These 25-case results average retrieval quality over 23 answerable cases. Two absent-answer questions are retained separately. Code labels identify source files. Official PDF labels identify physical evidence pages, including multiple pages where required. Code Recall@5 equals Hit Rate@5 because each answerable code question has one labeled file. Code unique-document Precision@5 consequently equals Recall@5 divided by five. Per-question rankings and MRR distinguish ordering differences.
 
-The in-memory runner uses cosine search and generic character splitting. Its BM25 timing currently includes query embedding work. Timing values are single-pass local CPU measurements. The new external benchmark supersedes production recommendations inferred from the small historical fixture below.
+### External Generation Quality
 
-Reproduce with a checkout of the pinned Requests revision using `python -m evals.requests_benchmark /path/to/requests output/pdf`. The PDF contains attributed Requests documentation. Evaluation questions are held in separate files.
+| Corpus | Keyword coverage | Citation presence | Answerability | False abstentions | Unsupported answers | Run status |
+|---|---|---|---|---|---|---|
+| Requests code, four strategies | Pending | Pending | Pending | Pending | Pending | Generation interrupted by provider failure |
+| Official Requests PDF, four strategies | Pending | Pending | Pending | Pending | Pending | Awaiting successful provider run |
 
-All retrieval numbers below are **real, measured values** from an isolated 13-document fixture and the robust 25-question golden set (23 answerable, two intentionally unanswerable). The 20-question core set is also retained for regression comparison. The fixture excludes its test matrix and answer-key pages to prevent evaluation leakage.
+Gemini returned HTTP 503 for high demand. The OpenRouter fallback returned HTTP 402 for insufficient credits. No complete generation scores were recorded. Citation presence measures returned source availability. Claim-level citation correctness requires further assessment.
+
+### External Candidate and Context Ablation
+
+Candidate K is the depth of each retrieval branch before union and reranking. Measurements use the application cross-encoder and Chroma retrieval path.
+
+| Corpus | Candidate K | Final K | Recall@K | Precision@K | MRR | Local ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Requests code | 5 | 3 | 0.870 | 0.290 | 0.797 | 831 |
+| Requests code | 10 | 5 | 0.913 | 0.183 | 0.830 | 2117 |
+| Requests code | 20 | 5 | 0.913 | 0.183 | 0.828 | 3682 |
+| Requests code | 40 | 5 | 0.913 | 0.183 | 0.824 | 7083 |
+| Requests code | 20 | 8 | 0.957 | 0.120 | 0.835 | 3947 |
+| Official PDF | 5 | 3 | 0.739 | 0.275 | 0.739 | 485 |
+| Official PDF | 10 | 5 | 0.783 | 0.174 | 0.783 | 948 |
+| Official PDF | 20 | 5 | 0.870 | 0.191 | 0.835 | 1810 |
+| Official PDF | 40 | 5 | 0.870 | 0.191 | 0.835 | 3347 |
+| Official PDF | 20 | 8 | 0.935 | 0.130 | 0.840 | 1884 |
+
+Depths 20 and 40 share recall despite different candidate sets. MRR changes for code, while PDF's top evidence-page ordering remains stable. Local latency increases substantially with additional reranked candidates. Latencies are single-pass CPU measurements, with application embedding caching enabled. Historical in-memory chunk sweeps remain in `results.json` and refer to the earlier generated PDF. They must be kept distinct from `official-results.json`.
+
+Reproduce database-backed retrieval with `python -m evals.requests_remaining /path/to/requests output/pdf --retrieval-only`. Configure real provider credentials and omit `--retrieval-only` to attempt generation. Pin the official PDF using `official-manifest.json`. Extracted PDF text is loaded page by page with pypdf, then passed through application chunking and vector persistence. The external tables supersede recommendations inferred from the historical synthetic fixture below.
+
+### Historical synthetic fixture
+
+The following historical numbers use an isolated 13-document fixture and 25 questions (23 answerable, two intentionally unanswerable). The 20-question core set is also retained for regression comparison. The fixture excludes its test matrix and answer-key pages to prevent evaluation leakage.
 
 Run the evaluation yourself:
 ```bash
