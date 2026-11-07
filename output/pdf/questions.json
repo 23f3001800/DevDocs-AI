@@ -1,0 +1,448 @@
+{
+  "repository": [
+    {
+      "case_id": "REQ-01",
+      "question": "How does a Session merge request dictionaries with its defaults?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-02",
+      "question": "How can one omit a session-level dictionary key for a single call?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-03",
+      "question": "How are cookies carried across calls on one session?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-04",
+      "question": "How do I prepare a request while keeping session defaults?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-05",
+      "question": "How can a prepared request use environment certificate and proxy settings?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-06",
+      "question": "When can a streamed connection return to the pool?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-07",
+      "question": "How do I provide separate connection and read timeouts?",
+      "ground_truth_doc_ids": [
+        "adapters.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-08",
+      "question": "How do I configure automatic retries through an HTTP adapter?",
+      "ground_truth_doc_ids": [
+        "adapters.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-09",
+      "question": "How does mounting an adapter choose a URL prefix?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-10",
+      "question": "What does disabling TLS verification do?",
+      "ground_truth_doc_ids": [
+        "adapters.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-11",
+      "question": "How do I specify a client certificate and private key?",
+      "ground_truth_doc_ids": [
+        "adapters.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-12",
+      "question": "How do response hooks receive and replace a response?",
+      "ground_truth_doc_ids": [
+        "hooks.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-13",
+      "question": "How can a custom authentication implementation modify a prepared request?",
+      "ground_truth_doc_ids": [
+        "auth.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-14",
+      "question": "What happens when JSON decoding fails on an empty response?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-15",
+      "question": "How can I raise an exception for an unsuccessful HTTP status?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-16",
+      "question": "How do I send repeated values for a query parameter?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-17",
+      "question": "How can a multipart upload include a filename and content type?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-18",
+      "question": "How do I disable following redirects for a GET?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-19",
+      "question": "How can I inspect the redirect history?",
+      "ground_truth_doc_ids": [
+        "sessions.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-20",
+      "question": "What happens when a network connection cannot be established?",
+      "ground_truth_doc_ids": [
+        "adapters.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-21",
+      "question": "How does Digest authentication retry a challenged request?",
+      "ground_truth_doc_ids": [
+        "auth.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-22",
+      "question": "How are proxy credentials supplied in a proxy URL?",
+      "ground_truth_doc_ids": [
+        "utils.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-23",
+      "question": "Why should streamed line iteration use a single iterator?",
+      "ground_truth_doc_ids": [
+        "models.py"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-24",
+      "question": "Which built-in setting automatically retries a request exactly every 17 seconds forever?",
+      "ground_truth_doc_ids": [],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-25",
+      "question": "Which Requests function guarantees exactly-once delivery of payments?",
+      "ground_truth_doc_ids": [],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    }
+  ],
+  "pdf": [
+    {
+      "case_id": "REQ-01",
+      "question": "How does a Session merge request dictionaries with its defaults?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-02",
+      "question": "How can one omit a session-level dictionary key for a single call?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-03",
+      "question": "How are cookies carried across calls on one session?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-04",
+      "question": "How do I prepare a request while keeping session defaults?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-05",
+      "question": "How can a prepared request use environment certificate and proxy settings?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-06",
+      "question": "When can a streamed connection return to the pool?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-07",
+      "question": "How do I provide separate connection and read timeouts?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-08",
+      "question": "How do I configure automatic retries through an HTTP adapter?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-09",
+      "question": "How does mounting an adapter choose a URL prefix?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-10",
+      "question": "What does disabling TLS verification do?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-11",
+      "question": "How do I specify a client certificate and private key?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-12",
+      "question": "How do response hooks receive and replace a response?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-13",
+      "question": "How can a custom authentication implementation modify a prepared request?",
+      "ground_truth_doc_ids": [
+        "authentication.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-14",
+      "question": "What happens when JSON decoding fails on an empty response?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-15",
+      "question": "How can I raise an exception for an unsuccessful HTTP status?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-16",
+      "question": "How do I send repeated values for a query parameter?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-17",
+      "question": "How can a multipart upload include a filename and content type?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-18",
+      "question": "How do I disable following redirects for a GET?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-19",
+      "question": "How can I inspect the redirect history?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-20",
+      "question": "What happens when a network connection cannot be established?",
+      "ground_truth_doc_ids": [
+        "quickstart.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-21",
+      "question": "How does Digest authentication retry a challenged request?",
+      "ground_truth_doc_ids": [
+        "authentication.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-22",
+      "question": "How are proxy credentials supplied in a proxy URL?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-23",
+      "question": "Why should streamed line iteration use a single iterator?",
+      "ground_truth_doc_ids": [
+        "advanced.rst"
+      ],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-24",
+      "question": "Which built-in setting automatically retries a request exactly every 17 seconds forever?",
+      "ground_truth_doc_ids": [],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    },
+    {
+      "case_id": "REQ-25",
+      "question": "Which Requests function guarantees exactly-once delivery of payments?",
+      "ground_truth_doc_ids": [],
+      "ground_truth_answer": "",
+      "label_granularity": "source_file"
+    }
+  ]
+}

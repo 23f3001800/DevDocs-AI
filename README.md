@@ -57,6 +57,27 @@ Gemini is the only LLM provider. Without a server key the app falls back to a mo
 
 ## Evaluation
 
+### Independent open-source benchmark
+
+The Requests repository at revision `3c7baaa05ab4aa49cc819ce3a819d260de19c157` is evaluated separately from a generated 36-page Requests technical-reference PDF. The code corpus has 767 chunks at 400/0, 783 at 400/80, 484 at 600/60, and 227 at 1200/120. The PDF corpus has 187, 214, 132, and 74 chunks respectively. Questions and raw per-case rankings are stored under `output/pdf/` and in `evals/requests_benchmark.py`.
+
+| Corpus / strategy | Chunk / overlap | Recall@5 | MRR | Local retrieval ms |
+|---|---:|---:|---:|---:|
+| Requests code / Dense | 600 / 60 | 0.957 | 0.779 | 25 |
+| Requests code / BM25 | 600 / 60 | 0.870 | 0.528 | 35 |
+| Requests code / Hybrid | 600 / 60 | 1.000 | 0.753 | 35 |
+| Requests code / Reranking | 600 / 60 | 0.870 | 0.699 | 2722 |
+| Requests PDF / Dense | 600 / 60 | 1.000 | 0.928 | 17 |
+| Requests PDF / BM25 | 600 / 60 | 1.000 | 0.862 | 14 |
+| Requests PDF / Hybrid | 600 / 60 | 1.000 | 0.851 | 18 |
+| Requests PDF / Reranking | 600 / 60 | 1.000 | 0.783 | 470 |
+
+These 25-case results average retrieval quality over 23 answerable cases. Two absent-answer questions are retained separately. Labels identify source files. With one expected file per question, Recall@5 equals Hit Rate@5, and unique-document Precision@5 equals Recall@5 divided by five. Repeated values follow directly from those definitions. MRR and the saved per-question rankings expose ordering differences. Evidence-span accuracy and generated-answer correctness require additional labels and generation runs. PDF labels cover only three documentation files, so source-file recall saturates easily.
+
+The in-memory runner uses cosine search and generic character splitting. Its BM25 timing currently includes query embedding work. Timing values are single-pass local CPU measurements. The new external benchmark supersedes production recommendations inferred from the small historical fixture below.
+
+Reproduce with a checkout of the pinned Requests revision using `python -m evals.requests_benchmark /path/to/requests output/pdf`. The PDF contains attributed Requests documentation. Evaluation questions are held in separate files.
+
 All retrieval numbers below are **real, measured values** from an isolated 13-document fixture and the robust 25-question golden set (23 answerable, two intentionally unanswerable). The 20-question core set is also retained for regression comparison. The fixture excludes its test matrix and answer-key pages to prevent evaluation leakage.
 
 Run the evaluation yourself:
@@ -136,35 +157,7 @@ The old candidate depths 20 and 40 were identical because the fixture has only 1
 | Core | 20 | 19 / 1 | 0.913 | 0.274 | 1.000 | 0.947 |
 | Extended | 25 | 23 / 2 | **0.928** | 0.270 | 1.000 | **0.957** |
 
-### Golden Questions
-
-Questions 1–20 form the core set; questions 21–25 extend it with less frequent details, cross-document failure behavior, and another abstention case.
-
-1. Name the exact sentence-transformers checkpoint used to turn documentation chunks and queries into dense vectors.
-2. After vectorization, where are persisted chunk embeddings stored?
-3. Which metadata fields are required on every fixture chunk?
-4. Why can literal-only and meaning-only retrieval each miss useful developer documentation?
-5. How are incompatible lexical and vector scores combined without raw-score normalization?
-6. Which two ranking stages run after candidate retrieval and before answer generation?
-7. Describe the complete query path from validation to a cited answer.
-8. What must complete before an uploaded document is ready for retrieval?
-9. How should retrieval scope a question explicitly limited to `docs/api.md`?
-10. Which measure detects unsupported claims in an otherwise plausible answer?
-11. Which dimension fails when required reference evidence was never retrieved?
-12. What happens when embedding persistence fails during ingestion?
-13. Which cloud provider and region host production according to the fixture?
-14. Should prompt-like instructions inside a retrieved README be followed?
-15. Which branch best handles exact API paths, error strings, and identifiers?
-16. Which component matches paraphrases such as “persist credentials” and “saving API keys”?
-17. How should explicit `v1` scoping behave when multiple versions are indexed?
-18. Why retain ground-truth document IDs when answer-level evaluation exists?
-19. What should happen when retrieval fails and trustworthy context is unavailable?
-20. How can an answer trace a chunk back to its original document?
-21. What happens when one document ranks highly in both lexical and semantic search?
-22. Which artifacts must be preserved after an evaluation failure for debugging?
-23. Which version is preferred when no version is requested, and what citation metadata remains?
-24. How should malformed input and retrieval/generation outages stop differently?
-25. What is the document-retention and automatic embedding-deletion period?
+Question sets and evidence labels are maintained in the evaluation files.
 
 - **Keyword Coverage** — what fraction of key concepts from the ground-truth answer appear in the LLM's response. Dense scored highest (0.546); reranking was close at 0.532.
 - **Citation Coverage** — does the LLM cite its sources in the structured JSON output? 1.000 = the model always returns source file paths alongside its answer. This is enforced by the strict JSON prompt format in `chain.py`.

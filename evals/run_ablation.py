@@ -84,9 +84,7 @@ class InMemoryHybridRetriever:
                 self.chunks.append(
                     {
                         "id": f"{doc_id}:{index}",
-                        # Keep doc_id in-band because the standard evaluator
-                        # maps retrieved chunks back to ground-truth IDs.
-                        "content": f"{doc_id}\n{chunk}",
+                        "content": chunk,
                         "metadata": {"doc_id": doc_id, "file_path": source_path},
                     }
                 )
