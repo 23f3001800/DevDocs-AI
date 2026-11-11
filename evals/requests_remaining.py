@@ -51,6 +51,10 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--force", action="store_true", help="Recompute existing result keys")
+    parser.add_argument("--case-id", action="append", help="Focus on selected cases")
+    parser.add_argument("--depth-only", action="store_true")
+    parser.add_argument("--results-file", default="official-results.json")
     args = parser.parse_args()
     if args.env_file:
         from dotenv import load_dotenv
@@ -66,14 +70,16 @@ def main():
     source = args.repository / "src" / "requests"
     code = [(p.name, str(p.relative_to(args.repository)), p.read_text())
             for p in sorted(source.glob("*.py"))]
+    if not code:
+        raise ValueError(f"No Python source files found in {source}")
     pdf = []
     for index, page in enumerate(PdfReader(args.output / "requests-official.pdf").pages):
         text = page.extract_text() or ""
         pdf.append((f"page-{index + 1}", f"requests-official.pdf#page={index + 1}", text))
     (args.output / "requests-official.txt").write_text(
         "\n\n".join(f"PAGE {i + 1}\n{item[2]}" for i, item in enumerate(pdf)))
-    path = args.output / "official-results.json"
-    results = json.loads(path.read_text()) if path.exists() else {}
+    path = args.output / args.results_file
+    results = json.loads(path.read_text()) if path.exists() and not args.force else {}
     for track, corpus, label in (("repository", code, 1), ("pdf", pdf, 2)):
         cases = [{"case_id": f"REQ-{index + 1:02}", "question": item[0],
                   "ground_truth_doc_ids": [item[label]] if item[label] else [],
@@ -84,6 +90,8 @@ def main():
                 case["ground_truth_doc_ids"] = [f"page-{page}" for page in PDF_PAGES[index]]
             cases[20]["question"] = "How do I enable HTTP Digest authentication in Requests?"
             cases[20]["ground_truth_answer"] = "Pass HTTPDigestAuth(username, password) as the auth argument."
+        if args.case_id:
+            cases = [case for case in cases if case["case_id"] in args.case_id]
         results.setdefault(track, {})
         from langchain_core.documents import Document
 
@@ -107,6 +115,8 @@ def main():
         strategies = {"dense": _DenseOnlyRetriever(), "bm25": _BM25OnlyRetriever(),
                       "hybrid": _HybridNoRerankRetriever(), "rerank": HybridRetriever()}
         for mode, retriever in strategies.items():
+            if args.depth_only:
+                continue
             retrieval_key = f"retrieval/{mode}"
             if retrieval_key not in results[track]:
                 results[track][retrieval_key] = run(cases, 5, True, False, retriever, True)

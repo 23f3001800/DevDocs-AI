@@ -63,25 +63,33 @@ The Requests repository at revision `3c7baaa05ab4aa49cc819ce3a819d260de19c157` i
 
 | Corpus / strategy | Chunk / overlap | Recall@5 | MRR | Local retrieval ms |
 |---|---:|---:|---:|---:|
-| Requests code / Dense | 1200 / 100 | 0.957 | 0.833 | 23 |
-| Requests code / BM25 | 1200 / 100 | 0.870 | 0.625 | 1 |
-| Requests code / Hybrid | 1200 / 100 | 1.000 | 0.811 | 5 |
-| Requests code / Reranking | 1200 / 100 | 0.913 | 0.828 | 3571 |
-| Official PDF / Dense | 600 / 60 | 0.891 | 0.662 | 5 |
+| Requests code / Dense | 1200 / 100 | 1.000 | 0.877 | 37 |
+| Requests code / BM25 | 1200 / 100 | 0.870 | 0.625 | 2 |
+| Requests code / Hybrid | 1200 / 100 | 1.000 | 0.811 | 8 |
+| Requests code / Reranking | 1200 / 100 | 0.913 | 0.828 | 4685 |
+| Official PDF / Dense | 600 / 60 | 0.891 | 0.641 | 6 |
 | Official PDF / BM25 | 600 / 60 | 0.587 | 0.501 | 1 |
-| Official PDF / Hybrid | 600 / 60 | 0.739 | 0.685 | 5 |
-| Official PDF / Reranking | 600 / 60 | 0.870 | 0.835 | 2027 |
+| Official PDF / Hybrid | 600 / 60 | 0.739 | 0.688 | 6 |
+| Official PDF / Reranking | 600 / 60 | 0.870 | 0.835 | 2399 |
 
 These 25-case results average retrieval quality over 23 answerable cases. Two absent-answer questions are retained separately. Code labels identify source files. Official PDF labels identify physical evidence pages, including multiple pages where required. Code Recall@5 equals Hit Rate@5 because each answerable code question has one labeled file. Code unique-document Precision@5 consequently equals Recall@5 divided by five. Per-question rankings and MRR distinguish ordering differences.
 
-### External Generation Quality
+### External Generation Quality - LLM-as-a-Judge
 
-| Corpus | Keyword coverage | Citation presence | Answerability | False abstentions | Unsupported answers | Run status |
-|---|---|---|---|---|---|---|
-| Requests code, four strategies | Pending | Pending | Pending | Pending | Pending | Generation interrupted by provider failure |
-| Official Requests PDF, four strategies | Pending | Pending | Pending | Pending | Pending | Awaiting successful provider run |
+| Corpus / strategy | Evaluation method | Generator / judge model | Cases | Correctness (LLM judge) | Faithfulness (LLM judge) | Citation correctness (LLM judge) | False abstentions / 23 | Unsupported answers / 2 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Requests code / Dense | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.952 | 1.000 | 1.000 | 3 | 0 |
+| Requests code / BM25 | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.772 | 0.932 | 0.912 | 9 | 0 |
+| Requests code / Hybrid | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.884 | 0.976 | 0.960 | 2 | 0 |
+| Requests code / Reranking | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.888 | 0.992 | 0.960 | 2 | 0 |
+| Official PDF / Dense | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.980 | 0.992 | 0.992 | 0 | 0 |
+| Official PDF / BM25 | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.924 | 1.000 | 1.000 | 5 | 0 |
+| Official PDF / Hybrid | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.952 | 1.000 | 1.000 | 1 | 0 |
+| Official PDF / Reranking | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.956 | 1.000 | 1.000 | 0 | 0 |
 
-Gemini returned HTTP 503 for high demand. The OpenRouter fallback returned HTTP 402 for insufficient credits. No complete generation scores were recorded. Citation presence measures returned source availability. Claim-level citation correctness requires further assessment.
+Each case uses one Gemini API call to generate an answer and another to judge correctness against the reference answer, faithfulness against retrieved contexts, and citation correctness against cited sources. Judge scores range from 0 to 1 and are averaged over all 25 cases per row. Generator and judge share `gemini-3.1-flash-lite`, which can introduce correlated errors and self-evaluation bias. False abstentions count `has_answer=false` on the 23 labeled answerable cases. Unsupported answers count `has_answer=true` on the two labeled absent-answer cases. Those two counts use deterministic checks of the generated flags.
+
+The run completed November 11, 2026 with 200 generated answers, 200 completed API judgments, and 408 recorded attempts including interrupted or failed calls. Requests were paced eight seconds apart. Explicit JSON schemas were introduced after one malformed judge response, and completed earlier responses were retained. API responses, contexts, references, usage, and judge explanations are checkpointed in `output/pdf/gemini-generation.json`. Fallback is disabled. The generation comparison supplies each strategy's retrieved contexts directly to Gemini and bypasses the application's relevance gate. Answerable cases reuse the saved retrieval chunks. Absent-answer cases use fresh isolated retrieval because earlier retrieval files excluded them. Retrieval Recall, Precision, Hit Rate, and MRR use deterministic evidence-ID comparisons. These generation scores use one sample per case and same-model API judgments.
 
 ### External Candidate and Context Ablation
 
@@ -89,18 +97,24 @@ Candidate K is the depth of each retrieval branch before union and reranking. Me
 
 | Corpus | Candidate K | Final K | Recall@K | Precision@K | MRR | Local ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Requests code | 5 | 3 | 0.870 | 0.290 | 0.797 | 831 |
-| Requests code | 10 | 5 | 0.913 | 0.183 | 0.830 | 2117 |
-| Requests code | 20 | 5 | 0.913 | 0.183 | 0.828 | 3682 |
-| Requests code | 40 | 5 | 0.913 | 0.183 | 0.824 | 7083 |
-| Requests code | 20 | 8 | 0.957 | 0.120 | 0.835 | 3947 |
-| Official PDF | 5 | 3 | 0.739 | 0.275 | 0.739 | 485 |
-| Official PDF | 10 | 5 | 0.783 | 0.174 | 0.783 | 948 |
-| Official PDF | 20 | 5 | 0.870 | 0.191 | 0.835 | 1810 |
-| Official PDF | 40 | 5 | 0.870 | 0.191 | 0.835 | 3347 |
-| Official PDF | 20 | 8 | 0.935 | 0.130 | 0.840 | 1884 |
+| Requests code | 5 | 3 | 0.913 | 0.304 | 0.841 | 729 |
+| Requests code | 10 | 5 | 0.913 | 0.183 | 0.830 | 1540 |
+| Requests code | 20 | 5 | 0.913 | 0.183 | 0.828 | 3405 |
+| Requests code | 40 | 5 | 0.913 | 0.183 | 0.824 | 8329 |
+| Requests code | 20 | 8 | 0.957 | 0.120 | 0.835 | 3710 |
+| Official PDF | 5 | 3 | 0.739 | 0.275 | 0.739 | 1122 |
+| Official PDF | 10 | 5 | 0.783 | 0.174 | 0.783 | 1209 |
+| Official PDF | 20 | 5 | 0.870 | 0.191 | 0.835 | 2048 |
+| Official PDF | 40 | 5 | 0.870 | 0.191 | 0.835 | 3703 |
+| Official PDF | 20 | 8 | 0.935 | 0.130 | 0.840 | 2249 |
 
-Depths 20 and 40 share recall despite different candidate sets. MRR changes for code, while PDF's top evidence-page ordering remains stable. Local latency increases substantially with additional reranked candidates. Latencies are single-pass CPU measurements, with application embedding caching enabled. Historical in-memory chunk sweeps remain in `results.json` and refer to the earlier generated PDF. They must be kept distinct from `official-results.json`.
+The tables use the full fresh 25-question remeasurement completed November 10, 2026. Four retrieval configurations were completed before interruption and retained from the fresh run begun November 9. Remaining configurations were measured after rebuilding the databases. Raw results including exact chunk IDs are in `output/pdf/official-remeasure.json`. The previous run remains in `official-results.json`. Latencies are single-pass local CPU measurements with application embedding caching enabled.
+
+Candidate depths 20 and 40 share recall while exact top-five chunk ordering differs on 5 of 23 code questions and 6 of 23 PDF questions. For PDF REQ-01, K=20 returns pages 20, 90, 22, 89, 36 and K=40 returns 20, 90, 22, 34, 89. Both include required page 20. For REQ-04, both find page 21 and miss required page 22, producing recall 0.500 despite changes in remaining results. File/page labels cannot establish whether each chunk contains the exact answer evidence.
+
+Fresh builds showed variation. Code Dense Recall@5 changed from 0.957 to 1.000, and candidate-5/final-3 recall changed from 0.870 to 0.913. The cause of cross-build ranking variation has not been isolated. Consult per-question rankings alongside the aggregate scores.
+
+The audit fixed two runner flaws. Existing result keys previously skipped computation automatically. Use `--force --results-file official-remeasure.json` to recompute. An expired checkout could produce an empty code corpus, so missing source files now cause an error. Historical in-memory chunk sweeps in `results.json` refer to the generated PDF and remain separate from official-PDF measurements.
 
 Reproduce database-backed retrieval with `python -m evals.requests_remaining /path/to/requests output/pdf --retrieval-only`. Configure real provider credentials and omit `--retrieval-only` to attempt generation. Pin the official PDF using `official-manifest.json`. Extracted PDF text is loaded page by page with pypdf, then passed through application chunking and vector persistence. The external tables supersede recommendations inferred from the historical synthetic fixture below.
 

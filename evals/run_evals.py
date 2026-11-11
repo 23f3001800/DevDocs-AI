@@ -161,6 +161,7 @@ def run(
                     "case_id": case["case_id"],
                     "relevant_ids": sorted(relevant_ids),
                     "retrieved_ids": retrieved_ids[:k],
+                    "retrieved_chunk_ids": [chunk["id"] for chunk in chunks[:k]],
                     "recall_at_k": retrieval["recall_at_k"][-1],
                     "precision_at_k": retrieval["precision_at_k"][-1],
                     "mrr": retrieval["mrr"][-1],
