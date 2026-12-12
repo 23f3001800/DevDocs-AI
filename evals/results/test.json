@@ -1,0 +1,169 @@
+{
+  "Before (shipped)": {
+    "config": {
+      "embedder": "all-MiniLM-L6-v2",
+      "chunk_size": 600,
+      "dense": true,
+      "sparse": true,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "stopwords": false,
+      "stem": false,
+      "split_identifiers": false,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "initial_k": 20,
+      "rerank": "ce",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "summary": {
+      "webmasters nDCG@10": 0.37364327781415296,
+      "soqa-test nDCG@10": 0.6007847907468825,
+      "webmasters Hit@5": 0.4505928853754941,
+      "soqa-test Hit@5": 0.682,
+      "pooled nDCG@10": 0.4865366739039788,
+      "rerank_ms_est": 6476.516287552701
+    }
+  },
+  "Dense only": {
+    "config": {
+      "embedder": "all-MiniLM-L6-v2",
+      "chunk_size": 1000,
+      "dense": true,
+      "sparse": false,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "stopwords": true,
+      "stem": true,
+      "split_identifiers": false,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "initial_k": 20,
+      "rerank": "none",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "summary": {
+      "webmasters nDCG@10": 0.3970674031074532,
+      "soqa-test nDCG@10": 0.848923427822274,
+      "webmasters Hit@5": 0.5098814229249012,
+      "soqa-test Hit@5": 0.894,
+      "pooled nDCG@10": 0.6216479322897697,
+      "webmasters \u0394": [
+        0.023424125293300246,
+        -0.0037428412240112937,
+        0.049985640602975806
+      ],
+      "soqa-test \u0394": [
+        0.24813863707539144,
+        0.216449872554575,
+        0.28107277659257235
+      ]
+    }
+  },
+  "Dense + rerank": {
+    "config": {
+      "embedder": "all-MiniLM-L6-v2",
+      "chunk_size": 1000,
+      "dense": true,
+      "sparse": false,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "stopwords": true,
+      "stem": true,
+      "split_identifiers": false,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "initial_k": 20,
+      "rerank": "ce",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "summary": {
+      "webmasters nDCG@10": 0.39340685326138075,
+      "soqa-test nDCG@10": 0.6612965281840104,
+      "webmasters Hit@5": 0.48616600790513836,
+      "soqa-test Hit@5": 0.766,
+      "pooled nDCG@10": 0.5265528149525486,
+      "rerank_ms_est": 2834.392711998589,
+      "webmasters \u0394": [
+        0.019763575447227805,
+        0.004360794004652757,
+        0.03523213952841288
+      ],
+      "soqa-test \u0394": [
+        0.06051173743712787,
+        0.04038218003134891,
+        0.08126221705785516
+      ]
+    }
+  },
+  "Hybrid (tuned BM25 + fusion)": {
+    "config": {
+      "embedder": "all-MiniLM-L6-v2",
+      "chunk_size": 1000,
+      "dense": true,
+      "sparse": true,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "stopwords": true,
+      "stem": true,
+      "split_identifiers": false,
+      "rrf_k": 10,
+      "dense_weight": 2.0,
+      "initial_k": 50,
+      "rerank": "none",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "summary": {
+      "webmasters nDCG@10": 0.40936941024452844,
+      "soqa-test nDCG@10": 0.8619290586379141,
+      "webmasters Hit@5": 0.5039525691699605,
+      "soqa-test Hit@5": 0.902,
+      "pooled nDCG@10": 0.6342996529847797,
+      "webmasters \u0394": [
+        0.03572613243037551,
+        0.013320813682678137,
+        0.05820836986888177
+      ],
+      "soqa-test \u0394": [
+        0.26114426789103157,
+        0.22941278939830168,
+        0.29376874350983256
+      ]
+    }
+  },
+  "After (tuned)": {
+    "config": {
+      "embedder": "all-MiniLM-L6-v2",
+      "chunk_size": 1000,
+      "dense": true,
+      "sparse": false,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "stopwords": true,
+      "stem": true,
+      "split_identifiers": false,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "initial_k": 20,
+      "rerank": "none",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "summary": {
+      "webmasters nDCG@10": 0.3970674031074532,
+      "soqa-test nDCG@10": 0.848923427822274,
+      "webmasters Hit@5": 0.5098814229249012,
+      "soqa-test Hit@5": 0.894,
+      "pooled nDCG@10": 0.6216479322897697,
+      "webmasters \u0394": [
+        0.023424125293300246,
+        -0.0037428412240112937,
+        0.049985640602975806
+      ],
+      "soqa-test \u0394": [
+        0.24813863707539144,
+        0.216449872554575,
+        0.28107277659257235
+      ]
+    }
+  }
+}

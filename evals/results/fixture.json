@@ -1,0 +1,1398 @@
+{
+  "corpus_docs": 13,
+  "answerable_cases": 19,
+  "unanswerable_cases": 1,
+  "k": 5,
+  "retrieval": {
+    "Dense": {
+      "summary": {
+        "hit@1": 0.8421052631578947,
+        "recall@3": 0.8236842105263158,
+        "recall@5": 0.85,
+        "mrr": 0.8947368421052632,
+        "latency_ms_p50": 31.56244899946614,
+        "cases": 19
+      },
+      "per_case": [
+        {
+          "case_id": "TC-01",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_embeddings_03",
+            "doc_arch_01",
+            "doc_ingest_02",
+            "doc_vector_04"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "TC-02",
+          "retrieved": [
+            "doc_vector_04",
+            "doc_ingest_02",
+            "doc_arch_01",
+            "doc_rerank_07",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-03",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_eval_09",
+            "doc_security_12"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-04",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_ingest_02",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-05",
+          "retrieved": [
+            "doc_fusion_06",
+            "doc_rerank_07",
+            "doc_arch_01",
+            "doc_eval_09",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-06",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_embeddings_03",
+            "doc_failure_10",
+            "doc_eval_09"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "TC-07",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_security_12",
+            "doc_metadata_11",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-08",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_failure_10",
+            "doc_security_12",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-09",
+          "retrieved": [
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_versioning_13",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-10",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_ingest_02",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-11",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_eval_09",
+            "doc_ingest_02",
+            "doc_api_08",
+            "doc_rerank_07"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "TC-12",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_vector_04",
+            "doc_embeddings_03",
+            "doc_eval_09"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-14",
+          "retrieved": [
+            "doc_security_12",
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-15",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_failure_10",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-16",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_eval_09",
+            "doc_embeddings_03",
+            "doc_metadata_11",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-17",
+          "retrieved": [
+            "doc_versioning_13",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-18",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-19",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_ingest_02",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-20",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_vector_04",
+            "doc_api_08",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "BM25": {
+      "summary": {
+        "hit@1": 0.8947368421052632,
+        "recall@3": 0.8605263157894738,
+        "recall@5": 0.886842105263158,
+        "mrr": 0.9385964912280701,
+        "latency_ms_p50": 0.3705890012497548,
+        "cases": 19
+      },
+      "per_case": [
+        {
+          "case_id": "TC-01",
+          "retrieved": [
+            "doc_embeddings_03",
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_security_12",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-02",
+          "retrieved": [
+            "doc_vector_04",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_ingest_02",
+            "doc_fusion_06"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-03",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_rerank_07",
+            "doc_eval_09",
+            "doc_versioning_13",
+            "doc_fusion_06"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-04",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_metadata_11",
+            "doc_security_12",
+            "doc_fusion_06"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-05",
+          "retrieved": [
+            "doc_fusion_06",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_security_12",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-06",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_metadata_11",
+            "doc_rerank_07",
+            "doc_api_08",
+            "doc_failure_10"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "case_id": "TC-07",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_security_12"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-08",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-09",
+          "retrieved": [
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_retrieval_05",
+            "doc_api_08",
+            "doc_eval_09"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-10",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_failure_10",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-11",
+          "retrieved": [
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_arch_01",
+            "doc_ingest_02"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "TC-12",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_vector_04",
+            "doc_arch_01",
+            "doc_api_08"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-14",
+          "retrieved": [
+            "doc_security_12",
+            "doc_arch_01",
+            "doc_failure_10",
+            "doc_eval_09",
+            "doc_api_08"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-15",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_api_08",
+            "doc_embeddings_03",
+            "doc_security_12",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-16",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_eval_09",
+            "doc_security_12",
+            "doc_failure_10",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-17",
+          "retrieved": [
+            "doc_versioning_13",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_embeddings_03",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-18",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_versioning_13",
+            "doc_fusion_06",
+            "doc_security_12"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-19",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_security_12",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_eval_09"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-20",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_metadata_11",
+            "doc_arch_01",
+            "doc_eval_09",
+            "doc_security_12"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "Hybrid (RRF)": {
+      "summary": {
+        "hit@1": 0.8421052631578947,
+        "recall@3": 0.85,
+        "recall@5": 0.886842105263158,
+        "mrr": 0.8947368421052632,
+        "latency_ms_p50": 28.644065001572017,
+        "cases": 19
+      },
+      "per_case": [
+        {
+          "case_id": "TC-01",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_embeddings_03",
+            "doc_arch_01",
+            "doc_vector_04",
+            "doc_ingest_02"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "TC-02",
+          "retrieved": [
+            "doc_vector_04",
+            "doc_ingest_02",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-03",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_eval_09",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-04",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_metadata_11",
+            "doc_security_12"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-05",
+          "retrieved": [
+            "doc_fusion_06",
+            "doc_arch_01",
+            "doc_rerank_07",
+            "doc_eval_09",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-06",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_failure_10",
+            "doc_metadata_11",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "TC-07",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_security_12",
+            "doc_metadata_11",
+            "doc_api_08"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-08",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_failure_10",
+            "doc_security_12",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-09",
+          "retrieved": [
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_versioning_13",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-10",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_rerank_07",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-11",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_eval_09",
+            "doc_api_08",
+            "doc_ingest_02",
+            "doc_rerank_07"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "case_id": "TC-12",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_vector_04",
+            "doc_embeddings_03",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-14",
+          "retrieved": [
+            "doc_security_12",
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-15",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_api_08",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-16",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_eval_09",
+            "doc_embeddings_03",
+            "doc_metadata_11",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-17",
+          "retrieved": [
+            "doc_versioning_13",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-18",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_security_12",
+            "doc_ingest_02",
+            "doc_versioning_13"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-19",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_security_12",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-20",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_api_08",
+            "doc_vector_04",
+            "doc_eval_09"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "Dense + Rerank": {
+      "summary": {
+        "hit@1": 0.9473684210526315,
+        "recall@3": 0.8236842105263158,
+        "recall@5": 0.8605263157894738,
+        "mrr": 0.9473684210526315,
+        "latency_ms_p50": 597.8487520005729,
+        "cases": 19
+      },
+      "per_case": [
+        {
+          "case_id": "TC-01",
+          "retrieved": [
+            "doc_embeddings_03",
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_vector_04",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-02",
+          "retrieved": [
+            "doc_vector_04",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_ingest_02",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-03",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_vector_04",
+            "doc_versioning_13",
+            "doc_failure_10",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-04",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_metadata_11",
+            "doc_fusion_06"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-05",
+          "retrieved": [
+            "doc_fusion_06",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_retrieval_05",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-06",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_failure_10",
+            "doc_retrieval_05",
+            "doc_metadata_11",
+            "doc_api_08"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "TC-07",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_eval_09",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-08",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-09",
+          "retrieved": [
+            "doc_metadata_11",
+            "doc_api_08",
+            "doc_failure_10",
+            "doc_versioning_13",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-10",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_arch_01",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-11",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_api_08",
+            "doc_ingest_02",
+            "doc_failure_10",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-12",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_arch_01",
+            "doc_vector_04",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-14",
+          "retrieved": [
+            "doc_security_12",
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-15",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_fusion_06",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-16",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_versioning_13",
+            "doc_eval_09",
+            "doc_arch_01",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-17",
+          "retrieved": [
+            "doc_versioning_13",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_embeddings_03",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-18",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-19",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_security_12",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-20",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_api_08",
+            "doc_arch_01",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "Hybrid + Rerank": {
+      "summary": {
+        "hit@1": 0.9473684210526315,
+        "recall@3": 0.8236842105263158,
+        "recall@5": 0.8605263157894738,
+        "mrr": 0.9473684210526315,
+        "latency_ms_p50": 918.3762069988006,
+        "cases": 19
+      },
+      "per_case": [
+        {
+          "case_id": "TC-01",
+          "retrieved": [
+            "doc_embeddings_03",
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_vector_04",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-02",
+          "retrieved": [
+            "doc_vector_04",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_ingest_02",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-03",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_vector_04",
+            "doc_versioning_13",
+            "doc_failure_10",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-04",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_embeddings_03",
+            "doc_metadata_11",
+            "doc_fusion_06"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-05",
+          "retrieved": [
+            "doc_fusion_06",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_retrieval_05",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-06",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_failure_10",
+            "doc_retrieval_05",
+            "doc_metadata_11",
+            "doc_api_08"
+          ],
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "case_id": "TC-07",
+          "retrieved": [
+            "doc_arch_01",
+            "doc_retrieval_05",
+            "doc_eval_09",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-08",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-09",
+          "retrieved": [
+            "doc_metadata_11",
+            "doc_api_08",
+            "doc_failure_10",
+            "doc_versioning_13",
+            "doc_retrieval_05"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-10",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_arch_01",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-11",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_api_08",
+            "doc_ingest_02",
+            "doc_failure_10",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-12",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_arch_01",
+            "doc_vector_04",
+            "doc_embeddings_03"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-14",
+          "retrieved": [
+            "doc_security_12",
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-15",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_arch_01",
+            "doc_api_08",
+            "doc_fusion_06",
+            "doc_failure_10"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-16",
+          "retrieved": [
+            "doc_retrieval_05",
+            "doc_versioning_13",
+            "doc_eval_09",
+            "doc_arch_01",
+            "doc_metadata_11"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-17",
+          "retrieved": [
+            "doc_versioning_13",
+            "doc_metadata_11",
+            "doc_failure_10",
+            "doc_embeddings_03",
+            "doc_ingest_02"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-18",
+          "retrieved": [
+            "doc_eval_09",
+            "doc_failure_10",
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-19",
+          "retrieved": [
+            "doc_failure_10",
+            "doc_api_08",
+            "doc_eval_09",
+            "doc_security_12",
+            "doc_arch_01"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "TC-20",
+          "retrieved": [
+            "doc_ingest_02",
+            "doc_security_12",
+            "doc_api_08",
+            "doc_arch_01",
+            "doc_rerank_07"
+          ],
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    }
+  }
+}

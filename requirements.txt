@@ -18,7 +18,9 @@ langchain-community==0.4.2
 # ── Retrieval ────────────────────────────────────────────────
 chromadb==0.5.0
 sentence-transformers==3.0.0
-rank-bm25==0.2.2
+rank-bm25==0.2.2          # reference implementation for the BM25 equivalence test
+snowballstemmer==3.2.1    # BM25 stemming
+scipy==1.17.1             # sparse BM25 scoring (already a sentence-transformers dependency)
 numpy==1.26.4
 pyarrow==24.0.0
 langchain-text-splitters==1.1.2
@@ -42,7 +44,6 @@ python-multipart==0.0.20
 
 # ── Observability ────────────────────────────────────────────
 langsmith==0.8.9
-ragas==0.4.3
 
 # ── Testing + linting ────────────────────────────────────────
 pytest==8.4.2

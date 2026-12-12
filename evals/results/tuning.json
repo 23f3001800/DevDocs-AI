@@ -1,0 +1,614 @@
+{
+  "stages": [
+    {
+      "stage": "1 embedder",
+      "fields": [
+        "embedder"
+      ],
+      "rows": [
+        {
+          "config": "embedder=all-MiniLM-L6-v2",
+          "role": "incumbent",
+          "android nDCG@10": 0.5112731751007418,
+          "soqa-dev nDCG@10": 0.8206278445771893,
+          "android Hit@5": 0.6452074391988555,
+          "soqa-dev Hit@5": 0.838,
+          "pooled nDCG@10": 0.6402784584520543
+        },
+        {
+          "config": "embedder=BAAI/bge-small-en-v1.5",
+          "role": "candidate",
+          "android nDCG@10": 0.4428954425128613,
+          "soqa-dev nDCG@10": 0.7693813806998532,
+          "android Hit@5": 0.5622317596566524,
+          "soqa-dev Hit@5": 0.826,
+          "pooled nDCG@10": 0.579044707811857,
+          "delta": [
+            -0.06123375064019727,
+            -0.07577747262588111,
+            -0.04709053320216551
+          ]
+        }
+      ],
+      "adopted": "embedder=all-MiniLM-L6-v2"
+    },
+    {
+      "stage": "2 chunk size",
+      "fields": [
+        "chunk_size"
+      ],
+      "rows": [
+        {
+          "config": "chunk_size=600",
+          "role": "incumbent",
+          "android nDCG@10": 0.5112731751007418,
+          "soqa-dev nDCG@10": 0.8206278445771893,
+          "android Hit@5": 0.6452074391988555,
+          "soqa-dev Hit@5": 0.838,
+          "pooled nDCG@10": 0.6402784584520543
+        },
+        {
+          "config": "chunk_size=1000",
+          "role": "candidate",
+          "android nDCG@10": 0.5268214243707886,
+          "soqa-dev nDCG@10": 0.83317072459918,
+          "android Hit@5": 0.6552217453505007,
+          "soqa-dev Hit@5": 0.866,
+          "pooled nDCG@10": 0.6545734261340876,
+          "delta": [
+            0.014294967682033392,
+            0.0063424478550699135,
+            0.022547528551572375
+          ]
+        }
+      ],
+      "adopted": "chunk_size=1000"
+    },
+    {
+      "stage": "3a BM25 tokenizer",
+      "fields": [
+        "stopwords",
+        "stem",
+        "split_identifiers"
+      ],
+      "rows": [
+        {
+          "config": "stopwords=False, stem=False, split_identifiers=False",
+          "role": "incumbent",
+          "android nDCG@10": 0.37873835212053264,
+          "soqa-dev nDCG@10": 0.6759846182173795,
+          "android Hit@5": 0.48783977110157367,
+          "soqa-dev Hit@5": 0.704,
+          "pooled nDCG@10": 0.5026942595837716
+        },
+        {
+          "config": "stopwords=True, stem=False, split_identifiers=False",
+          "role": "candidate",
+          "android nDCG@10": 0.38248609419240764,
+          "soqa-dev nDCG@10": 0.6879451608924869,
+          "android Hit@5": 0.47639484978540775,
+          "soqa-dev Hit@5": 0.722,
+          "pooled nDCG@10": 0.5098668559522405,
+          "delta": [
+            0.007172596368468951,
+            -0.0002969856202797183,
+            0.01466068212384795
+          ]
+        }
+      ],
+      "adopted": "stopwords=False, stem=False, split_identifiers=False"
+    },
+    {
+      "stage": "3b BM25 tokenizer",
+      "fields": [
+        "stopwords",
+        "stem",
+        "split_identifiers"
+      ],
+      "rows": [
+        {
+          "config": "stopwords=False, stem=False, split_identifiers=False",
+          "role": "incumbent",
+          "android nDCG@10": 0.37873835212053264,
+          "soqa-dev nDCG@10": 0.6759846182173795,
+          "android Hit@5": 0.48783977110157367,
+          "soqa-dev Hit@5": 0.704,
+          "pooled nDCG@10": 0.5026942595837716
+        },
+        {
+          "config": "stopwords=True, stem=True, split_identifiers=False",
+          "role": "candidate",
+          "android nDCG@10": 0.39040896890503135,
+          "soqa-dev nDCG@10": 0.6984701960898915,
+          "android Hit@5": 0.4949928469241774,
+          "soqa-dev Hit@5": 0.736,
+          "pooled nDCG@10": 0.5188748684817036,
+          "delta": [
+            0.016180608897932075,
+            0.005639662248200885,
+            0.025962237696074527
+          ]
+        }
+      ],
+      "adopted": "stopwords=True, stem=True, split_identifiers=False"
+    },
+    {
+      "stage": "3c BM25 tokenizer",
+      "fields": [
+        "stopwords",
+        "stem",
+        "split_identifiers"
+      ],
+      "rows": [
+        {
+          "config": "stopwords=True, stem=True, split_identifiers=False",
+          "role": "incumbent",
+          "android nDCG@10": 0.39040896890503135,
+          "soqa-dev nDCG@10": 0.6984701960898915,
+          "android Hit@5": 0.4949928469241774,
+          "soqa-dev Hit@5": 0.736,
+          "pooled nDCG@10": 0.5188748684817036
+        },
+        {
+          "config": "stopwords=True, stem=True, split_identifiers=True",
+          "role": "candidate",
+          "android nDCG@10": 0.3885790399045289,
+          "soqa-dev nDCG@10": 0.7050957117905131,
+          "android Hit@5": 0.4907010014306152,
+          "soqa-dev Hit@5": 0.73,
+          "pooled nDCG@10": 0.520570979806941,
+          "delta": [
+            0.0016961113252373895,
+            -0.006052391533128989,
+            0.009046587953845166
+          ]
+        }
+      ],
+      "adopted": "stopwords=True, stem=True, split_identifiers=False"
+    },
+    {
+      "stage": "3d BM25 k1/b",
+      "fields": [
+        "bm25_k1",
+        "bm25_b"
+      ],
+      "rows": [
+        {
+          "config": "bm25_k1=1.5, bm25_b=0.75",
+          "role": "incumbent",
+          "android nDCG@10": 0.39040896890503135,
+          "soqa-dev nDCG@10": 0.6984701960898915,
+          "android Hit@5": 0.4949928469241774,
+          "soqa-dev Hit@5": 0.736,
+          "pooled nDCG@10": 0.5188748684817036
+        },
+        {
+          "config": "bm25_k1=0.9, bm25_b=0.4",
+          "role": "candidate",
+          "android nDCG@10": 0.36905890667274605,
+          "soqa-dev nDCG@10": 0.6839162139077566,
+          "android Hit@5": 0.46494992846924177,
+          "soqa-dev Hit@5": 0.716,
+          "pooled nDCG@10": 0.5003588679884301,
+          "delta": [
+            -0.018516000493273472,
+            -0.025690447609006156,
+            -0.011961204207802324
+          ]
+        },
+        {
+          "config": "bm25_k1=0.9, bm25_b=0.75",
+          "role": "candidate",
+          "android nDCG@10": 0.3902880173099171,
+          "soqa-dev nDCG@10": 0.6972125855953686,
+          "android Hit@5": 0.49928469241773965,
+          "soqa-dev Hit@5": 0.73,
+          "pooled nDCG@10": 0.5182799140094382,
+          "delta": [
+            -0.0005949544722654442,
+            -0.0050691206402092214,
+            0.0037451016954722647
+          ]
+        },
+        {
+          "config": "bm25_k1=1.2, bm25_b=0.4",
+          "role": "candidate",
+          "android nDCG@10": 0.3715266240357741,
+          "soqa-dev nDCG@10": 0.6821205094951094,
+          "android Hit@5": 0.4678111587982833,
+          "soqa-dev Hit@5": 0.722,
+          "pooled nDCG@10": 0.5010486780221524,
+          "delta": [
+            -0.01782619045955123,
+            -0.024707714946073874,
+            -0.011380414676832784
+          ]
+        },
+        {
+          "config": "bm25_k1=1.2, bm25_b=0.75",
+          "role": "candidate",
+          "android nDCG@10": 0.38999148408602285,
+          "soqa-dev nDCG@10": 0.696269760184031,
+          "android Hit@5": 0.49642346208869814,
+          "soqa-dev Hit@5": 0.74,
+          "pooled nDCG@10": 0.5177138677799378,
+          "delta": [
+            -0.001161000701765796,
+            -0.004557754739038886,
+            0.0019223936898841575
+          ]
+        },
+        {
+          "config": "bm25_k1=1.5, bm25_b=0.4",
+          "role": "candidate",
+          "android nDCG@10": 0.370359305401611,
+          "soqa-dev nDCG@10": 0.6791108026927886,
+          "android Hit@5": 0.4592274678111588,
+          "soqa-dev Hit@5": 0.718,
+          "pooled nDCG@10": 0.49911305739959994,
+          "delta": [
+            -0.019761811082103682,
+            -0.026351335859978522,
+            -0.01312500723030162
+          ]
+        }
+      ],
+      "adopted": "bm25_k1=1.5, bm25_b=0.75"
+    },
+    {
+      "stage": "4a fusion grid",
+      "fields": [
+        "rrf_k",
+        "dense_weight",
+        "initial_k"
+      ],
+      "rows": [
+        {
+          "config": "rrf_k=60, dense_weight=1.0, initial_k=20",
+          "role": "incumbent",
+          "android nDCG@10": 0.4965237377417686,
+          "soqa-dev nDCG@10": 0.8125956877427946,
+          "android Hit@5": 0.6065808297567954,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6283302223126719
+        },
+        {
+          "config": "rrf_k=10, dense_weight=1.0, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.49813102627453015,
+          "soqa-dev nDCG@10": 0.8157925173684035,
+          "android Hit@5": 0.6165951359084406,
+          "soqa-dev Hit@5": 0.862,
+          "pooled nDCG@10": 0.6306003720184307,
+          "delta": [
+            0.002270149705758801,
+            0.00022380958097668297,
+            0.004547407317786498
+          ]
+        },
+        {
+          "config": "rrf_k=10, dense_weight=1.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.4982658346341385,
+          "soqa-dev nDCG@10": 0.8137325739918041,
+          "android Hit@5": 0.6208869814020028,
+          "soqa-dev Hit@5": 0.866,
+          "pooled nDCG@10": 0.6298199377857921,
+          "delta": [
+            0.0014897154731203781,
+            -0.0021123936835378675,
+            0.005388415030022901
+          ]
+        },
+        {
+          "config": "rrf_k=10, dense_weight=1.5, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5134241361086512,
+          "soqa-dev nDCG@10": 0.8214163534076863,
+          "android Hit@5": 0.6452074391988555,
+          "soqa-dev Hit@5": 0.862,
+          "pooled nDCG@10": 0.6418612575844791,
+          "delta": [
+            0.013531035271807183,
+            0.009313571201941755,
+            0.0181176620029769
+          ]
+        },
+        {
+          "config": "rrf_k=10, dense_weight=1.5, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.5158784606538581,
+          "soqa-dev nDCG@10": 0.8244682295689254,
+          "android Hit@5": 0.642346208869814,
+          "soqa-dev Hit@5": 0.868,
+          "pooled nDCG@10": 0.6445647696259463,
+          "delta": [
+            0.01623454731327443,
+            0.011002110341056862,
+            0.021787244236569452
+          ]
+        },
+        {
+          "config": "rrf_k=10, dense_weight=2.0, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5218181074023646,
+          "soqa-dev nDCG@10": 0.827178406009752,
+          "android Hit@5": 0.6580829756795422,
+          "soqa-dev Hit@5": 0.87,
+          "pooled nDCG@10": 0.6491576814671632,
+          "delta": [
+            0.020827459154491492,
+            0.014816825380952785,
+            0.027540483611223618
+          ]
+        },
+        {
+          "config": "rrf_k=10, dense_weight=2.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.5230478677640724,
+          "soqa-dev nDCG@10": 0.830566934034862,
+          "android Hit@5": 0.6566523605150214,
+          "soqa-dev Hit@5": 0.876,
+          "pooled nDCG@10": 0.6512876785525585,
+          "delta": [
+            0.02295745623988668,
+            0.01701393094367052,
+            0.02955280406709218
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=1.0, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.49676255422670695,
+          "soqa-dev nDCG@10": 0.8128575472499375,
+          "android Hit@5": 0.6080114449213162,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6285786480645846,
+          "delta": [
+            0.0002484257519127429,
+            -7.075402871470895e-06,
+            0.0005999502981236942
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=1.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.48958339440282156,
+          "soqa-dev nDCG@10": 0.8022355797202735,
+          "android Hit@5": 0.5965665236051502,
+          "soqa-dev Hit@5": 0.846,
+          "pooled nDCG@10": 0.6199637886136021,
+          "delta": [
+            -0.008366433699069694,
+            -0.013432853617006673,
+            -0.0032924330549501425
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=1.5, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5102979257853397,
+          "soqa-dev nDCG@10": 0.8136889973277049,
+          "android Hit@5": 0.6251788268955651,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6368163042433737,
+          "delta": [
+            0.00848608193070179,
+            0.004301739553703463,
+            0.012911570015247969
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=1.5, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.5005874092198174,
+          "soqa-dev nDCG@10": 0.8123682493498531,
+          "android Hit@5": 0.6180257510729614,
+          "soqa-dev Hit@5": 0.864,
+          "pooled nDCG@10": 0.6306044401330932,
+          "delta": [
+            0.0022742178204214567,
+            -0.003161381258137086,
+            0.007950791741500847
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=2.0, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5104730224237357,
+          "soqa-dev nDCG@10": 0.81619100443206,
+          "android Hit@5": 0.6280400572246065,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6379617555381328,
+          "delta": [
+            0.009631533225461055,
+            0.004993315447357005,
+            0.014680197708411837
+          ]
+        },
+        {
+          "config": "rrf_k=30, dense_weight=2.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.5075988019635006,
+          "soqa-dev nDCG@10": 0.8205443937816452,
+          "android Hit@5": 0.6294706723891274,
+          "soqa-dev Hit@5": 0.872,
+          "pooled nDCG@10": 0.6381015508451289,
+          "delta": [
+            0.009771328532457078,
+            0.004099339131830285,
+            0.015688550602576488
+          ]
+        },
+        {
+          "config": "rrf_k=60, dense_weight=1.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.48798606942795303,
+          "soqa-dev nDCG@10": 0.797855759264467,
+          "android Hit@5": 0.5937052932761088,
+          "soqa-dev Hit@5": 0.84,
+          "pooled nDCG@10": 0.6172061235716203,
+          "delta": [
+            -0.01112409874105158,
+            -0.01633086687249712,
+            -0.005642690098097129
+          ]
+        },
+        {
+          "config": "rrf_k=60, dense_weight=1.5, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5105380452604297,
+          "soqa-dev nDCG@10": 0.8135503504438517,
+          "android Hit@5": 0.6251788268955651,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6368984727764522,
+          "delta": [
+            0.008568250463780364,
+            0.004244852171158973,
+            0.013069407912623529
+          ]
+        },
+        {
+          "config": "rrf_k=60, dense_weight=1.5, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.4931072334154354,
+          "soqa-dev nDCG@10": 0.8036600527206647,
+          "android Hit@5": 0.6051502145922747,
+          "soqa-dev Hit@5": 0.85,
+          "pooled nDCG@10": 0.6226121622332959,
+          "delta": [
+            -0.00571806007937603,
+            -0.011636532964428088,
+            0.0005988784207263149
+          ]
+        },
+        {
+          "config": "rrf_k=60, dense_weight=2.0, initial_k=20",
+          "role": "candidate",
+          "android nDCG@10": 0.5101489309662923,
+          "soqa-dev nDCG@10": 0.8150420656901294,
+          "android Hit@5": 0.6251788268955651,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6372936910679758,
+          "delta": [
+            0.008963468755304007,
+            0.004276731433072217,
+            0.014045509622086887
+          ]
+        },
+        {
+          "config": "rrf_k=60, dense_weight=2.0, initial_k=50",
+          "role": "candidate",
+          "android nDCG@10": 0.49614339403122615,
+          "soqa-dev nDCG@10": 0.8082987704693325,
+          "android Hit@5": 0.6108726752503576,
+          "soqa-dev Hit@5": 0.856,
+          "pooled nDCG@10": 0.6263166118953238,
+          "delta": [
+            -0.0020136104173479304,
+            -0.008384734409508343,
+            0.00473586097996473
+          ]
+        }
+      ],
+      "adopted": "rrf_k=10, dense_weight=2.0, initial_k=50"
+    },
+    {
+      "stage": "4b hybrid vs dense",
+      "fields": [
+        "dense",
+        "sparse"
+      ],
+      "rows": [
+        {
+          "config": "dense=True, sparse=False",
+          "role": "incumbent",
+          "android nDCG@10": 0.5268214243707886,
+          "soqa-dev nDCG@10": 0.83317072459918,
+          "android Hit@5": 0.6552217453505007,
+          "soqa-dev Hit@5": 0.866,
+          "pooled nDCG@10": 0.6545734261340876
+        },
+        {
+          "config": "dense=True, sparse=True",
+          "role": "candidate",
+          "android nDCG@10": 0.5230478677640724,
+          "soqa-dev nDCG@10": 0.830566934034862,
+          "android Hit@5": 0.6566523605150214,
+          "soqa-dev Hit@5": 0.876,
+          "pooled nDCG@10": 0.6512876785525585,
+          "delta": [
+            -0.003285747581529226,
+            -0.011871507252416326,
+            0.00540678824093535
+          ]
+        }
+      ],
+      "adopted": "dense=True, sparse=False"
+    },
+    {
+      "stage": "5 reranking",
+      "fields": [
+        "rerank"
+      ],
+      "rows": [
+        {
+          "config": "rerank=none",
+          "role": "incumbent",
+          "android nDCG@10": 0.5268214243707886,
+          "soqa-dev nDCG@10": 0.83317072459918,
+          "android Hit@5": 0.6552217453505007,
+          "soqa-dev Hit@5": 0.866,
+          "pooled nDCG@10": 0.6545734261340876
+        },
+        {
+          "config": "rerank=ce",
+          "role": "candidate",
+          "android nDCG@10": 0.5059483312067129,
+          "soqa-dev nDCG@10": 0.6571426415705874,
+          "android Hit@5": 0.6223175965665236,
+          "soqa-dev Hit@5": 0.714,
+          "pooled nDCG@10": 0.568998502334267,
+          "rerank_ms_est": 3912.067408999974,
+          "delta": [
+            -0.08557492379982082,
+            -0.10207877803670251,
+            -0.06884814704483834
+          ]
+        },
+        {
+          "config": "rerank=ce+rrf",
+          "role": "candidate",
+          "android nDCG@10": 0.5325131729742447,
+          "soqa-dev nDCG@10": 0.7628642708423475,
+          "android Hit@5": 0.6666666666666666,
+          "soqa-dev Hit@5": 0.85,
+          "pooled nDCG@10": 0.6285728468141542,
+          "rerank_ms_est": 3912.067408999974,
+          "delta": [
+            -0.02600057931993357,
+            -0.0365661465868041,
+            -0.015082048737232913
+          ]
+        }
+      ],
+      "adopted": "rerank=none"
+    }
+  ],
+  "final": {
+    "embedder": "all-MiniLM-L6-v2",
+    "chunk_size": 1000,
+    "dense": true,
+    "sparse": false,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "stopwords": true,
+    "stem": true,
+    "split_identifiers": false,
+    "rrf_k": 60,
+    "dense_weight": 1.0,
+    "initial_k": 20,
+    "rerank": "none",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  }
+}

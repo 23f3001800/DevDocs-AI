@@ -101,3 +101,30 @@ async def calculate_ttft(ask_stream_fn, question: str, k: int = 5) -> float:
             return (time.perf_counter() - t0) * 1000
     # Stream ended without a token — return total elapsed time.
     return (time.perf_counter() - t0) * 1000
+
+
+def calculate_ndcg_at_k(relevant_ids: set[str], retrieved_ids: Sequence[str], k: int = 10) -> float:
+    """Binary-relevance nDCG@k — the standard BEIR/MTEB headline metric."""
+    import math
+
+    if not relevant_ids or k <= 0:
+        return 0.0
+    top_k = _unique(retrieved_ids)[:k]
+    dcg = sum(
+        1 / math.log2(rank + 2) for rank, doc_id in enumerate(top_k) if doc_id in relevant_ids
+    )
+    ideal = sum(1 / math.log2(rank + 2) for rank in range(min(len(relevant_ids), k)))
+    return dcg / ideal
+
+
+def paired_bootstrap_ci(
+    a: Sequence[float], b: Sequence[float], n: int = 2000, seed: int = 0
+) -> tuple[float, float, float]:
+    """Mean paired difference a-b and its 95% bootstrap confidence interval."""
+    import random
+    import statistics
+
+    rng = random.Random(seed)
+    diffs = [x - y for x, y in zip(a, b, strict=True)]
+    means = sorted(statistics.fmean(rng.choices(diffs, k=len(diffs))) for _ in range(n))
+    return statistics.fmean(diffs), means[int(0.025 * n)], means[int(0.975 * n) - 1]

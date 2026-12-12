@@ -1,0 +1,57 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard → New → Blueprint → pick this repo. Render builds the
+# Dockerfile (CPU-only torch, models baked in) and prompts for the secrets
+# marked `sync: false`.
+services:
+  - type: web
+    name: devdocs-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # MEMORY WARNING: measured 735 MB RSS after warm-up (CPU torch + MiniLM +
+    # Chroma), before any documents are ingested. Render's free and starter
+    # plans cap at 512 MB, so expect out-of-memory restarts there. `standard`
+    # (2 GB, paid) fits. See README → Deploy for other hosts.
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # ── LLMs: Gemini first, OpenRouter only if Gemini fails ─────────────
+      # Production never uses Anthropic: Claude is only the offline eval judge
+      # (evals/, not in the image). Enforced by tests/test_units.py.
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini
+
+      # ── Sessions + HTTP ──────────────────────────────────────────────────
+      # Render generates a random 256-bit value (44 chars ≥ the 32 required).
+      - key: SESSION_SECRET
+        generateValue: true
+      # Render serves HTTPS, so the session cookie can be Secure.
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      # Behind Render's proxy: use X-Forwarded-For so rate limits are per user.
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      # The chat UI is served by this same service. Pin this to your own
+      # origin (e.g. https://devdocs-ai.onrender.com) once the URL is known.
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+      # ── Retrieval: the benchmark-tuned defaults (README → Evaluation) ──
+      - key: RETRIEVAL_SPARSE
+        value: "false"
+      - key: RERANK_MODE
+        value: none
+
+      # ── Memory: keep one small process on a small instance ──────────────
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"

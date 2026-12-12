@@ -53,7 +53,9 @@ def test_config_refuses_production_without_a_google_api_key():
 
 
 def test_config_refuses_production_without_a_session_secret():
-    result = _import_config_with_env(APP_ENV="production", GOOGLE_API_KEY="test-key", SESSION_SECRET="")
+    result = _import_config_with_env(
+        APP_ENV="production", GOOGLE_API_KEY="test-key", SESSION_SECRET=""
+    )
     assert result.returncode != 0
     assert "SESSION_SECRET" in result.stderr
 
@@ -115,6 +117,53 @@ def test_bm25_no_longer_hard_gates_on_positive_score():
     results = r.search("zzzz qqqq xxxx", k=2)
     assert len(results) == 2
     assert all(hit["score"] == 0.0 for hit in results)
+
+
+@pytest.mark.parametrize("k1,b", [(1.5, 0.75), (0.9, 0.4), (1.2, 1.0)])
+def test_sparse_bm25_matches_rank_bm25_exactly(k1, b):
+    """The sparse-matrix scorer is a speed change only: with the plain
+    tokenizer its scores must equal the reference rank_bm25.BM25Okapi."""
+    import random
+
+    import numpy as np
+    from rank_bm25 import BM25Okapi
+
+    from app.bm25_retriever import tokenize
+
+    rng = random.Random(0)
+    words = "api route model token cache vector query async dependency the a".split()
+    docs = [" ".join(rng.choices(words, k=rng.randint(1, 30))) for _ in range(200)]
+    plain = {"stopwords": False, "stem": False, "split_identifiers": False}
+    ours = BM25Retriever(k1=k1, b=b, **plain)
+    ours.build_index(docs, [{}] * len(docs))
+    ref = BM25Okapi([tokenize(d, **plain) for d in docs], k1=k1, b=b)
+    for query in ["api route", "the the cache", "vector async dependency model", "missing"]:
+        expected = ref.get_scores(tokenize(query, **plain))
+        assert np.allclose(ours.get_scores(query), expected, rtol=1e-9, atol=1e-12)
+
+
+def test_tokenizer_splits_identifiers_stems_and_drops_stopwords():
+    from app.bm25_retriever import tokenize
+
+    assert tokenize("response_model") == ["response_model", "respons", "model"]
+    assert tokenize("getElementById") == [
+        "getelementbyid",
+        "get",
+        "element",
+        "id",
+    ]  # "by" is a stop word
+    assert tokenize("HTTPException base64") == ["httpexcept", "http", "except", "base64"]
+    assert tokenize("the routes are running") == ["rout", "run"]
+    assert tokenize("Routes", stem=False) == ["routes"]
+
+
+def test_bm25_owner_filter_applies_before_top_k():
+    r = BM25Retriever()
+    metas = [{"owner": "a"}, {"owner": "b"}, {"owner": "a"}]
+    r.build_index(DOCS, metas, IDS)
+    hits = r.search("BM25 term frequency", k=5, owner="a")
+    assert [h["id"] for h in hits] and all(h["metadata"]["owner"] == "a" for h in hits)
+    assert r.search("anything", owner="nobody") == []
 
 
 # ─────────────────────────────────────────────────────────────
@@ -441,3 +490,37 @@ def test_embedder_is_a_shared_singleton(monkeypatch):
     second = vs._get_embedder()
     assert first is second
     assert load_count["n"] == 1
+
+
+def test_production_never_ships_an_anthropic_client():
+    """Production LLMs are Gemini → OpenRouter only. Claude is the offline eval
+    judge (evals/judge.py, requirements-eval.txt) and must never reach the app
+    image: not imported by app code, not in the runtime requirements, and the
+    Dockerfile does not copy evals/."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "app").rglob("*.py"):
+        text = path.read_text().lower()
+        assert "import anthropic" not in text and "from anthropic" not in text, path
+    runtime_reqs = [
+        line.split("==")[0].strip().lower()
+        for line in (root / "requirements.txt").read_text().splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    assert "anthropic" not in runtime_reqs
+    assert "COPY evals" not in (root / "Dockerfile").read_text()
+
+
+def test_provider_chain_is_gemini_then_openrouter(monkeypatch):
+    from app import llm_providers
+    from app.config import get_settings
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "google_api_key", "g-test")
+    monkeypatch.setattr(settings, "openrouter_api_key", "or-test")
+    monkeypatch.setattr(llm_providers.GeminiProvider, "__init__", lambda self, api_key=None: None)
+    monkeypatch.setattr(
+        llm_providers.OpenRouterProvider, "__init__", lambda self, api_key=None: None
+    )
+    assert llm_providers.LLMManager().provider_names() == ["gemini", "openrouter"]

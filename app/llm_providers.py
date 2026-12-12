@@ -161,6 +161,12 @@ class LLMManager:
                 log.warning("OpenRouter provider failed to init: %s", e)
 
         if self.providers:
+            if settings.is_production and len(self.providers) == 1:
+                log.warning(
+                    "Production has a single LLM provider (%s). Set OPENROUTER_API_KEY "
+                    "so a Gemini outage or quota error falls back instead of failing.",
+                    self.providers[0].name,
+                )
             return
 
         # Fail closed: a typo'd GOOGLE_API_KEY in production must not degrade

@@ -27,6 +27,11 @@ def get_cache_stats() -> dict:
     }
 
 
+# Query-side instructions from each model's card; keep in sync with evals/index_cache.py.
+QUERY_PREFIX = {
+    "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
+}
+
 # ── Shared, lazily-loaded singletons ─────────────────────────
 # VectorStore() is built on many hot paths; load the ~90 MB model and the
 # Chroma client once per process and share them rather than per instance.
@@ -107,7 +112,10 @@ class VectorStore:
             return _embed_cache[key]
 
         _cache_stats["misses"] += 1
-        embedding = self.embedder.encode([text]).tolist()[0]
+        # Some embedders (bge) are trained with an instruction on the QUERY side
+        # only; documents are embedded as-is in upsert().
+        prefix = QUERY_PREFIX.get(get_settings().embedding_model, "")
+        embedding = self.embedder.encode([prefix + text]).tolist()[0]
         cache_max = get_settings().embed_cache_max
         if cache_max > 0:
             _embed_cache[key] = embedding
@@ -143,7 +151,11 @@ class VectorStore:
         the delete to one session's copy so it can't remove another session's
         chunks; `owner=None` (offline scripts) purges every copy.
         """
-        where = {"source": source} if owner is None else {"$and": [{"source": source}, {"owner": owner}]}
+        where = (
+            {"source": source}
+            if owner is None
+            else {"$and": [{"source": source}, {"owner": owner}]}
+        )
         existing = self.collection.get(where=where, include=[])
         ids = existing.get("ids") or []
         if ids:
@@ -171,7 +183,11 @@ class VectorStore:
             conditions.append({"file_type": file_type})
         if owner:
             conditions.append({"owner": owner})
-        where = conditions[0] if len(conditions) == 1 else ({"$and": conditions} if conditions else None)
+        where = (
+            conditions[0]
+            if len(conditions) == 1
+            else ({"$and": conditions} if conditions else None)
+        )
         results = self.collection.query(
             query_embeddings=q_embed,
             n_results=k,
