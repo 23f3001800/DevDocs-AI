@@ -26,6 +26,7 @@ from app.llm_providers import GeminiProvider, LLMManager, LLMResponse, MockProvi
 from app.main import validate_ingest_source
 from app.models import RAGResponse
 from app.vectorstore import get_cache_stats
+from evals.metrics import calculate_citation_coverage
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -215,6 +216,23 @@ def test_ragresponse_confidence_bounds_enforced():
         RAGResponse(answer="x", sources=[], confidence=-0.1, has_answer=True)
 
 
+def test_gemini_flash_thinking_does_not_eat_the_answer_budget():
+    provider = GeminiProvider.__new__(GeminiProvider)  # no client, no key
+    provider.model = "gemini-2.5-flash"
+    assert provider._config("s", 1024).thinking_config.thinking_budget == 0
+    provider.model = "gemini-3.6-flash"
+    assert provider._config("s", 1024).thinking_config.thinking_level.value.lower() == "minimal"
+    provider.model = "gemini-2.5-pro"  # rejects a budget of 0
+    assert provider._config("s", 1024).thinking_config is None
+
+
+def test_citation_coverage_accepts_an_uncited_abstention():
+    assert calculate_citation_coverage(
+        "The answer is not in the knowledge base.", [], has_answer=False
+    ) == 1.0
+    assert calculate_citation_coverage("A supported answer", [], has_answer=True) == 0.0
+
+
 # ─────────────────────────────────────────────────────────────
 # llm_providers.py — MockProvider + fallback logic
 # ─────────────────────────────────────────────────────────────
@@ -393,18 +411,23 @@ def test_session_token_round_trip_and_tamper_rejection():
 # ─────────────────────────────────────────────────────────────
 # database.py — per-session daily usage counter
 # ─────────────────────────────────────────────────────────────
-def test_usage_counter_starts_at_zero_and_increments():
+def test_usage_reservations_stop_at_the_limit_and_can_be_released():
     import uuid
 
-    from app.database import get_usage_count, increment_usage
+    from app.database import get_usage_count, release_usage, reserve_usage
 
     # A fresh, random session id keeps this independent of every other test
     # sharing the same on-disk test database (see tests/conftest.py).
     session_id = f"usage-test-{uuid.uuid4().hex}"
     assert get_usage_count(session_id, day="2026-01-01") == 0
-    assert increment_usage(session_id, day="2026-01-01") == 1
-    assert increment_usage(session_id, day="2026-01-01") == 2
+    release_usage(session_id, day="2026-01-01")  # nothing reserved: a no-op
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 1
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 2
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") is None
     assert get_usage_count(session_id, day="2026-01-01") == 2
+    release_usage(session_id, day="2026-01-01")
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 2
+    assert reserve_usage(session_id, limit=0, day="2026-01-03") is None
     # A different day is a completely independent counter.
     assert get_usage_count(session_id, day="2026-01-02") == 0
 

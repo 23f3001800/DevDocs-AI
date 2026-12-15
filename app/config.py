@@ -44,10 +44,15 @@ class Settings(BaseSettings):
     chroma_path: str = "./chroma_db"
     chroma_collection: str = "devdocs"
     embed_cache_max: int = Field(512, ge=0)
+    # Loading the embedder, BM25 corpus, and cross-encoder competes with the
+    # web server for CPU/memory during small App Service cold starts. Keep the
+    # frontend and health endpoint responsive; operators with enough capacity
+    # can opt back into eager warming.
+    retriever_warmup_enabled: bool = False
 
     # ── Retrieval knobs ──────────────────────────────────────
     # Every default below was chosen on DEV benchmarks, then scored once on
-    # held-out TEST sets (python -m evals.tune; README → Evaluation).
+    # held-out TEST sets (python -m evals.tune; docs/EVALUATION.md).
     # Dense-only won on DEV: tuned hybrid tied it (on TEST it was ~1 nDCG point
     # ahead) and the ms-marco cross-encoder lowered nDCG while adding seconds
     # per query, so both are opt-in.
@@ -65,6 +70,15 @@ class Settings(BaseSettings):
     bm25_stopwords: bool = True
     bm25_stem: bool = True
     bm25_split_identifiers: bool = False
+    # Weak-retrieval gate: when the best chunk scores below the cutoff, the chain
+    # answers without sources instead of citing unrelated chunks. The two modes
+    # score on different scales, so each has its own cutoff.
+    # Cross-encoder modes: sigmoid(logit).
+    retrieval_min_relevance: float = Field(0.15, ge=0.0, le=1.0)
+    # RERANK_MODE=none: cosine similarity. Deliberately low: it only stops clearly
+    # unrelated chunks. 0.40 looked safe on DEV but would have refused 2 of 23
+    # answerable questions on the Requests docs (docs/EVALUATION.md, part 6).
+    retrieval_min_cosine: float = Field(0.25, ge=0.0, le=1.0)
     chunk_size_code: int = Field(1200, ge=100)
     chunk_overlap_code: int = Field(100, ge=0)
     chunk_size_text: int = Field(1000, ge=100)  # 1000 beat 600 on DEV

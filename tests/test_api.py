@@ -26,6 +26,7 @@ def test_health():
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
     assert "chunks_in_db" in r.json()
+    assert r.json()["storage_check"] == "deferred"
 
 
 # ── Anonymous session identity ───────────────────────────────
@@ -145,6 +146,82 @@ def test_ask_returns_limit_reached_after_the_free_daily_limit():
     assert blocked.status_code == 200  # SSE 200, error is in-band
     assert "limit_reached" in blocked.text
     assert "event: done" in blocked.text
+
+
+def _used(headers) -> int:
+    return client.get("/usage", headers=headers).json()["used"]
+
+
+def test_ten_concurrent_requests_at_the_limit_minus_one_only_one_succeeds():
+    """The bug: reading the count and incrementing it were separate steps, so
+    simultaneous requests all saw `limit - 1` and all got a free answer."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    from app import main
+
+    limit, n = get_settings().free_daily_limit, 10
+    headers = session_headers()
+    for _ in range(limit - 1):
+        client.post("/ask", json={"question": "using up a free question"}, headers=headers)
+    assert _used(headers) == limit - 1
+
+    # Hold every request until all ten have arrived, so they really do overlap.
+    arrived = threading.Barrier(n, timeout=20)
+    original = main.get_session_id
+
+    def wait_for_all(request: main.Request):
+        session_id = original(request)
+        arrived.wait()
+        return session_id
+
+    main.app.dependency_overrides[original] = wait_for_all
+    try:
+        with ThreadPoolExecutor(n) as pool:
+            bodies = list(
+                pool.map(
+                    lambda i: client.post(
+                        "/ask",
+                        json={"question": f"racing question {i}"},
+                        headers={**headers, **fresh_ip_headers()},
+                    ).text,
+                    range(n),
+                )
+            )
+    finally:
+        main.app.dependency_overrides.pop(original)
+
+    assert sum("event: token" in body for body in bodies) == 1
+    assert sum("limit_reached" in body for body in bodies) == n - 1
+    assert _used(headers) == limit
+
+
+def test_only_successful_answers_use_up_the_daily_limit(monkeypatch):
+    from app import main
+
+    headers = session_headers()
+
+    async def fails_mid_answer(*args, **kwargs):
+        yield "token", "partial"
+        raise RuntimeError("provider died")
+
+    async def answers_nothing(*args, **kwargs):
+        yield "sources", []
+
+    for broken in (fails_mid_answer, answers_nothing):
+        with monkeypatch.context() as patch:
+            patch.setattr(main, "ask_stream", broken)
+            client.post("/ask", json={"question": "this one fails"}, headers=headers)
+        assert _used(headers) == 0
+
+    missing = client.post(
+        "/ask", json={"question": "bad conversation", "conversation_id": 10**9}, headers=headers
+    )
+    assert missing.status_code == 404
+    assert _used(headers) == 0
+
+    client.post("/ask", json={"question": "this one works"}, headers=headers)
+    assert _used(headers) == 1
 
 
 def test_byok_header_bypasses_the_daily_limit(monkeypatch):

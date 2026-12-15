@@ -18,7 +18,7 @@ def corpus():
 
 @pytest.fixture(scope="module")
 def cases():
-    return load_cases(DATA / "eval_dataset.json")
+    return load_cases(DATA / "eval_dataset_25.json")
 
 
 def test_committed_corpus_is_leak_free(corpus, cases):

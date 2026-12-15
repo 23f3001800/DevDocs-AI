@@ -20,8 +20,10 @@ where they do help (e.g. identifier-heavy docs) can switch them on.
 """
 
 import logging
+import math
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from sentence_transformers import CrossEncoder
 
@@ -85,11 +87,19 @@ class HybridRetriever:
         t0 = time.time()
         initial_k = initial_k or self.default_initial_k
 
-        dense = self.vs.query(query, k=initial_k, owner=owner)
-        sparse = []
         if self.use_sparse:
-            with self._bm25_lock:
-                sparse = self.bm25.search(query, k=initial_k, owner=owner)
+            # Independent recall stages, so run them in parallel. BM25 keeps its
+            # lock because ingestion can replace the index in flight.
+            def sparse_search():
+                with self._bm25_lock:
+                    return self.bm25.search(query, k=initial_k, owner=owner)
+
+            with ThreadPoolExecutor(max_workers=2, thread_name_prefix="retrieval") as pool:
+                dense_future = pool.submit(self.vs.query, query, initial_k, None, owner)
+                sparse_future = pool.submit(sparse_search)
+                dense, sparse = dense_future.result(), sparse_future.result()
+        else:
+            dense, sparse = self.vs.query(query, k=initial_k, owner=owner), []
 
         # ── Stage 2: RRF merge ───────────────────────────────
         # Keyed on chunk ID, not text: identical content (shared boilerplate)
@@ -146,12 +156,25 @@ class HybridRetriever:
             [(doc_id, round(rrf_scores[doc_id], 4)) for doc_id in candidate_ids[:5]],
         )
 
+        # `rerank_score` orders results but its scale depends on the mode (RRF or
+        # CE logit). `relevance` is always 0..1, for the chain's weak-retrieval
+        # gate. A BM25-only hit has no cosine; it ranked below every dense
+        # candidate, so the lowest dense score is its upper bound.
+        cosine = {item["id"]: item.get("score", 0.0) for item in dense}
+        floor = min(cosine.values(), default=0.0)
+
+        def relevance(doc_id: str, score: float) -> float:
+            if self.rerank_mode == "none":
+                return min(1.0, max(0.0, float(cosine.get(doc_id, floor))))
+            return 1.0 / (1.0 + math.exp(-float(score)))
+
         return [
             {
                 "id": doc_id,
                 "content": by_id[doc_id]["content"],
                 "metadata": by_id[doc_id].get("metadata", {}),
                 "rerank_score": float(score),
+                "relevance": relevance(doc_id, score),
             }
             for doc_id, score in reranked
         ]

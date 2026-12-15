@@ -106,3 +106,103 @@ async def test_stream_raises_when_every_provider_fails_up_front():
     with pytest.raises(RuntimeError, match="All LLM providers failed"):
         async for _ in mgr.stream("s", "u"):
             pass
+
+
+# ── Retrieval confidence gate + streamed telemetry ──────────
+async def test_weak_retrieval_uses_uncited_conversational_fallback(monkeypatch):
+    from app import chain
+
+    weak_chunks = [
+        {
+            "id": "weak",
+            "content": "Unrelated reference material",
+            "metadata": {"file_path": "unrelated.md"},
+            "rerank_score": -10.0,
+        }
+    ]
+
+    class _Retriever:
+        def retrieve(self, *args, **kwargs):
+            return weak_chunks
+
+    async def fake_stream(*args, **kwargs):
+        yield "Good morning!"
+
+    monkeypatch.setattr(chain, "get_retriever", lambda: _Retriever())
+    monkeypatch.setattr(chain.llm_manager, "stream", fake_stream)
+
+    events = [event async for event in chain.ask_stream("Good morning", owner="owner")]
+    assert ("sources", []) in events
+    metrics = next(payload for kind, payload in events if kind == "metrics")
+    assert metrics["answer_mode"] == "conversational"
+    assert metrics["citation_count"] == 0
+    assert metrics["retrieved_chunks"] == 1
+    assert {"retrieval_ms", "generation_ms", "total_latency_ms"} <= metrics.keys()
+
+
+async def test_grounded_stream_reports_sources_and_stage_timings(monkeypatch):
+    from app import chain
+
+    strong_chunks = [
+        {
+            "id": "strong",
+            "content": "FastAPI uses dependency injection.",
+            "metadata": {"file_path": "dependencies.md"},
+            "rerank_score": 10.0,
+        }
+    ]
+
+    class _Retriever:
+        def retrieve(self, *args, **kwargs):
+            return strong_chunks
+
+    async def fake_stream(*args, **kwargs):
+        yield "A grounded answer."
+
+    monkeypatch.setattr(chain, "get_retriever", lambda: _Retriever())
+    monkeypatch.setattr(chain.llm_manager, "stream", fake_stream)
+
+    events = [event async for event in chain.ask_stream("How does DI work?", owner="owner")]
+    assert ("sources", ["dependencies.md"]) in events
+    metrics = next(payload for kind, payload in events if kind == "metrics")
+    assert metrics["answer_mode"] == "grounded"
+    assert metrics["confidence"] == pytest.approx(1.0)
+    assert metrics["citation_count"] == 1
+    assert metrics["retrieved_chunks"] == 1
+
+
+@pytest.mark.parametrize(
+    "question, cosine, mode",
+    [
+        ("How does DI work?", 0.60, "grounded"),
+        ("How does DI work?", 0.10, "conversational"),  # unrelated chunks: cite nothing
+        ("Good morning!", 0.60, "conversational"),
+        ("Hi, how does DI work?", 0.60, "grounded"),  # a greeting plus a question
+    ],
+)
+async def test_dense_mode_gate_uses_cosine_not_the_rrf_score(monkeypatch, question, cosine, mode):
+    """Dense mode ranks by RRF (~0.2). Squashing that like a cross-encoder logit
+    gave ~0.54 for everything, so the weak-retrieval gate could never fire."""
+    from app import chain
+
+    chunk = {
+        "id": "c",
+        "content": "FastAPI uses dependency injection.",
+        "metadata": {"file_path": "di.md"},
+        "rerank_score": 0.18,
+        "relevance": cosine,
+    }
+
+    class _Retriever:
+        def retrieve(self, *args, **kwargs):
+            return [chunk]
+
+    async def fake_stream(*args, **kwargs):
+        yield "An answer."
+
+    monkeypatch.setattr(chain, "get_retriever", lambda: _Retriever())
+    monkeypatch.setattr(chain.llm_manager, "stream", fake_stream)
+    events = [event async for event in chain.ask_stream(question, owner="owner")]
+    metrics = next(payload for kind, payload in events if kind == "metrics")
+    assert metrics["answer_mode"] == mode
+    assert metrics["citation_count"] == (1 if mode == "grounded" else 0)

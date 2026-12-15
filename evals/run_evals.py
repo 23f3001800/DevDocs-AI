@@ -4,16 +4,16 @@ What makes it honest
 --------------------
 1. **Corpus ≠ answer key.** Only `data/eval_corpus.json` (the 13 evidence docs,
    extracted by `scripts/build_eval_corpus.py`) is indexed. The questions,
-   expected doc IDs and reference answers in `data/eval_dataset.json` never
+   expected doc IDs and reference answers in `data/eval_dataset*.json` never
    enter the index. `check_no_leakage` enforces this before every run.
 2. **Isolated index.** The corpus is embedded into a throwaway Chroma directory,
    so whatever else lives in your local `./chroma_db` cannot help or hurt.
 3. **Relevance from metadata, not text matching.** A retrieved chunk counts as
    relevant only if its `doc_id` metadata is in the ground truth.
-4. **Unanswerable cases are scored separately.** TC-13 has no relevant doc; it
-   is excluded from retrieval averages and scored as an abstention test.
-5. **No tuning on the test set.** All retrieval knobs (k=5, initial_k=20,
-   rrf_k=60, MiniLM, ms-marco reranker) are the app's defaults, untouched.
+4. **Unanswerable cases are scored separately.** TC-13 and TC-25 have no relevant
+   doc; they are excluded from retrieval averages and scored as abstention tests.
+5. **No tuning here.** All retrieval knobs are the app's defaults, which were
+   chosen on other corpora (evals/tune.py).
 
     python -m evals.run_evals                # retrieval table, all 5 configs
     python -m evals.run_evals --answers      # + LLM answers for the shipped config
@@ -37,7 +37,7 @@ from evals.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET = ROOT / "data" / "eval_dataset.json"
+DEFAULT_DATASET = ROOT / "data" / "eval_dataset_25.json"
 DEFAULT_CORPUS = ROOT / "data" / "eval_corpus.json"
 SHIPPED = "Dense"  # app defaults (app/config.py), tuned by evals/tune.py
 
@@ -57,7 +57,15 @@ def load_json(path: Path) -> list[dict]:
 
 
 def load_cases(path: Path) -> list[dict]:
-    cases = load_json(path)
+    """Read a case list. `{"extends": "base.json", "cases": [...]}` adds to a base set."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and "extends" in raw:
+        cases = [*load_json((path.parent / raw["extends"]).resolve()), *raw["cases"]]
+    else:
+        cases = load_json(path)
+    ids = [case.get("case_id") for case in cases]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{path} has missing or duplicate case_ids")
     required = {"question", "ground_truth_doc_ids", "ground_truth_answer"}
     for index, case in enumerate(cases):
         missing = required - case.keys()
@@ -110,7 +118,7 @@ def build_isolated_index(corpus: list[dict], collection: str = "eval_fixture") -
                 "doc_id": doc["doc_id"],
                 "source": collection,
                 "file_path": doc.get("source_path", doc["doc_id"]),
-                "file_type": "md",
+                "file_type": doc.get("file_type", "md"),
             },
         )
         for doc in corpus

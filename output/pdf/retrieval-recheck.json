@@ -1,0 +1,855 @@
+{
+  "repository": {
+    "database_chunks": 248,
+    "depth/5/3": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 736.7924903337553,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "2bdf14fa96a4e021cf270d0374505609",
+            "cfafb22ae8149589de7caacc9b8a83d2"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "api.py",
+            "models.py"
+          ],
+          "retrieved_chunk_ids": [
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "f12b3581a88cc51849972e2a0a0513e0",
+            "1db451e086fdae9e6131ca8bae308ecc"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "adapters.py"
+          ],
+          "retrieved_chunk_ids": [
+            "bce81d72d08cebc971d23f45cfe50c62",
+            "8c64e768c65b75356d91ff6183521bd9",
+            "04a93c7321b6440277ad645b27abebb3"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/10/5": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 1278.1851883337367,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "cookies.py"
+          ],
+          "retrieved_chunk_ids": [
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "2bdf14fa96a4e021cf270d0374505609",
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "4c561bacafbf8568ce6eadf5147e6f99",
+            "101f037b851286f46d8ac4eef79a86ac"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "f12b3581a88cc51849972e2a0a0513e0",
+            "1db451e086fdae9e6131ca8bae308ecc",
+            "4c561bacafbf8568ce6eadf5147e6f99",
+            "be694beddccdfc6b5dde635864fbf66c"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "retrieved_chunk_ids": [
+            "bce81d72d08cebc971d23f45cfe50c62",
+            "8c64e768c65b75356d91ff6183521bd9",
+            "7acfb8b82a33f8caee0d7f26483aeb53",
+            "04a93c7321b6440277ad645b27abebb3",
+            "c0ba09bb20935baf2c347c16a6f0ec07"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/5": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 3200.739721000597,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "2bdf14fa96a4e021cf270d0374505609",
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "4c561bacafbf8568ce6eadf5147e6f99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "f12b3581a88cc51849972e2a0a0513e0",
+            "1db451e086fdae9e6131ca8bae308ecc",
+            "4c561bacafbf8568ce6eadf5147e6f99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "retrieved_chunk_ids": [
+            "bce81d72d08cebc971d23f45cfe50c62",
+            "8c64e768c65b75356d91ff6183521bd9",
+            "7acfb8b82a33f8caee0d7f26483aeb53",
+            "164b110e0f0b54149481a094fcd4ac9f",
+            "04a93c7321b6440277ad645b27abebb3"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/40/5": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 6170.103687333419,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "2bdf14fa96a4e021cf270d0374505609",
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "4c561bacafbf8568ce6eadf5147e6f99"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "api.py"
+          ],
+          "retrieved_chunk_ids": [
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "037bc25d96f14ccbb264a3517e4457c5",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "f12b3581a88cc51849972e2a0a0513e0"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "retrieved_chunk_ids": [
+            "bce81d72d08cebc971d23f45cfe50c62",
+            "8c64e768c65b75356d91ff6183521bd9",
+            "7acfb8b82a33f8caee0d7f26483aeb53",
+            "164b110e0f0b54149481a094fcd4ac9f",
+            "04a93c7321b6440277ad645b27abebb3"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/8": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.125,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 3099.5508333332205,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "a8afc32c61a4ffa508ffec6bba293801",
+            "2bdf14fa96a4e021cf270d0374505609",
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "4c561bacafbf8568ce6eadf5147e6f99",
+            "101f037b851286f46d8ac4eef79a86ac",
+            "ec7b3df32715d660ea16d6777335bd0d",
+            "bce81d72d08cebc971d23f45cfe50c62"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "api.py",
+            "models.py",
+            "sessions.py",
+            "cookies.py",
+            "sessions.py",
+            "sessions.py"
+          ],
+          "retrieved_chunk_ids": [
+            "cfafb22ae8149589de7caacc9b8a83d2",
+            "911d88f53f548d105b8eb99c09fc5af0",
+            "f12b3581a88cc51849972e2a0a0513e0",
+            "1db451e086fdae9e6131ca8bae308ecc",
+            "4c561bacafbf8568ce6eadf5147e6f99",
+            "101f037b851286f46d8ac4eef79a86ac",
+            "b7cac3db2d2dd8d2bb8f72d8c0224823",
+            "be694beddccdfc6b5dde635864fbf66c"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "sessions.py"
+          ],
+          "retrieved_ids": [
+            "sessions.py",
+            "sessions.py",
+            "sessions.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py",
+            "adapters.py"
+          ],
+          "retrieved_chunk_ids": [
+            "bce81d72d08cebc971d23f45cfe50c62",
+            "8c64e768c65b75356d91ff6183521bd9",
+            "7acfb8b82a33f8caee0d7f26483aeb53",
+            "164b110e0f0b54149481a094fcd4ac9f",
+            "04a93c7321b6440277ad645b27abebb3",
+            "e0a9682351795191d6a7b541f8e6df0f",
+            "c0ba09bb20935baf2c347c16a6f0ec07",
+            "56a8c60e2e4fa802cbacc0d5be29c4cd"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        }
+      ]
+    }
+  },
+  "pdf": {
+    "database_chunks": 423,
+    "depth/5/3": {
+      "recall_at_k": 0.8333333333333334,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 420.09455066666607,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22"
+          ],
+          "retrieved_chunk_ids": [
+            "e79ee23cbcf17c045451dc05fc154cdd",
+            "789b8fc743b67953d68244889b933964",
+            "4ea3e32338286ffd65bae396a4a045be"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-21"
+          ],
+          "retrieved_chunk_ids": [
+            "ce6dc16eb776717859a2e5b21c1c8f0f",
+            "d95fc1d098ad279cececbcfdbb4ec7df",
+            "de859c58d7d79aab24718478e5014a4f"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53"
+          ],
+          "retrieved_chunk_ids": [
+            "1f6ae651d90731b0b5fb68da56f958d6",
+            "35b541332445e5aa5ae26744a13fc174",
+            "cdcbc57ff8003e5610818f815e40139e"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/10/5": {
+      "recall_at_k": 0.8333333333333334,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 660.29129799972,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-36",
+            "page-79"
+          ],
+          "retrieved_chunk_ids": [
+            "e79ee23cbcf17c045451dc05fc154cdd",
+            "789b8fc743b67953d68244889b933964",
+            "4ea3e32338286ffd65bae396a4a045be",
+            "d092491609884ed1460a9b01e3a79553",
+            "b52544ba9350746ecd259c1bf25e777e"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-91",
+            "page-89"
+          ],
+          "retrieved_chunk_ids": [
+            "ce6dc16eb776717859a2e5b21c1c8f0f",
+            "d95fc1d098ad279cececbcfdbb4ec7df",
+            "860a38b12182b49443f45ed9d0ca4b24",
+            "eb7b5874c4070cf1d0b0e8fb3056b7f1",
+            "ffb546039f6a7e5db82c94d869fe9c87"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "retrieved_chunk_ids": [
+            "1f6ae651d90731b0b5fb68da56f958d6",
+            "35b541332445e5aa5ae26744a13fc174",
+            "cdcbc57ff8003e5610818f815e40139e",
+            "a25b5ed5b6b113247cddcc5fbf56dd58",
+            "b9f4f8c74f1c03184ef48baf0a0548a5"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/5": {
+      "recall_at_k": 0.8333333333333334,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 1883.2187773332407,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-89",
+            "page-36"
+          ],
+          "retrieved_chunk_ids": [
+            "e79ee23cbcf17c045451dc05fc154cdd",
+            "789b8fc743b67953d68244889b933964",
+            "4ea3e32338286ffd65bae396a4a045be",
+            "ffb546039f6a7e5db82c94d869fe9c87",
+            "d092491609884ed1460a9b01e3a79553"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-20",
+            "page-91"
+          ],
+          "retrieved_chunk_ids": [
+            "ce6dc16eb776717859a2e5b21c1c8f0f",
+            "d95fc1d098ad279cececbcfdbb4ec7df",
+            "860a38b12182b49443f45ed9d0ca4b24",
+            "8465179315e47ff9d30164f1a3bbb1fc",
+            "eb7b5874c4070cf1d0b0e8fb3056b7f1"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "retrieved_chunk_ids": [
+            "1f6ae651d90731b0b5fb68da56f958d6",
+            "35b541332445e5aa5ae26744a13fc174",
+            "cdcbc57ff8003e5610818f815e40139e",
+            "a25b5ed5b6b113247cddcc5fbf56dd58",
+            "b9f4f8c74f1c03184ef48baf0a0548a5"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/40/5": {
+      "recall_at_k": 0.8333333333333334,
+      "precision_at_k": 0.20000000000000004,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 4114.391506333656,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-34",
+            "page-89"
+          ],
+          "retrieved_chunk_ids": [
+            "e79ee23cbcf17c045451dc05fc154cdd",
+            "789b8fc743b67953d68244889b933964",
+            "4ea3e32338286ffd65bae396a4a045be",
+            "8db280ec4220170af4f8bbacece85eee",
+            "ffb546039f6a7e5db82c94d869fe9c87"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-36",
+            "page-34"
+          ],
+          "retrieved_chunk_ids": [
+            "ce6dc16eb776717859a2e5b21c1c8f0f",
+            "d95fc1d098ad279cececbcfdbb4ec7df",
+            "860a38b12182b49443f45ed9d0ca4b24",
+            "d092491609884ed1460a9b01e3a79553",
+            "8db280ec4220170af4f8bbacece85eee"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89"
+          ],
+          "retrieved_chunk_ids": [
+            "1f6ae651d90731b0b5fb68da56f958d6",
+            "35b541332445e5aa5ae26744a13fc174",
+            "cdcbc57ff8003e5610818f815e40139e",
+            "a25b5ed5b6b113247cddcc5fbf56dd58",
+            "b9f4f8c74f1c03184ef48baf0a0548a5"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "depth/20/8": {
+      "recall_at_k": 0.8333333333333334,
+      "precision_at_k": 0.125,
+      "mrr": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 2026.0946860004576,
+      "cases": 3,
+      "retrieval_cases": 3,
+      "unanswerable_cases": 0,
+      "answer_failures": 0,
+      "unsupported_answers": 0,
+      "case_results": [
+        {
+          "case_id": "REQ-01",
+          "relevant_ids": [
+            "page-20"
+          ],
+          "retrieved_ids": [
+            "page-20",
+            "page-90",
+            "page-22",
+            "page-89",
+            "page-36",
+            "page-79",
+            "page-91",
+            "page-108"
+          ],
+          "retrieved_chunk_ids": [
+            "e79ee23cbcf17c045451dc05fc154cdd",
+            "789b8fc743b67953d68244889b933964",
+            "4ea3e32338286ffd65bae396a4a045be",
+            "ffb546039f6a7e5db82c94d869fe9c87",
+            "d092491609884ed1460a9b01e3a79553",
+            "b52544ba9350746ecd259c1bf25e777e",
+            "eb7b5874c4070cf1d0b0e8fb3056b7f1",
+            "f50dd1ef6a83d5a55870c9e7a40a66cd"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-04",
+          "relevant_ids": [
+            "page-21",
+            "page-22"
+          ],
+          "retrieved_ids": [
+            "page-21",
+            "page-21",
+            "page-68",
+            "page-20",
+            "page-91",
+            "page-89",
+            "page-21",
+            "page-124"
+          ],
+          "retrieved_chunk_ids": [
+            "ce6dc16eb776717859a2e5b21c1c8f0f",
+            "d95fc1d098ad279cececbcfdbb4ec7df",
+            "860a38b12182b49443f45ed9d0ca4b24",
+            "8465179315e47ff9d30164f1a3bbb1fc",
+            "eb7b5874c4070cf1d0b0e8fb3056b7f1",
+            "ffb546039f6a7e5db82c94d869fe9c87",
+            "de859c58d7d79aab24718478e5014a4f",
+            "df5c007884f2eb6b079e2b0976890c80"
+          ],
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        },
+        {
+          "case_id": "REQ-09",
+          "relevant_ids": [
+            "page-34"
+          ],
+          "retrieved_ids": [
+            "page-34",
+            "page-90",
+            "page-53",
+            "page-97",
+            "page-89",
+            "page-34",
+            "page-98",
+            "page-34"
+          ],
+          "retrieved_chunk_ids": [
+            "1f6ae651d90731b0b5fb68da56f958d6",
+            "35b541332445e5aa5ae26744a13fc174",
+            "cdcbc57ff8003e5610818f815e40139e",
+            "a25b5ed5b6b113247cddcc5fbf56dd58",
+            "b9f4f8c74f1c03184ef48baf0a0548a5",
+            "733c9831c30ab0362d551438ad07cd0f",
+            "1ccc48b256edbddc53b9afe06052d323",
+            "8db280ec4220170af4f8bbacece85eee"
+          ],
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.125,
+          "mrr": 1.0
+        }
+      ]
+    }
+  }
+}

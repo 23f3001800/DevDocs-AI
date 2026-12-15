@@ -1,0 +1,11 @@
+{
+  "url": "https://requests.readthedocs.io/_/downloads/en/latest/pdf/",
+  "download_date": "2026-11-07",
+  "release": "2.34.2",
+  "pages": 125,
+  "sha256": "5c7981801d8572f647907584eccc5237e6e76a5232de8f4fbeeb53e93825243d",
+  "repository_revision": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+  "generation_status": "incomplete_provider_failure",
+  "generation_errors": ["Gemini HTTP 503 UNAVAILABLE, model high demand", "OpenRouter HTTP 402, insufficient credits"],
+  "label_granularity": "source file for code, physical page for official PDF"
+}

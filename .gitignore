@@ -18,6 +18,7 @@ data/*
 !data/eval_dataset.json
 !data/eval_corpus.json
 !data/eval_keypoints.json
+!data/eval_dataset_25.json
 
 # Coverage
 .coverage

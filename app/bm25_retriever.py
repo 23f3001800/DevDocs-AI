@@ -3,7 +3,7 @@
 BM25 matches literal tokens (identifiers, error codes, version strings) that
 dense embeddings blur. It is off by default (RETRIEVAL_SPARSE=false): on the
 DEV benchmarks the tuned hybrid tied dense-only, and on TEST it was ~1 nDCG
-point ahead (README → Evaluation). It stays
+point ahead (docs/EVALUATION.md). It stays
 available, tuned, for corpora where exact tokens matter more.
 
 What was tuned on the DEV benchmarks (python -m evals.tune):

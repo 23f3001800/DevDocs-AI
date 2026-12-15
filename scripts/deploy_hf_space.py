@@ -27,7 +27,7 @@ VARIABLES = {
     "PORT": "8000",  # must match app_port in the Space card
     "SESSION_COOKIE_SECURE": "true",  # *.hf.space is HTTPS
     "TRUST_PROXY_HEADERS": "true",  # behind HF's proxy: rate-limit per client
-    "RETRIEVAL_SPARSE": "false",  # benchmark-tuned defaults (README → Evaluation)
+    "RETRIEVAL_SPARSE": "false",  # benchmark-tuned defaults (docs/EVALUATION.md)
     "RERANK_MODE": "none",
     "OMP_NUM_THREADS": "2",  # free CPU basic = 2 vCPU
     "TOKENIZERS_PARALLELISM": "false",

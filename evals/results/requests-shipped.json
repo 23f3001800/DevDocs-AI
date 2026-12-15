@@ -1,0 +1,4676 @@
+{
+  "pdf": {
+    "retrieval": {
+      "Dense": {
+        "summary": {
+          "hit@1": 0.43478260869565216,
+          "recall@3": 0.5869565217391305,
+          "recall@5": 0.7391304347826086,
+          "mrr": 0.5543478260869565,
+          "latency_ms_p50": 37.74275199998556,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-36",
+              "page-17",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-36",
+              "page-103",
+              "page-105"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-20",
+              "page-89",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-73",
+              "page-20",
+              "page-21",
+              "page-19"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-99",
+              "page-29",
+              "page-91",
+              "page-22",
+              "page-101"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-24",
+              "page-100",
+              "page-98",
+              "page-66"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-24",
+              "page-19"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-34",
+              "page-98",
+              "page-97",
+              "page-35"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-10",
+              "page-89",
+              "page-58"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-92",
+              "page-97",
+              "page-93",
+              "page-100",
+              "page-101"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-99",
+              "page-98",
+              "page-23",
+              "page-97",
+              "page-92"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-94",
+              "page-75",
+              "page-26",
+              "page-97",
+              "page-96"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-38",
+              "page-91",
+              "page-93",
+              "page-99",
+              "page-97"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-95",
+              "page-88",
+              "page-60",
+              "page-75"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-95",
+              "page-98",
+              "page-19",
+              "page-64"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-13",
+              "page-10",
+              "page-17",
+              "page-90",
+              "page-93"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-15"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-81",
+              "page-18",
+              "page-80",
+              "page-74",
+              "page-90"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-81",
+              "page-94",
+              "page-66",
+              "page-64"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-98",
+              "page-36",
+              "page-24",
+              "page-88"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-37",
+              "page-82",
+              "page-39",
+              "page-68"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-101",
+              "page-91",
+              "page-93",
+              "page-37"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-94",
+              "page-28",
+              "page-95",
+              "page-25",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          }
+        ]
+      },
+      "BM25": {
+        "summary": {
+          "hit@1": 0.4782608695652174,
+          "recall@3": 0.5869565217391305,
+          "recall@5": 0.6739130434782609,
+          "mrr": 0.5557971014492754,
+          "latency_ms_p50": 0.2585080001153983,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-26",
+              "page-22",
+              "page-98",
+              "page-13",
+              "page-90"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-103",
+              "page-26",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-65",
+              "page-103",
+              "page-53",
+              "page-15"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-22",
+              "page-33",
+              "page-70",
+              "page-24"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-23",
+              "page-93",
+              "page-29"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-100",
+              "page-67",
+              "page-62",
+              "page-7",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-97",
+              "page-36",
+              "page-24",
+              "page-15"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-34",
+              "page-70"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-90",
+              "page-34",
+              "page-98",
+              "page-35"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-74",
+              "page-93",
+              "page-12",
+              "page-86",
+              "page-22"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-70",
+              "page-98",
+              "page-42"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-70",
+              "page-91",
+              "page-65"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-21",
+              "page-38",
+              "page-65",
+              "page-64"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-95",
+              "page-108",
+              "page-11",
+              "page-66"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-109",
+              "page-110",
+              "page-82",
+              "page-33"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-21",
+              "page-20",
+              "page-10",
+              "page-15",
+              "page-70"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-70",
+              "page-64",
+              "page-93",
+              "page-7"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-74",
+              "page-21",
+              "page-113",
+              "page-18",
+              "page-70"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-70",
+              "page-65",
+              "page-57",
+              "page-59"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-43",
+              "page-30"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-85",
+              "page-92",
+              "page-32",
+              "page-109",
+              "page-37"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-91",
+              "page-13",
+              "page-67",
+              "page-59"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-94",
+              "page-95",
+              "page-28",
+              "page-27",
+              "page-104"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          }
+        ]
+      },
+      "Hybrid (RRF)": {
+        "summary": {
+          "hit@1": 0.5217391304347826,
+          "recall@3": 0.7608695652173914,
+          "recall@5": 0.7608695652173914,
+          "mrr": 0.6376811594202898,
+          "latency_ms_p50": 42.36399299998084,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-79",
+              "page-103",
+              "page-36"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-103",
+              "page-36"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-103",
+              "page-20",
+              "page-104"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-73",
+              "page-124",
+              "page-20"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-29",
+              "page-22",
+              "page-99",
+              "page-23",
+              "page-92"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-100",
+              "page-24",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-24",
+              "page-66",
+              "page-19"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-34",
+              "page-98",
+              "page-35",
+              "page-97"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-89",
+              "page-98",
+              "page-10"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-92",
+              "page-86",
+              "page-100",
+              "page-22"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-99",
+              "page-23",
+              "page-98",
+              "page-97",
+              "page-92"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-94",
+              "page-97",
+              "page-96",
+              "page-70"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-38",
+              "page-27",
+              "page-97",
+              "page-91",
+              "page-93"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-95",
+              "page-88",
+              "page-12",
+              "page-60"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-95",
+              "page-19",
+              "page-109"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-10",
+              "page-21",
+              "page-90",
+              "page-17",
+              "page-13"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-93"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-18",
+              "page-74",
+              "page-81",
+              "page-80",
+              "page-90"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-81",
+              "page-94",
+              "page-66",
+              "page-80"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-66"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-37",
+              "page-68",
+              "page-92",
+              "page-38"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-91",
+              "page-101",
+              "page-37",
+              "page-69"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-94",
+              "page-28",
+              "page-95",
+              "page-25",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          }
+        ]
+      },
+      "Dense + Rerank": {
+        "summary": {
+          "hit@1": 0.6956521739130435,
+          "recall@3": 0.8260869565217391,
+          "recall@5": 0.8913043478260869,
+          "mrr": 0.7913043478260869,
+          "latency_ms_p50": 1537.1190710000064,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-36",
+              "page-91",
+              "page-79"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-26",
+              "page-11",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-20",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-36",
+              "page-20",
+              "page-73"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-93",
+              "page-29",
+              "page-101"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-62",
+              "page-24",
+              "page-100",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-66",
+              "page-101",
+              "page-86"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-89",
+              "page-98",
+              "page-124"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-50",
+              "page-92",
+              "page-100",
+              "page-99"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-29",
+              "page-43"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-97",
+              "page-76",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-99",
+              "page-91",
+              "page-13",
+              "page-38"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-60",
+              "page-88",
+              "page-95"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-19",
+              "page-16",
+              "page-64",
+              "page-12",
+              "page-125"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-10",
+              "page-90",
+              "page-92",
+              "page-20",
+              "page-11"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-15",
+              "page-14",
+              "page-25",
+              "page-64"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-18",
+              "page-74",
+              "page-81",
+              "page-89",
+              "page-86"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-66",
+              "page-81",
+              "page-80",
+              "page-64"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-88"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-102",
+              "page-37",
+              "page-13"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-13",
+              "page-29",
+              "page-67",
+              "page-101",
+              "page-91"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-77",
+              "page-24",
+              "page-27",
+              "page-25"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Hybrid + Rerank": {
+        "summary": {
+          "hit@1": 0.6956521739130435,
+          "recall@3": 0.8478260869565217,
+          "recall@5": 0.8478260869565217,
+          "mrr": 0.7753623188405797,
+          "latency_ms_p50": 2458.1889709997995,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-22",
+              "page-90",
+              "page-36",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-26",
+              "page-21",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-20",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-22",
+              "page-36"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-93",
+              "page-29",
+              "page-101"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-62",
+              "page-67",
+              "page-24",
+              "page-98",
+              "page-100"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-66",
+              "page-101",
+              "page-86"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-89",
+              "page-98",
+              "page-35"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-50",
+              "page-92",
+              "page-100",
+              "page-99"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-89",
+              "page-99",
+              "page-72",
+              "page-29"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-97",
+              "page-76",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-99",
+              "page-91",
+              "page-21",
+              "page-13"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-66",
+              "page-60",
+              "page-88",
+              "page-95"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-19",
+              "page-16",
+              "page-64",
+              "page-12",
+              "page-125"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-10",
+              "page-90",
+              "page-89",
+              "page-92",
+              "page-20"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-15",
+              "page-14",
+              "page-25",
+              "page-64"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-18",
+              "page-86",
+              "page-74",
+              "page-81",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-66",
+              "page-81",
+              "page-80",
+              "page-64"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-69",
+              "page-61"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-102",
+              "page-37",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-13",
+              "page-29",
+              "page-67",
+              "page-109",
+              "page-101"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-77",
+              "page-24",
+              "page-27",
+              "page-25"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      }
+    },
+    "best_relevance": {
+      "REQ-01": 0.59,
+      "REQ-02": 0.55,
+      "REQ-03": 0.539,
+      "REQ-04": 0.56,
+      "REQ-05": 0.654,
+      "REQ-06": 0.594,
+      "REQ-07": 0.633,
+      "REQ-08": 0.533,
+      "REQ-09": 0.507,
+      "REQ-10": 0.515,
+      "REQ-11": 0.497,
+      "REQ-12": 0.535,
+      "REQ-13": 0.53,
+      "REQ-14": 0.482,
+      "REQ-15": 0.623,
+      "REQ-16": 0.408,
+      "REQ-17": 0.569,
+      "REQ-18": 0.58,
+      "REQ-19": 0.613,
+      "REQ-20": 0.294,
+      "REQ-21": 0.715,
+      "REQ-22": 0.641,
+      "REQ-23": 0.351,
+      "REQ-24": 0.58,
+      "REQ-25": 0.429
+    }
+  },
+  "code": {
+    "retrieval": {
+      "Dense": {
+        "summary": {
+          "hit@1": 0.782608695652174,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.8913043478260869,
+          "latency_ms_p50": 18.186375999903248,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "cookies.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "models.py",
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "sessions.py",
+              "models.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "hooks.py",
+              "api.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "sessions.py",
+              "auth.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "models.py",
+              "exceptions.py",
+              "status_codes.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "models.py",
+              "sessions.py",
+              "utils.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "models.py",
+              "_types.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "api.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "adapters.py",
+              "exceptions.py",
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "auth.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "auth.py",
+              "utils.py",
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "models.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "BM25": {
+        "summary": {
+          "hit@1": 0.43478260869565216,
+          "recall@3": 0.9130434782608695,
+          "recall@5": 0.9130434782608695,
+          "mrr": 0.6521739130434783,
+          "latency_ms_p50": 0.19696700019267155,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "utils.py",
+              "sessions.py",
+              "api.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "models.py",
+              "utils.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "certs.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "adapters.py",
+              "models.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "adapters.py",
+              "models.py",
+              "utils.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "sessions.py",
+              "api.py",
+              "models.py",
+              "utils.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "sessions.py",
+              "hooks.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "models.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "models.py",
+              "exceptions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "utils.py",
+              "status_codes.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "sessions.py",
+              "models.py",
+              "structures.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "api.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "api.py",
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "sessions.py",
+              "models.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "utils.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "adapters.py",
+              "auth.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "utils.py",
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "models.py",
+              "utils.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Hybrid (RRF)": {
+        "summary": {
+          "hit@1": 0.782608695652174,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.8913043478260869,
+          "latency_ms_p50": 17.16083099995558,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "cookies.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "models.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "models.py",
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "sessions.py",
+              "utils.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "hooks.py",
+              "sessions.py",
+              "models.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "sessions.py",
+              "auth.py",
+              "models.py",
+              "_types.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "models.py",
+              "utils.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "models.py",
+              "exceptions.py",
+              "adapters.py",
+              "status_codes.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "models.py",
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "models.py",
+              "api.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "sessions.py",
+              "api.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "adapters.py",
+              "utils.py",
+              "exceptions.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "sessions.py",
+              "auth.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "utils.py",
+              "adapters.py",
+              "sessions.py",
+              "auth.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "models.py",
+              "_types.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Dense + Rerank": {
+        "summary": {
+          "hit@1": 0.782608695652174,
+          "recall@3": 0.8695652173913043,
+          "recall@5": 0.9130434782608695,
+          "mrr": 0.8347826086956521,
+          "latency_ms_p50": 1720.4593240001032,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "sessions.py",
+              "api.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "sessions.py",
+              "utils.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "models.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "adapters.py",
+              "api.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "adapters.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "hooks.py",
+              "sessions.py",
+              "_types.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "sessions.py",
+              "auth.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "models.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "models.py",
+              "adapters.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "cookies.py",
+              "sessions.py",
+              "api.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "models.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "exceptions.py",
+              "utils.py",
+              "models.py",
+              "status_codes.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "auth.py",
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "models.py",
+              "cookies.py",
+              "structures.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Hybrid + Rerank": {
+        "summary": {
+          "hit@1": 0.782608695652174,
+          "recall@3": 0.8695652173913043,
+          "recall@5": 0.9130434782608695,
+          "mrr": 0.8347826086956521,
+          "latency_ms_p50": 2406.470141,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "sessions.py",
+              "utils.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "sessions.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "sessions.py",
+              "api.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "sessions.py",
+              "utils.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "models.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "adapters.py",
+              "api.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "adapters.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "sessions.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "hooks.py",
+              "sessions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "sessions.py",
+              "auth.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "models.py",
+              "exceptions.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "models.py",
+              "adapters.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "cookies.py",
+              "sessions.py",
+              "api.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "models.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "sessions.py",
+              "api.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "sessions.py",
+              "models.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "exceptions.py",
+              "utils.py",
+              "models.py",
+              "status_codes.py",
+              "adapters.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "auth.py",
+              "sessions.py",
+              "utils.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "adapters.py",
+              "sessions.py"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "models.py",
+              "cookies.py"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      }
+    },
+    "best_relevance": {
+      "REQ-01": 0.625,
+      "REQ-02": 0.607,
+      "REQ-03": 0.504,
+      "REQ-04": 0.605,
+      "REQ-05": 0.561,
+      "REQ-06": 0.483,
+      "REQ-07": 0.591,
+      "REQ-08": 0.513,
+      "REQ-09": 0.424,
+      "REQ-10": 0.445,
+      "REQ-11": 0.48,
+      "REQ-12": 0.542,
+      "REQ-13": 0.558,
+      "REQ-14": 0.479,
+      "REQ-15": 0.527,
+      "REQ-16": 0.351,
+      "REQ-17": 0.531,
+      "REQ-18": 0.492,
+      "REQ-19": 0.483,
+      "REQ-20": 0.327,
+      "REQ-21": 0.473,
+      "REQ-22": 0.546,
+      "REQ-23": 0.52,
+      "REQ-24": 0.478,
+      "REQ-25": 0.35
+    }
+  },
+  "pdf-chunk600": {
+    "retrieval": {
+      "Dense": {
+        "summary": {
+          "hit@1": 0.43478260869565216,
+          "recall@3": 0.7608695652173914,
+          "recall@5": 0.8913043478260869,
+          "mrr": 0.644927536231884,
+          "latency_ms_p50": 12.53734700003406,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-36",
+              "page-103",
+              "page-110"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-104",
+              "page-103",
+              "page-105"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-89",
+              "page-19",
+              "page-103",
+              "page-20"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-73",
+              "page-125",
+              "page-103",
+              "page-19"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-99",
+              "page-22",
+              "page-29"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-24",
+              "page-98",
+              "page-66",
+              "page-101",
+              "page-35"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-88"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-97",
+              "page-34",
+              "page-35",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-99",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-23",
+              "page-92",
+              "page-101",
+              "page-99",
+              "page-100"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-97",
+              "page-23",
+              "page-98",
+              "page-99"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-94",
+              "page-20",
+              "page-85"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-91",
+              "page-37",
+              "page-63",
+              "page-38"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-95",
+              "page-12",
+              "page-49"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-95",
+              "page-16",
+              "page-35",
+              "page-19"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-93",
+              "page-13",
+              "page-5",
+              "page-90",
+              "page-92"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-15"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-81",
+              "page-18",
+              "page-80",
+              "page-90"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-81",
+              "page-108"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-88",
+              "page-60"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-85",
+              "page-37",
+              "page-68",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-101",
+              "page-92",
+              "page-13",
+              "page-29"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.25
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-94",
+              "page-28",
+              "page-95",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          }
+        ]
+      },
+      "BM25": {
+        "summary": {
+          "hit@1": 0.5652173913043478,
+          "recall@3": 0.717391304347826,
+          "recall@5": 0.717391304347826,
+          "mrr": 0.644927536231884,
+          "latency_ms_p50": 0.14963400008127792,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-15",
+              "page-91",
+              "page-20",
+              "page-22",
+              "page-70"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-21",
+              "page-34",
+              "page-10"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-21",
+              "page-103",
+              "page-65"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-22",
+              "page-70",
+              "page-33"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-29",
+              "page-23",
+              "page-93"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-100",
+              "page-67",
+              "page-60",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-97",
+              "page-21",
+              "page-15"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-70",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-90",
+              "page-53",
+              "page-15"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-74",
+              "page-43",
+              "page-86",
+              "page-64"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-98",
+              "page-72"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-70",
+              "page-94",
+              "page-21"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-38",
+              "page-21",
+              "page-65"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-95",
+              "page-11",
+              "page-108",
+              "page-43"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-82",
+              "page-16",
+              "page-70",
+              "page-110",
+              "page-95"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-21",
+              "page-70",
+              "page-20",
+              "page-10",
+              "page-92"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-64",
+              "page-70",
+              "page-93",
+              "page-25"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-74",
+              "page-18",
+              "page-70",
+              "page-33",
+              "page-21"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-70",
+              "page-65",
+              "page-57"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-61",
+              "page-44",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-85",
+              "page-37",
+              "page-70",
+              "page-21",
+              "page-102"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-13",
+              "page-91",
+              "page-59",
+              "page-100",
+              "page-67"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-27",
+              "page-95",
+              "page-94",
+              "page-25"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Hybrid (RRF)": {
+        "summary": {
+          "hit@1": 0.6521739130434783,
+          "recall@3": 0.8043478260869565,
+          "recall@5": 0.8043478260869565,
+          "mrr": 0.7318840579710144,
+          "latency_ms_p50": 37.30206600016572,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-36",
+              "page-91",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-103",
+              "page-104"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-20",
+              "page-103",
+              "page-21"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-73",
+              "page-24",
+              "page-125",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-29",
+              "page-99",
+              "page-97",
+              "page-24"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-24",
+              "page-98",
+              "page-101",
+              "page-100"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-24",
+              "page-101"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-34",
+              "page-97",
+              "page-98"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-90",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-92",
+              "page-23",
+              "page-100",
+              "page-86"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-98",
+              "page-97"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-94",
+              "page-70"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-38",
+              "page-37",
+              "page-91",
+              "page-63"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-95",
+              "page-12",
+              "page-27",
+              "page-88"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-95",
+              "page-19",
+              "page-109"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-90",
+              "page-5",
+              "page-10",
+              "page-93",
+              "page-21"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-93"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-81",
+              "page-18",
+              "page-74",
+              "page-80"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-81",
+              "page-66"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-98",
+              "page-88"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-85",
+              "page-37",
+              "page-102",
+              "page-68"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-13",
+              "page-101",
+              "page-100",
+              "page-48"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-94",
+              "page-95",
+              "page-27"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Dense + Rerank": {
+        "summary": {
+          "hit@1": 0.6956521739130435,
+          "recall@3": 0.7391304347826086,
+          "recall@5": 0.782608695652174,
+          "mrr": 0.7478260869565218,
+          "latency_ms_p50": 682.8692230001252,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-89",
+              "page-36",
+              "page-91"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-11",
+              "page-90",
+              "page-19"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-21",
+              "page-20",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-68",
+              "page-20",
+              "page-91",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-29",
+              "page-101",
+              "page-99",
+              "page-100"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-62",
+              "page-24",
+              "page-60",
+              "page-98",
+              "page-100"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-66",
+              "page-86"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-97"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-90",
+              "page-97",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-92",
+              "page-99",
+              "page-100"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-100"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-94",
+              "page-76"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-99",
+              "page-91",
+              "page-21",
+              "page-63"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-95",
+              "page-88"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-19",
+              "page-109",
+              "page-68",
+              "page-95"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-10",
+              "page-90",
+              "page-92",
+              "page-85",
+              "page-11"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-64"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-18",
+              "page-74",
+              "page-57",
+              "page-81"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-66",
+              "page-57",
+              "page-81"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-60",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-102",
+              "page-37",
+              "page-101",
+              "page-27"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-13",
+              "page-101",
+              "page-67",
+              "page-91",
+              "page-100"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-27",
+              "page-24",
+              "page-12",
+              "page-95"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "Hybrid + Rerank": {
+        "summary": {
+          "hit@1": 0.7391304347826086,
+          "recall@3": 0.782608695652174,
+          "recall@5": 0.8260869565217391,
+          "mrr": 0.7913043478260869,
+          "latency_ms_p50": 1387.6527969998733,
+          "cases": 23
+        },
+        "per_case": [
+          {
+            "case_id": "REQ-01",
+            "retrieved": [
+              "page-20",
+              "page-90",
+              "page-22",
+              "page-34",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-02",
+            "retrieved": [
+              "page-20",
+              "page-21",
+              "page-108",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-03",
+            "retrieved": [
+              "page-19",
+              "page-21",
+              "page-20",
+              "page-103"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-04",
+            "retrieved": [
+              "page-21",
+              "page-68",
+              "page-36",
+              "page-34"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-05",
+            "retrieved": [
+              "page-22",
+              "page-93",
+              "page-29",
+              "page-101"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-06",
+            "retrieved": [
+              "page-62",
+              "page-24",
+              "page-67",
+              "page-60",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-07",
+            "retrieved": [
+              "page-36",
+              "page-66",
+              "page-86"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-08",
+            "retrieved": [
+              "page-35",
+              "page-98",
+              "page-97"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-09",
+            "retrieved": [
+              "page-34",
+              "page-90",
+              "page-53",
+              "page-97",
+              "page-89"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-10",
+            "retrieved": [
+              "page-93",
+              "page-92",
+              "page-99",
+              "page-100"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-11",
+            "retrieved": [
+              "page-23",
+              "page-99",
+              "page-89",
+              "page-100"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-12",
+            "retrieved": [
+              "page-26",
+              "page-94"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-13",
+            "retrieved": [
+              "page-27",
+              "page-99",
+              "page-91",
+              "page-21",
+              "page-63"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-14",
+            "retrieved": [
+              "page-12",
+              "page-108",
+              "page-66",
+              "page-95",
+              "page-60"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-15",
+            "retrieved": [
+              "page-16",
+              "page-19",
+              "page-109",
+              "page-68",
+              "page-108"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-16",
+            "retrieved": [
+              "page-10",
+              "page-90",
+              "page-92",
+              "page-85",
+              "page-11"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr": 0.2
+          },
+          {
+            "case_id": "REQ-17",
+            "retrieved": [
+              "page-85",
+              "page-25",
+              "page-14",
+              "page-64"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-18",
+            "retrieved": [
+              "page-18",
+              "page-86",
+              "page-74",
+              "page-57",
+              "page-81"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-19",
+            "retrieved": [
+              "page-18",
+              "page-66",
+              "page-57",
+              "page-81"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-20",
+            "retrieved": [
+              "page-36",
+              "page-60",
+              "page-43",
+              "page-98"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "case_id": "REQ-21",
+            "retrieved": [
+              "page-102",
+              "page-37",
+              "page-101",
+              "page-67"
+            ],
+            "hit@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "case_id": "REQ-22",
+            "retrieved": [
+              "page-29",
+              "page-13",
+              "page-101",
+              "page-67",
+              "page-91"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "case_id": "REQ-23",
+            "retrieved": [
+              "page-28",
+              "page-27",
+              "page-24",
+              "page-77",
+              "page-12"
+            ],
+            "hit@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      }
+    },
+    "best_relevance": {
+      "REQ-01": 0.608,
+      "REQ-02": 0.583,
+      "REQ-03": 0.588,
+      "REQ-04": 0.577,
+      "REQ-05": 0.648,
+      "REQ-06": 0.557,
+      "REQ-07": 0.604,
+      "REQ-08": 0.535,
+      "REQ-09": 0.598,
+      "REQ-10": 0.517,
+      "REQ-11": 0.561,
+      "REQ-12": 0.569,
+      "REQ-13": 0.583,
+      "REQ-14": 0.504,
+      "REQ-15": 0.659,
+      "REQ-16": 0.39,
+      "REQ-17": 0.636,
+      "REQ-18": 0.565,
+      "REQ-19": 0.648,
+      "REQ-20": 0.411,
+      "REQ-21": 0.764,
+      "REQ-22": 0.651,
+      "REQ-23": 0.445,
+      "REQ-24": 0.58,
+      "REQ-25": 0.41
+    }
+  }
+}
