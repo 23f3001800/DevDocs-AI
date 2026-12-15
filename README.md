@@ -1,286 +1,35 @@
 # DevDocs AI
 
-**RAG over any GitHub repo or docs site — instant, grounded answers from your codebase, no sign-up required.**
+**Ask questions about any GitHub repo, docs site or PDF, and get streamed answers with their sources. No sign-up.**
 
-[![CI/CD](https://github.com/23f3001800/DevDocs-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/23f3001800/DevDocs-AI/actions)
-[![Docker](https://img.shields.io/badge/docker-ready-blue?logo=docker)](Dockerfile)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI/CD](https://github.com/23f3001800/DevDocs-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/23f3001800/DevDocs-AI/actions) [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python)](https://python.org) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
----
+| Demo | Architecture |
+|:---:|:---:|
+| <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-## The Problem
+| **0.60 → 0.85** | **0.41 → 0.52** | **0 s reranking** |
+|:---:|:---:|:---:|
+| Search quality (nDCG@10) on 500 unseen StackOverflow questions. A second test set moved less: 0.37 → 0.40 | Share of answer claims backed by the sources, 60 questions | Removed a step that cost ~6.5 s per question on a laptop CPU |
 
-Developers waste **hours** searching through docs, README files, and source code to find answers. Existing search tools return keyword matches — not answers. LLMs hallucinate when they don't have your specific docs.
-
-**DevDocs AI** solves this by combining:
-- **Hybrid retrieval** (dense + sparse + reranking) for precision
-- **Gemini** for grounded, citation-backed answers
-- **SSE streaming** for instant time-to-first-token
+**Retrieval mode chosen by eval:** dense search is the default; hybrid (BM25) and reranking are settings for corpora where the eval favours them. [Evaluation and limits](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
-## Architecture Overview
+## How it works
 
-<p align="center">
-  <img src="assets/pipeline-flow.svg" width="100%" alt="DevDocs AI system architecture" />
-</p>
+1. **Add a source.** Give it a GitHub repo, a docs URL or a PDF. The text is split into chunks, turned into vectors with MiniLM and stored in ChromaDB.
+2. **Ask a question.** The app finds the 5 chunks closest in meaning to your question.
+3. **Get an answer.** Gemini writes an answer from those chunks only, streamed word by word, with the source paths listed.
+4. **If Gemini fails** before the first word, OpenRouter answers instead.
 
-## How It Works — Anonymous Per-Session
-
-There is **no login, no account, no roles**. The server issues an opaque, signed `HttpOnly`, `SameSite=Lax` session cookie. The browser sends it automatically; client-supplied owner identifiers are ignored, so changing a header cannot impersonate another session.
-The verified session is the owner of everything:
-
-- **Private knowledge base** — chunks you ingest are visible only to your session.
-- **Private chat history** — conversations and messages are scoped to your session.
-- **Free daily limit** — each session gets `FREE_DAILY_LIMIT` (default **5**) free questions per UTC day on the server's Gemini key.
-- **BYOK to continue** — send your own Gemini key as `X-Api-Key` and the daily limit no longer applies (your key, your quota).
-
-Gemini is the only LLM provider. Without a server key the app falls back to a mock provider for local/offline work, and refuses to boot in production.
+**No accounts.** Your browser gets a signed cookie, and your documents and chats belong to that cookie. Each session gets 5 free questions a day (`FREE_DAILY_LIMIT`); failed answers are not counted. To continue past the limit, add your own Gemini key in the app.
 
 ---
 
-## Key Features
+## Quick start
 
-| Feature | Implementation |
-|---------|---------------|
-| 🔍 **Hybrid Search** | Dense embeddings (MiniLM) + BM25 sparse + RRF fusion |
-| 🎯 **Cross-Encoder Reranking** | ms-marco-MiniLM-L-6-v2 for final precision |
-| ⚡ **Streaming Answers** | Server-Sent Events, real-time token delivery (~300ms TTFT) |
-| 🧑‍💻 **Anonymous sessions** | Signed HttpOnly cookie scopes a private KB + chat history — no account required |
-| 🔑 **BYOK** | Bring your own Gemini key to answer past the free daily limit |
-| 🐳 **Production Docker** | Multi-stage, non-root, HEALTHCHECK, CPU-only torch, models baked in |
-| 📈 **Observability** | Optional LangSmith tracing + embedding cache metrics |
-| 🚀 **Zero Cold Start** | Models baked into the image + pre-warmed on startup |
-
----
-
-## Evaluation
-
-### Independent open-source benchmark
-
-The Requests repository at revision `3c7baaa05ab4aa49cc819ce3a819d260de19c157` is evaluated separately from the official 125-page Requests 2.34.2 documentation PDF downloaded from Read the Docs. Application chunking and isolated Chroma collections contain 248 code chunks and 423 PDF chunks. Code uses the configured 1200/100 character settings, and PDF text uses 600/60. Questions and reference answers remain in evaluation files. The PDF, extracted text, checksum, and raw rankings are saved under `output/pdf/`.
-
-| Corpus / strategy | Chunk / overlap | Recall@5 | MRR | Local retrieval ms |
-|---|---:|---:|---:|---:|
-| Requests code / Dense | 1200 / 100 | 1.000 | 0.877 | 37 |
-| Requests code / BM25 | 1200 / 100 | 0.870 | 0.625 | 2 |
-| Requests code / Hybrid | 1200 / 100 | 1.000 | 0.811 | 8 |
-| Requests code / Reranking | 1200 / 100 | 0.913 | 0.828 | 4685 |
-| Official PDF / Dense | 600 / 60 | 0.891 | 0.641 | 6 |
-| Official PDF / BM25 | 600 / 60 | 0.587 | 0.501 | 1 |
-| Official PDF / Hybrid | 600 / 60 | 0.739 | 0.688 | 6 |
-| Official PDF / Reranking | 600 / 60 | 0.870 | 0.835 | 2399 |
-
-These 25-case results average retrieval quality over 23 answerable cases. Two absent-answer questions are retained separately. Code labels identify source files. Official PDF labels identify physical evidence pages, including multiple pages where required. Code Recall@5 equals Hit Rate@5 because each answerable code question has one labeled file. Code unique-document Precision@5 consequently equals Recall@5 divided by five. Per-question rankings and MRR distinguish ordering differences.
-
-### External Generation Quality - LLM-as-a-Judge
-
-| Corpus / strategy | Evaluation method | Generator / judge model | Cases | Correctness (LLM judge) | Faithfulness (LLM judge) | Citation correctness (LLM judge) | False abstentions / 23 | Unsupported answers / 2 |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| Requests code / Dense | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.952 | 1.000 | 1.000 | 3 | 0 |
-| Requests code / BM25 | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.772 | 0.932 | 0.912 | 9 | 0 |
-| Requests code / Hybrid | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.884 | 0.976 | 0.960 | 2 | 0 |
-| Requests code / Reranking | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.888 | 0.992 | 0.960 | 2 | 0 |
-| Official PDF / Dense | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.980 | 0.992 | 0.992 | 0 | 0 |
-| Official PDF / BM25 | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.924 | 1.000 | 1.000 | 5 | 0 |
-| Official PDF / Hybrid | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.952 | 1.000 | 1.000 | 1 | 0 |
-| Official PDF / Reranking | LLM-as-a-Judge | Gemini 3.1 Flash Lite / same | 25 | 0.956 | 1.000 | 1.000 | 0 | 0 |
-
-Each case uses one Gemini API call to generate an answer and another to judge correctness against the reference answer, faithfulness against retrieved contexts, and citation correctness against cited sources. Judge scores range from 0 to 1 and are averaged over all 25 cases per row. Generator and judge share `gemini-3.1-flash-lite`, which can introduce correlated errors and self-evaluation bias. False abstentions count `has_answer=false` on the 23 labeled answerable cases. Unsupported answers count `has_answer=true` on the two labeled absent-answer cases. Those two counts use deterministic checks of the generated flags.
-
-The run completed November 11, 2026 with 200 generated answers, 200 completed API judgments, and 408 recorded attempts including interrupted or failed calls. Requests were paced eight seconds apart. Explicit JSON schemas were introduced after one malformed judge response, and completed earlier responses were retained. API responses, contexts, references, usage, and judge explanations are checkpointed in `output/pdf/gemini-generation.json`. Fallback is disabled. The generation comparison supplies each strategy's retrieved contexts directly to Gemini and bypasses the application's relevance gate. Answerable cases reuse the saved retrieval chunks. Absent-answer cases use fresh isolated retrieval because earlier retrieval files excluded them. Retrieval Recall, Precision, Hit Rate, and MRR use deterministic evidence-ID comparisons. These generation scores use one sample per case and same-model API judgments.
-
-### External Candidate and Context Ablation
-
-Candidate K is the depth of each retrieval branch before union and reranking. Measurements use the application cross-encoder and Chroma retrieval path.
-
-| Corpus | Candidate K | Final K | Recall@K | Precision@K | MRR | Local ms |
-|---|---:|---:|---:|---:|---:|---:|
-| Requests code | 5 | 3 | 0.913 | 0.304 | 0.841 | 729 |
-| Requests code | 10 | 5 | 0.913 | 0.183 | 0.830 | 1540 |
-| Requests code | 20 | 5 | 0.913 | 0.183 | 0.828 | 3405 |
-| Requests code | 40 | 5 | 0.913 | 0.183 | 0.824 | 8329 |
-| Requests code | 20 | 8 | 0.957 | 0.120 | 0.835 | 3710 |
-| Official PDF | 5 | 3 | 0.739 | 0.275 | 0.739 | 1122 |
-| Official PDF | 10 | 5 | 0.783 | 0.174 | 0.783 | 1209 |
-| Official PDF | 20 | 5 | 0.870 | 0.191 | 0.835 | 2048 |
-| Official PDF | 40 | 5 | 0.870 | 0.191 | 0.835 | 3703 |
-| Official PDF | 20 | 8 | 0.935 | 0.130 | 0.840 | 2249 |
-
-The tables use the full fresh 25-question remeasurement completed November 10, 2026. Four retrieval configurations were completed before interruption and retained from the fresh run begun November 9. Remaining configurations were measured after rebuilding the databases. Raw results including exact chunk IDs are in `output/pdf/official-remeasure.json`. The previous run remains in `official-results.json`. Latencies are single-pass local CPU measurements with application embedding caching enabled.
-
-Candidate depths 20 and 40 share recall while exact top-five chunk ordering differs on 5 of 23 code questions and 6 of 23 PDF questions. For PDF REQ-01, K=20 returns pages 20, 90, 22, 89, 36 and K=40 returns 20, 90, 22, 34, 89. Both include required page 20. For REQ-04, both find page 21 and miss required page 22, producing recall 0.500 despite changes in remaining results. File/page labels cannot establish whether each chunk contains the exact answer evidence.
-
-Fresh builds showed variation. Code Dense Recall@5 changed from 0.957 to 1.000, and candidate-5/final-3 recall changed from 0.870 to 0.913. The cause of cross-build ranking variation has not been isolated. Consult per-question rankings alongside the aggregate scores.
-
-The audit fixed two runner flaws. Existing result keys previously skipped computation automatically. Use `--force --results-file official-remeasure.json` to recompute. An expired checkout could produce an empty code corpus, so missing source files now cause an error. Historical in-memory chunk sweeps in `results.json` refer to the generated PDF and remain separate from official-PDF measurements.
-
-Reproduce database-backed retrieval with `python -m evals.requests_remaining /path/to/requests output/pdf --retrieval-only`. Configure real provider credentials and omit `--retrieval-only` to attempt generation. Pin the official PDF using `official-manifest.json`. Extracted PDF text is loaded page by page with pypdf, then passed through application chunking and vector persistence. The external tables supersede recommendations inferred from the historical synthetic fixture below.
-
-### Historical synthetic fixture
-
-The following historical numbers use an isolated 13-document fixture and 25 questions (23 answerable, two intentionally unanswerable). The 20-question core set is also retained for regression comparison. The fixture excludes its test matrix and answer-key pages to prevent evaluation leakage.
-
-Run the evaluation yourself:
-```bash
-# Standard eval (default Hybrid + Reranking config)
-python -m evals.run_evals
-
-# Compare all four retrieval strategies side-by-side
-python -m evals.run_evals --compare
-
-# Include streaming time-to-first-token measurement
-python -m evals.run_evals --ttft --ttft-runs 3
-
-# JSON output for CI pipelines
-python -m evals.run_evals --compare --json
-
-# Clean, isolated retrieval ablation: robust 20-question core
-python -m evals.run_ablation --dataset data/eval_dataset.json
-
-# Clean, isolated retrieval ablation: 25-question extended set
-python -m evals.run_ablation --dataset data/eval_dataset_25.json
-```
-
-### Retrieval Quality
-
-We measure whether the retriever surfaces the right documents before the LLM ever sees them.
-
-| Configuration | Recall@5 | Precision@5 | Hit Rate@5 | MRR | Warm Latency (ms) |
-|---|---:|---:|---:|---:|---:|
-| **Dense** (MiniLM) | 0.885 | 0.252 | 0.957 | **0.957** | 31 † |
-| **BM25** | **0.928** | **0.270** | **1.000** | 0.900 | 24 |
-| **Hybrid** (Dense + BM25 + RRF) | **0.928** | **0.270** | **1.000** | 0.936 | **21** |
-| **Hybrid + Reranking** | **0.928** | **0.270** | **1.000** | **0.957** | 483 |
-
-- **Recall@5** — fraction of ground-truth documents found in the top 5 results. BM25 and both hybrid variants find 0.928 of the required documents on the extended set.
-- **Precision@5** — intentionally modest because most questions have only one or two relevant documents but the system returns five results. The corrected metric always divides by the requested `K`; duplicate chunks no longer shrink the denominator and inflate precision.
-- **Hit Rate@5** — did *any* relevant document appear? Both hybrid variants hit all 23 answerable questions; the two unanswerable cases are scored separately.
-- **MRR** — reciprocal rank of the first correct result. Reranking raises Hybrid from 0.936 to 0.957, but adds about 462 ms on this CPU run.
-
-†*Dense latency excludes the first-run cold-start (model loading, API init). Steady-state latency is comparable to BM25.*
-
-### Generation Quality (Grounding — LLM-backed baseline)
-
-These values are the last LLM-backed 20-case baseline. They are intentionally not presented as results from the new 25-case retrieval-only run: rerunning generation requires a configured provider key and 100 model calls for the four-strategy comparison.
-
-We measure whether the LLM's answer is actually grounded in the retrieved context — not hallucinated.
-
-| Configuration | Keyword Coverage | Citation Coverage | Answerability | False Abstentions | Unsupported Answers |
-|---|---:|---:|---:|---:|---:|
-| **Dense** | **0.546** | 1.000 | 1.000 | 0 / 19 | 0 / 1 |
-| **BM25** | 0.486 | 1.000 | 1.000 | 0 / 19 | 0 / 1 |
-| **Hybrid** | 0.517 | 1.000 | 1.000 | 0 / 19 | 0 / 1 |
-| **Hybrid + Reranking** | 0.532 | 1.000 | 1.000 | 0 / 19 | 0 / 1 |
-
-### Retrieval Choice Ablation
-
-| Experiment | Candidate K | Final K | Chunk / overlap | Recall@K | Precision@K | MRR | Latency (ms) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Fast, narrow context | 3 | 3 | 600 / 60 | 0.885 | **0.420** | 0.913 | **200** |
-| Shallow candidates | 3 | 5 | 600 / 60 | **0.928** | 0.270 | 0.922 | 180 |
-| Moderate candidates | 5 | 5 | 600 / 60 | 0.907 | 0.261 | 0.913 | 297 |
-| **Recommended fixture balance** | **8** | **5** | **600 / 60** | **0.928** | **0.270** | **0.957** | 425 |
-| Full fixture depth | 13 | 5 | 600 / 60 | **0.928** | **0.270** | **0.957** | 688 |
-| Recall-focused | 13 | 8 | 600 / 60 | **0.948** | 0.179 | **0.957** | 600 |
-| Very small chunks | 10 | 5 | 128 / 0 | 0.822 | 0.235 | 0.891 | 381 |
-| Small chunks | 10 | 5 | 256 / 0 | 0.863 | 0.252 | 0.935 | 465 |
-| Small chunks + overlap | 10 | 5 | 256 / 64 | 0.863 | 0.252 | 0.935 | 540 |
-| **Recommended text chunks** | **10** | **5** | **400 / 40** | **0.928** | **0.270** | **0.957** | 456 |
-| Current production chunks | 10 | 5 | 600 / 60 | **0.928** | **0.270** | **0.957** | **449** |
-
-The old candidate depths 20 and 40 were identical because the fixture has only 13 documents; both exhausted the corpus. The old 600 and 800 character chunk variants were also effectively identical because every fixture document is at most 530 characters. The corrected ranges cross actual corpus boundaries. The 256/0 and 256/64 rows still match because the recursive splitter produced the same 25 chunks for both settings; in this fixture, overlap changed neither chunk membership nor ranking.
-
-### Dataset Robustness Check
-
-| Dataset | Questions | Answerable / Unanswerable | Hybrid + Rerank Recall@5 | Precision@5 | Hit Rate@5 | MRR |
-|---|---:|---:|---:|---:|---:|---:|
-| Core | 20 | 19 / 1 | 0.913 | 0.274 | 1.000 | 0.947 |
-| Extended | 25 | 23 / 2 | **0.928** | 0.270 | 1.000 | **0.957** |
-
-Question sets and evidence labels are maintained in the evaluation files.
-
-- **Keyword Coverage** — what fraction of key concepts from the ground-truth answer appear in the LLM's response. Dense scored highest (0.546); reranking was close at 0.532.
-- **Citation Coverage** — does the LLM cite its sources in the structured JSON output? 1.000 = the model always returns source file paths alongside its answer. This is enforced by the strict JSON prompt format in `chain.py`.
-- **Answer Failures** — cases where the LLM set `has_answer=false`. Zero failures across all configurations.
-- **RAGAS faithfulness / answer relevancy** — supported via `--ragas` flag (requires LLM-as-judge calls). Not included in the table above because the free-tier quota is too low for reliable batch evaluation. When API budget permits, run `python -m evals.run_evals --ragas`.
-
-### System Performance
-
-| Metric | Value | Notes |
-|---|---|---|
-| **End-to-end latency** | 1,495 – 1,694 ms | Clean fixture via OpenRouter; reranking adds ~200ms |
-| **TTFT (time-to-first-token)** | ~300 ms (warm) | Via SSE streaming; measured with `--ttft` flag |
-| **TTFT (cold / rate-limited)** | 40–55 s | When Gemini quota is exhausted and the OpenRouter fallback activates, the Gemini SDK retry-sleep dominates TTFT |
-
-- Latency is measured end-to-end: retrieval + LLM generation + JSON parsing.
-- TTFT is the time from request to the first streamed token arriving at the client. The warm-cache number (~300 ms) is what users experience under normal conditions.
-- The cold/rate-limited TTFT is a known consequence of the Gemini SDK's built-in retry backoff. The OpenRouter fallback catches it — but the SDK sleeps first.
-
----
-
-## Architecture
-
-<p align="center">
-  <img src="assets/pipeline-flow.svg" width="100%" alt="Animated DevDocs AI ingestion and query pipeline" />
-</p>
-
-<details>
-<summary><strong>1 · Ingest documentation</strong></summary>
-
-Repositories, documentation sites, and PDFs are loaded, split with language-aware chunking, embedded with MiniLM, and stored in a private ChromaDB collection.
-
-</details>
-
-<details>
-<summary><strong>2 · Retrieve with two signals</strong></summary>
-
-Each question runs through semantic dense search and keyword-sensitive BM25 search. Reciprocal Rank Fusion merges both rankings.
-
-</details>
-
-<details>
-<summary><strong>3 · Rerank and generate</strong></summary>
-
-A CrossEncoder reranks candidates before Gemini streams a grounded answer and its source paths over Server-Sent Events.
-
-</details>
-
-## Observability
-
-DevDocs AI has two complementary observability paths:
-
-### Built-in operational metrics
-
-The public `GET /metrics` endpoint exposes lightweight, in-process measurements:
-
-- Request and error counts
-- Average and p95 end-to-end latency
-- Average and p95 time-to-first-token (TTFT)
-- LLM calls, failures, average duration, and providers used
-- Embedding-cache hits, misses, hit rate, and current size
-- Answers returned with source citations
-
-These counters are process-local and reset when the application restarts. With multiple workers or replicas, each process reports only its own measurements. Use a shared monitoring system such as Prometheus before relying on them for production-wide reporting.
-
-### Optional LangSmith tracing
-
-LangSmith tracing is installed but disabled by default. When enabled, the synchronous and streaming RAG chains are recorded as `ask_sync` and `ask_stream` traces, making it possible to inspect execution timing and failures outside the application.
-
-```env
-LANGCHAIN_TRACING_V2=true
-LANGCHAIN_API_KEY=your-langsmith-api-key
-LANGCHAIN_PROJECT=devdocs-ai
-```
-
-If tracing is disabled or the LangSmith package is unavailable, its decorators become no-ops and the RAG pipeline continues normally. LangSmith is therefore an optional external tracing integration—not a required runtime dependency or a complete monitoring stack.
-
----
-
-## Quick Start
-
-### 1. Clone & Install
+**1. Install**
 
 ```bash
 git clone https://github.com/23f3001800/DevDocs-AI.git
@@ -289,60 +38,93 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Configure
+**2. Add your key**
 
 ```bash
-cp .env.example .env
-# Edit .env with your key:
-#   GOOGLE_API_KEY=...
+cp .env.example .env      # then set GOOGLE_API_KEY in .env
 ```
 
-### 3. Ingest Documentation
+Without a key the app still runs, but gives mock answers.
+
+**3. Run**
 
 ```bash
-# Ingest a GitHub repo
-python scripts/ingest.py --source https://github.com/tiangolo/fastapi
-
-# Ingest a docs URL
-python scripts/ingest.py --source https://docs.python.org/3/tutorial/
+uvicorn app.main:app --reload --env-file .env
 ```
 
-### 4. Run
+**4. Use it**
 
-```bash
-uvicorn app.main:app --reload
-# Open http://localhost:8000 for the chat UI
-# API docs at http://localhost:8000/docs
-```
+Open http://localhost:8000, go to **Ingest Docs**, add a source, then ask a question in **Chat**. API docs are at http://localhost:8000/docs.
 
-### Docker (Recommended)
+**Or use Docker** instead of steps 1 and 3: `docker compose up --build`
 
-```bash
-docker compose up --build
-# Or standalone:
-docker build -t devdocs-ai . && docker run -p 8000:8000 --env-file .env devdocs-ai
-```
-
-### Production configuration
-
-The Docker image sets `APP_ENV=production`, which makes the app **fail-closed** —
-it refuses to start unless these are set:
-
-| Variable | Why it's required |
-|----------|-------------------|
-| `GOOGLE_API_KEY` | Without it the app would silently answer with the mock provider while `/health` stayed green. |
-| `ALLOWED_ORIGINS` | Comma-separated CORS origins. Defaults to `*` — pin to your frontend origin. |
-| `SESSION_SECRET` | At least 32 random characters in production; signs anonymous session cookies. |
-
-`docker compose` overrides `APP_ENV` to `development` for local runs.
+> `scripts/ingest.py` is for debugging. Documents added with it have no owner, so they do not appear in anyone's chat.
 
 ---
 
-## API Reference
+## Observability
 
-The first same-origin request receives a signed session cookie; the browser sends it
-automatically. Add `X-Api-Key: <your-gemini-key>` to use your own key and bypass the
-free daily limit.
+| What | What it shows | How to see it |
+|---|---|---|
+| **Details on each answer** | Search time, writing time, time to first word, confidence, sources | Under every answer in the chat |
+| **Metrics** | Requests, errors, average and p95 latency, LLM calls, cache hits | **Metrics** page, or `GET /metrics` |
+| **Logs** | Each search and failure, without document text | Server output; set the level with `LOG_LEVEL` |
+| **LangSmith traces** (optional) | Each question's inputs, output, timing and errors | Off by default; see below |
+
+**Turn on LangSmith:**
+
+1. Create an API key at [smith.langchain.com](https://smith.langchain.com).
+2. Set these in `.env`:
+   ```env
+   LANGCHAIN_TRACING_V2=true
+   LANGCHAIN_API_KEY=your-langsmith-api-key
+   LANGCHAIN_PROJECT=devdocs-ai
+   ```
+3. Restart with the command above. The `--env-file .env` part is needed: without it, tracing stays off.
+4. Ask a question, then look for `ask_stream` in your LangSmith project.
+
+**Good to know:** tracing sends users' questions and answers to LangSmith. `/metrics` is public, counts one process only, and resets on restart.
+
+---
+
+## Deploy
+
+The Docker image runs in production mode and needs these settings:
+
+| Variable | Needed? | Why |
+|---|---|---|
+| `GOOGLE_API_KEY` | **Required** | The app will not start without it |
+| `SESSION_SECRET` | **Required**, 32+ characters | Signs the session cookies; the app will not start without it |
+| `GEMINI_MODEL` | Recommended: `gemini-2.5-flash` | The model the demo was recorded with; if unset, the code uses `gemini-3.6-flash` |
+| `OPENROUTER_API_KEY` | Recommended | Without it there is no fallback when Gemini fails |
+| `ALLOWED_ORIGINS` | Recommended | Defaults to `*`; set it to your site's address |
+
+The app uses **about 735 MB of RAM** before any documents, so choose a host with at least 1 GB. For Google Cloud Run settings, see [docs/SCALING.md](docs/SCALING.md#on-google-cloud-run).
+
+<details>
+<summary><strong>Compare hosts</strong></summary>
+
+| Host | Free RAM | Fits? | Notes |
+|---|---|---|---|
+| Hugging Face Spaces (Docker) | 16 GB, 2 vCPU | ✅ with PRO | Docker Spaces need a PRO subscription (free accounts get HTTP 402). `python scripts/deploy_hf_space.py` deploys it. |
+| Google Cloud Run | set per service (1 GiB+) | ✅ | Free monthly allowance, but needs a billing account; scales to zero, so the first request after idle waits for the models to load. |
+| Render (`render.yaml`) | 512 MB | ❌ on free/starter | The blueprint works as-is on the paid `standard` plan (2 GB). |
+| Koyeb / Railway / Fly | ≤ 512 MB or trial credit | ❌ | |
+
+**Render:** Dashboard → New → Blueprint → select this repo. `render.yaml` builds the Dockerfile, generates `SESSION_SECRET`, and prompts for `GOOGLE_API_KEY` and `OPENROUTER_API_KEY`. Change `plan: free` to `standard` before deploying, or the service will hit the 512 MB limit.
+
+</details>
+
+Without a persistent disk, documents and chats are lost when the container restarts.
+
+---
+
+## API
+
+<details>
+<summary><strong>Endpoints and example</strong></summary>
+
+The first request receives a signed session cookie. Send `X-Api-Key: <your-gemini-key>` to use your own key and skip the daily limit.
 
 ### Query
 
@@ -353,8 +135,9 @@ curl -c /tmp/devdocs-cookie.txt -b /tmp/devdocs-cookie.txt -X POST http://localh
   -d '{"question": "How do I create a POST endpoint in FastAPI?", "k": 5}'
 ```
 
-Responses stream as **Server-Sent Events**: `token` (`{"text": "..."}`),
-`sources` (`{"sources": [...]}`), then `done`. A failure mid-stream — including
+Responses stream as **Server-Sent Events**: `meta` (conversation id), `status`,
+`token` (`{"text": "..."}`), `sources` (`{"sources": [...]}`), `metrics` (timings),
+then `done`. A failure mid-stream — including
 hitting the free daily limit (`{"code": "limit_reached"}`) — arrives as an
 `error` event, because once streaming starts the HTTP 200 is already committed.
 
@@ -393,28 +176,27 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/metrics` | GET | Operational metrics + cache stats |
-| `/health` | GET | Health check + chunk count |
+| `/health` | GET | Liveness check (does not touch the database) |
+
+</details>
 
 ---
 
-## Tech Stack
+## Tech stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| **LLM** | Gemini (`gemini-2.5-flash`) | Fast, cheap, long context; single-provider by design |
-| **Embeddings** | all-MiniLM-L6-v2 | Fast, 384-dim, great quality/speed tradeoff |
-| **Vector DB** | ChromaDB | Persistent, embedded, zero-config |
-| **Sparse Search** | BM25 (rank_bm25) | Catches keyword matches that dense embeddings miss |
-| **Reranker** | CrossEncoder ms-marco | Final precision gate — 10x more accurate than bi-encoder |
-| **Framework** | FastAPI | Async, streaming, auto OpenAPI docs |
-| **Sessions** | SQLite (per signed cookie owner) | Private KB + chat history, no accounts |
-| **Tracing** | LangSmith (optional) | Full observability for LLM calls |
-| **CI/CD** | GitHub Actions | lint → test → Docker → Azure |
-| **Deploy** | Docker + Azure App Service | Multi-stage, non-root, CPU-only torch (~1.5 GB saved) |
+| Part | Choice | Why |
+|---|---|---|
+| **LLM** | Gemini, then OpenRouter (`gpt-4o-mini`) | Low cost, and answers continue when Gemini is down. No Anthropic model runs in production |
+| **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in our tests (+0.061 nDCG@10) |
+| **Vector database** | ChromaDB | Runs inside the app, no separate server |
+| **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Tied with dense search on the tuning data |
+| **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
+| **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
+| **Evaluation** | Public benchmarks + Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
+| **CI** | GitHub Actions | Lint → tests → search-quality check → Docker build |
 
----
-
-## Project Structure
+<details>
+<summary><strong>Project structure</strong></summary>
 
 ```
 DevDocs-AI/
@@ -422,9 +204,9 @@ DevDocs-AI/
 │   ├── main.py              # FastAPI app — routes, sessions, middleware
 │   ├── chain.py             # RAG chain — retrieval → Gemini → response
 │   ├── llm_providers.py     # Gemini provider + mock fallback + streaming
-│   ├── hybrid_retriever.py  # Dense + BM25 + RRF + CrossEncoder
+│   ├── hybrid_retriever.py  # Dense (+ optional BM25/RRF, cross-encoder)
 │   ├── vectorstore.py       # ChromaDB + embedding cache
-│   ├── bm25_retriever.py    # BM25 sparse search
+│   ├── bm25_retriever.py    # Sparse-matrix BM25 + stemming tokenizer
 │   ├── chunker.py           # Language-aware text splitting
 │   ├── loaders.py           # GitHub, URL, PDF document loaders
 │   ├── security.py          # SSRF guard for ingest URLs
@@ -436,55 +218,49 @@ DevDocs-AI/
 │   ├── index.html           # Chat UI
 │   ├── styles.css           # Dark mode + glassmorphism
 │   └── app.js               # SSE client + markdown render
+├── evals/
+│   ├── tune.py              # DEV sweep + one-time TEST scoring (nDCG@10, bootstrap CIs)
+│   ├── e2e.py               # Full /ask pipeline: old vs new defaults, poisoned-doc slice
+│   ├── judge.py             # Claude Haiku 5.5 claim-level judge + controls
+│   ├── run_evals.py         # Leak-free in-repo fixture (CI regression gate)
+│   ├── requests_shipped.py  # Outside check: Requests code + PDF
+│   ├── relevance_gate.py    # Chooses the weak-retrieval cutoff
+│   ├── golden_runner.py, run_ablation.py, requests_*.py, gemini_generation.py  # Nov 2026 Requests run
+│   ├── corpora.py, index_cache.py  # Benchmark loaders + cached embeddings
+│   └── results/             # Raw numbers behind docs/EVALUATION.md
+├── docs/                    # EVALUATION.md (all tables) + SCALING.md
+├── output/pdf/              # Requests benchmark: PDF, questions, raw results
 ├── scripts/
-│   └── ingest.py            # CLI ingestion tool
+│   ├── ingest.py            # CLI ingestion tool
+│   └── build_eval_corpus.py # Extracts fixture docs, never the answer key
 ├── tests/
 │   ├── conftest.py          # Temp DB/Chroma isolation for the whole suite
 │   ├── test_api.py          # API integration tests
 │   ├── test_units.py        # Offline unit tests
 │   ├── test_retrieval.py    # RRF fusion + rerank ordering + chunk IDs
+│   ├── test_eval_integrity.py # Fails if the answer key leaks into the eval corpus
 │   └── test_stream.py       # SSE framing + stream fallback
 ├── .github/workflows/ci.yml # CI/CD pipeline
 ├── Dockerfile               # Multi-stage production build
 ├── docker-compose.yml       # One-command deployment
 ├── requirements.txt         # Python dependencies
+├── requirements-eval.txt    # Offline eval extras (datasets, anthropic)
 └── pyproject.toml           # Ruff + pytest config
 ```
 
----
-
-## Known Limitations
-
-Stated plainly rather than discovered in production:
-
-- **`/metrics` and in-memory rate limiting are per-process.** With more than one
-  uvicorn worker or replica, `/metrics` reports whichever process served the
-  request, and a `30/minute` limit becomes `30 × workers`. Set
-  `RATE_LIMIT_STORAGE_URI=redis://...` to share the limiter; scrape Prometheus
-  if you need cross-replica metrics.
-- **Ingest jobs live in process memory.** A status poll that lands on a
-  different worker returns 404. A shared store or a real task queue is the fix
-  once you scale out.
-- **SQLite is on the container filesystem.** On a PaaS without a mounted volume
-  every redeploy wipes per-session state. Mount persistent storage at
-  `/app/data`, or move to Postgres, before treating it as durable.
-- **Session ids are unauthenticated.** Anyone who knows a session's UUID can read
-  its KB and history — the id is a bearer secret, not a login. Keep it private.
-- **The SSRF guard has a DNS-rebinding window.** The address is validated, then
-  resolved again by `requests`/`git` when the fetch happens. Redirects are
-  refused for the same reason. Pinning the resolved IP through the fetch
-  (closing the rebinding window) is the stronger posture.
+</details>
 
 ---
 
-## Roadmap
+## Known limitations
 
-- [ ] 📚 **Multi-repo support** — switch between ingested repos
-- [ ] 📊 **Analytics dashboard** — query patterns, popular docs
-- [ ] 🧪 **A/B testing** — compare retrieval strategies
+- **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
+- **The default is not best for every document type.** On the one PDF manual we tested, smaller chunks worked better. See [docs/EVALUATION.md](docs/EVALUATION.md#5--requests-library-an-outside-check).
+- **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
+- **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE).

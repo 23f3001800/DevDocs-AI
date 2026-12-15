@@ -54,7 +54,9 @@ def test_config_refuses_production_without_a_google_api_key():
 
 
 def test_config_refuses_production_without_a_session_secret():
-    result = _import_config_with_env(APP_ENV="production", GOOGLE_API_KEY="test-key", SESSION_SECRET="")
+    result = _import_config_with_env(
+        APP_ENV="production", GOOGLE_API_KEY="test-key", SESSION_SECRET=""
+    )
     assert result.returncode != 0
     assert "SESSION_SECRET" in result.stderr
 
@@ -118,6 +120,53 @@ def test_bm25_no_longer_hard_gates_on_positive_score():
     assert all(hit["score"] == 0.0 for hit in results)
 
 
+@pytest.mark.parametrize("k1,b", [(1.5, 0.75), (0.9, 0.4), (1.2, 1.0)])
+def test_sparse_bm25_matches_rank_bm25_exactly(k1, b):
+    """The sparse-matrix scorer is a speed change only: with the plain
+    tokenizer its scores must equal the reference rank_bm25.BM25Okapi."""
+    import random
+
+    import numpy as np
+    from rank_bm25 import BM25Okapi
+
+    from app.bm25_retriever import tokenize
+
+    rng = random.Random(0)
+    words = "api route model token cache vector query async dependency the a".split()
+    docs = [" ".join(rng.choices(words, k=rng.randint(1, 30))) for _ in range(200)]
+    plain = {"stopwords": False, "stem": False, "split_identifiers": False}
+    ours = BM25Retriever(k1=k1, b=b, **plain)
+    ours.build_index(docs, [{}] * len(docs))
+    ref = BM25Okapi([tokenize(d, **plain) for d in docs], k1=k1, b=b)
+    for query in ["api route", "the the cache", "vector async dependency model", "missing"]:
+        expected = ref.get_scores(tokenize(query, **plain))
+        assert np.allclose(ours.get_scores(query), expected, rtol=1e-9, atol=1e-12)
+
+
+def test_tokenizer_splits_identifiers_stems_and_drops_stopwords():
+    from app.bm25_retriever import tokenize
+
+    assert tokenize("response_model") == ["response_model", "respons", "model"]
+    assert tokenize("getElementById") == [
+        "getelementbyid",
+        "get",
+        "element",
+        "id",
+    ]  # "by" is a stop word
+    assert tokenize("HTTPException base64") == ["httpexcept", "http", "except", "base64"]
+    assert tokenize("the routes are running") == ["rout", "run"]
+    assert tokenize("Routes", stem=False) == ["routes"]
+
+
+def test_bm25_owner_filter_applies_before_top_k():
+    r = BM25Retriever()
+    metas = [{"owner": "a"}, {"owner": "b"}, {"owner": "a"}]
+    r.build_index(DOCS, metas, IDS)
+    hits = r.search("BM25 term frequency", k=5, owner="a")
+    assert [h["id"] for h in hits] and all(h["metadata"]["owner"] == "a" for h in hits)
+    assert r.search("anything", owner="nobody") == []
+
+
 # ─────────────────────────────────────────────────────────────
 # chunker.py
 # ─────────────────────────────────────────────────────────────
@@ -165,6 +214,16 @@ def test_ragresponse_confidence_bounds_enforced():
         RAGResponse(answer="x", sources=[], confidence=1.5, has_answer=True)
     with pytest.raises(ValidationError):
         RAGResponse(answer="x", sources=[], confidence=-0.1, has_answer=True)
+
+
+def test_gemini_flash_thinking_does_not_eat_the_answer_budget():
+    provider = GeminiProvider.__new__(GeminiProvider)  # no client, no key
+    provider.model = "gemini-2.5-flash"
+    assert provider._config("s", 1024).thinking_config.thinking_budget == 0
+    provider.model = "gemini-3.6-flash"
+    assert provider._config("s", 1024).thinking_config.thinking_level.value.lower() == "minimal"
+    provider.model = "gemini-2.5-pro"  # rejects a budget of 0
+    assert provider._config("s", 1024).thinking_config is None
 
 
 def test_citation_coverage_accepts_an_uncited_abstention():
@@ -352,18 +411,23 @@ def test_session_token_round_trip_and_tamper_rejection():
 # ─────────────────────────────────────────────────────────────
 # database.py — per-session daily usage counter
 # ─────────────────────────────────────────────────────────────
-def test_usage_counter_starts_at_zero_and_increments():
+def test_usage_reservations_stop_at_the_limit_and_can_be_released():
     import uuid
 
-    from app.database import get_usage_count, increment_usage
+    from app.database import get_usage_count, release_usage, reserve_usage
 
     # A fresh, random session id keeps this independent of every other test
     # sharing the same on-disk test database (see tests/conftest.py).
     session_id = f"usage-test-{uuid.uuid4().hex}"
     assert get_usage_count(session_id, day="2026-01-01") == 0
-    assert increment_usage(session_id, day="2026-01-01") == 1
-    assert increment_usage(session_id, day="2026-01-01") == 2
+    release_usage(session_id, day="2026-01-01")  # nothing reserved: a no-op
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 1
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 2
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") is None
     assert get_usage_count(session_id, day="2026-01-01") == 2
+    release_usage(session_id, day="2026-01-01")
+    assert reserve_usage(session_id, limit=2, day="2026-01-01") == 2
+    assert reserve_usage(session_id, limit=0, day="2026-01-03") is None
     # A different day is a completely independent counter.
     assert get_usage_count(session_id, day="2026-01-02") == 0
 
@@ -449,3 +513,37 @@ def test_embedder_is_a_shared_singleton(monkeypatch):
     second = vs._get_embedder()
     assert first is second
     assert load_count["n"] == 1
+
+
+def test_production_never_ships_an_anthropic_client():
+    """Production LLMs are Gemini → OpenRouter only. Claude is the offline eval
+    judge (evals/judge.py, requirements-eval.txt) and must never reach the app
+    image: not imported by app code, not in the runtime requirements, and the
+    Dockerfile does not copy evals/."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "app").rglob("*.py"):
+        text = path.read_text().lower()
+        assert "import anthropic" not in text and "from anthropic" not in text, path
+    runtime_reqs = [
+        line.split("==")[0].strip().lower()
+        for line in (root / "requirements.txt").read_text().splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    assert "anthropic" not in runtime_reqs
+    assert "COPY evals" not in (root / "Dockerfile").read_text()
+
+
+def test_provider_chain_is_gemini_then_openrouter(monkeypatch):
+    from app import llm_providers
+    from app.config import get_settings
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "google_api_key", "g-test")
+    monkeypatch.setattr(settings, "openrouter_api_key", "or-test")
+    monkeypatch.setattr(llm_providers.GeminiProvider, "__init__", lambda self, api_key=None: None)
+    monkeypatch.setattr(
+        llm_providers.OpenRouterProvider, "__init__", lambda self, api_key=None: None
+    )
+    assert llm_providers.LLMManager().provider_names() == ["gemini", "openrouter"]

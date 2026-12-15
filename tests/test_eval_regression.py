@@ -1,7 +1,7 @@
 from pathlib import Path
 
+from evals.golden_runner import _retrieved_doc_id, load_cases
 from evals.metrics import calculate_mrr, calculate_precision_at_k, calculate_recall_at_k
-from evals.run_evals import _retrieved_doc_id, load_cases
 
 
 def test_retrieval_quality_thresholds():

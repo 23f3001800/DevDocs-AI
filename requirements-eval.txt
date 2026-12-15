@@ -1,0 +1,4 @@
+# Offline evaluation only (python -m evals.tune / evals.e2e), not the app image.
+#   pip install -r requirements.txt -r requirements-eval.txt
+datasets==5.0.0     # BEIR / CoIR benchmark corpora from the Hugging Face Hub
+anthropic==2.19.0   # Claude Haiku 5.5 as the LLM judge (evals/judge.py)

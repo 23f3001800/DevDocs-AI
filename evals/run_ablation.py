@@ -18,7 +18,7 @@ from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from app.bm25_retriever import BM25Retriever
 from app.config import get_settings
-from evals.run_evals import load_cases, run
+from evals.golden_runner import load_cases, pin_original_settings, run
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC_HEADER = re.compile(r"(?m)^(doc_[a-z]+_\d{2}) ([^\n]+)\n")
@@ -145,6 +145,7 @@ class InMemoryHybridRetriever:
 
 
 def main() -> int:
+    pin_original_settings()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--pdf", type=Path, default=ROOT / "data" / "devdocs_ragas_eval_test_cases.pdf"

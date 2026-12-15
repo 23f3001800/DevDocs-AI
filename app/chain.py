@@ -2,6 +2,7 @@ import json
 import logging
 import math
 import os
+import re
 import time
 
 from starlette.concurrency import run_in_threadpool
@@ -100,17 +101,28 @@ Rules:
 6. Write a clear, well-formatted Markdown answer. Do NOT wrap it in JSON.
 7. Reference relevant file paths inline when they help the reader."""
 
-def _relevance(rerank_score: float) -> float:
-    """Sigmoid-squash a raw CrossEncoder logit (unbounded) into a 0..1 relevance
-    the model can read like a probability when calibrating its confidence."""
-    return 1.0 / (1.0 + math.exp(-rerank_score))
+def _relevance(chunk: dict) -> float:
+    """0..1 relevance of a retrieved chunk: the retriever's own value (cosine, or
+    a squashed cross-encoder logit), else the sigmoid of a raw logit."""
+    if "relevance" in chunk:
+        return chunk["relevance"]
+    return 1.0 / (1.0 + math.exp(-chunk["rerank_score"]))
+
+
+# Whole-message greetings only. Cosine similarity cannot tell "good morning" from
+# a vague question, so without this a greeting would be answered with citations.
+_SMALL_TALK = re.compile(
+    r"\s*(hi|hello|hey|good (morning|afternoon|evening|night)|thanks?( you)?( so much)?|"
+    r"bye|goodbye|how are you|who are you|what can you do)( there)?[\s!.?,]*",
+    re.IGNORECASE,
+)
 
 
 def _retrieval_confidence(chunks: list[dict]) -> tuple[float, float]:
     """Return (average, maximum) calibrated relevance for retrieved chunks."""
     if not chunks:
         return 0.0, 0.0
-    values = [_relevance(chunk["rerank_score"]) for chunk in chunks]
+    values = [_relevance(chunk) for chunk in chunks]
     return sum(values) / len(values), max(values)
 
 
@@ -121,8 +133,14 @@ def _has_relevant_context(chunks: list[dict]) -> bool:
     drag it below the threshold. Conversely, returning k chunks is not proof
     that the knowledge base contains an answer.
     """
+    settings = get_settings()
+    cutoff = (
+        settings.retrieval_min_cosine
+        if settings.rerank_mode == "none"
+        else settings.retrieval_min_relevance
+    )
     _, maximum = _retrieval_confidence(chunks)
-    return bool(chunks) and maximum >= get_settings().retrieval_min_relevance
+    return bool(chunks) and maximum >= cutoff
 
 
 def _build_context(chunks: list[dict]) -> tuple[str, list[str]]:
@@ -136,7 +154,7 @@ def _build_context(chunks: list[dict]) -> tuple[str, list[str]]:
     for i, chunk in enumerate(chunks):
         fp = chunk["metadata"].get("file_path", "unknown")
         sources.append(fp)
-        relevance = _relevance(chunk["rerank_score"])
+        relevance = _relevance(chunk)
         parts.append(f"[Chunk {i + 1} | {fp} | relevance: {relevance:.2f}]\n{chunk['content']}")
     return "\n\n---\n\n".join(parts), sources
 
@@ -173,7 +191,11 @@ def ask(
 
     if not _has_relevant_context(chunks):
         return RAGResponse(
-            answer=_no_documents_message(owner),
+            answer=(
+                "The answer was not found in the ingested documents."
+                if chunks
+                else _no_documents_message(owner)
+            ),
             sources=[],
             confidence=0.0,
             has_answer=False,
@@ -249,7 +271,7 @@ async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_ke
     retrieval_ms = (time.perf_counter() - retrieval_started) * 1000
     average_relevance, maximum_relevance = _retrieval_confidence(chunks)
 
-    if not _has_relevant_context(chunks):
+    if _SMALL_TALK.fullmatch(question) or not _has_relevant_context(chunks):
         yield "status", {
             "phase": "thinking",
             "message": "Checking whether this needs your knowledge base…",

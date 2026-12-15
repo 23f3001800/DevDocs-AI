@@ -1,22 +1,26 @@
-"""Three-stage retrieval funnel: recall → fusion → precision.
+"""Retrieval funnel: recall → (optional) fusion → (optional) precision.
 
     ~N chunks
         │
-   ┌────┴────┐        Stage 1 RECALL    (cheap, wide)  → top-`initial_k` each
-   ▼         ▼
- Dense     BM25
-   └────┬────┘        Stage 2 FUSION    (free)         → RRF merge
+   ┌────┴─ ─ ─ ┐      Stage 1 RECALL    (cheap, wide)  → top-`initial_k` each
+   ▼           ▼
+ Dense      [BM25]     RETRIEVAL_SPARSE=true
+   └────┬─ ─ ─ ┘      Stage 2 FUSION    (free)         → weighted RRF merge
         ▼
-  CrossEncoder        Stage 3 PRECISION (expensive)    → top-k
+  [CrossEncoder]       RERANK_MODE=ce|ce+rrf  Stage 3 PRECISION (expensive)
         ▼
       top-k → LLM
 
-The principle: cheap-and-wide first, expensive-and-narrow last. Running the
-cross-encoder over the whole corpus would take minutes; over ~20 candidates it
-takes ~200ms.
+Defaults are dense-only with no reranker: on the DEV benchmarks
+(python -m evals.tune) the tuned hybrid tied dense (on TEST it was ~1 nDCG
+point ahead), and the ms-marco cross-encoder lowered nDCG@10 on both while
+adding seconds of CPU per query. The
+other stages stay available behind settings, and are unit-tested, so a corpus
+where they do help (e.g. identifier-heavy docs) can switch them on.
 """
 
 import logging
+import math
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -37,12 +41,18 @@ class HybridRetriever:
         # combine scale-invariantly without per-query tuning.
         self.k_rrf = settings.rrf_k if k_rrf is None else k_rrf
         self.default_initial_k = settings.retrieval_initial_k
+        self.use_sparse = settings.retrieval_sparse
+        self.dense_weight = settings.rrf_dense_weight
+        self.rerank_mode = settings.rerank_mode
         self.vs = VectorStore()
         self.bm25 = BM25Retriever()
         # Guards rebuilds triggered by /ingest while queries are in flight.
         self._bm25_lock = threading.Lock()
         self.rebuild_bm25()
-        self.reranker = CrossEncoder(settings.reranker_model)
+        # Not loaded at all when reranking is off (saves ~90 MB and startup time).
+        self.reranker = (
+            CrossEncoder(settings.reranker_model) if self.rerank_mode != "none" else None
+        )
 
     def rebuild_bm25(self) -> int:
         """(Re)build the in-memory BM25 index from Chroma. Returns the doc count.
@@ -52,6 +62,8 @@ class HybridRetriever:
         the lock so concurrent rebuilds can't interleave and revert the index —
         snapshot-then-build must be atomic.
         """
+        if not self.use_sparse:
+            return 0  # dense-only: no sparse index to keep in sync
         with self._bm25_lock:
             result = self.vs.all_documents()
             documents = result.get("documents") or []
@@ -75,28 +87,29 @@ class HybridRetriever:
         t0 = time.time()
         initial_k = initial_k or self.default_initial_k
 
-        # Dense search and BM25 are independent recall stages. Running them in
-        # parallel removes the slower one's companion from the critical path.
-        # BM25 keeps its lock because ingestion can replace the index in flight.
-        def sparse_search():
-            with self._bm25_lock:
-                return self.bm25.search(query, k=initial_k, owner=owner)
+        if self.use_sparse:
+            # Independent recall stages, so run them in parallel. BM25 keeps its
+            # lock because ingestion can replace the index in flight.
+            def sparse_search():
+                with self._bm25_lock:
+                    return self.bm25.search(query, k=initial_k, owner=owner)
 
-        with ThreadPoolExecutor(max_workers=2, thread_name_prefix="retrieval") as pool:
-            dense_future = pool.submit(self.vs.query, query, initial_k, None, owner)
-            sparse_future = pool.submit(sparse_search)
-            dense = dense_future.result()
-            sparse = sparse_future.result()
+            with ThreadPoolExecutor(max_workers=2, thread_name_prefix="retrieval") as pool:
+                dense_future = pool.submit(self.vs.query, query, initial_k, None, owner)
+                sparse_future = pool.submit(sparse_search)
+                dense, sparse = dense_future.result(), sparse_future.result()
+        else:
+            dense, sparse = self.vs.query(query, k=initial_k, owner=owner), []
 
         # ── Stage 2: RRF merge ───────────────────────────────
         # Keyed on chunk ID, not text: identical content (shared boilerplate)
         # would otherwise collapse into one entry and mis-attribute a citation.
         rrf_scores: dict[str, float] = {}
         by_id: dict[str, dict] = {}
-        for hits in (dense, sparse):
+        for hits, weight in ((dense, self.dense_weight), (sparse, 1.0)):
             for rank, item in enumerate(hits):
                 doc_id = item["id"]
-                rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (self.k_rrf + rank + 1)
+                rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + weight / (self.k_rrf + rank + 1)
                 by_id.setdefault(doc_id, item)
 
         if not rrf_scores:
@@ -107,12 +120,26 @@ class HybridRetriever:
         # be the reranker's best pick. Truncating here would hide it from stage 3.
         candidate_ids = sorted(rrf_scores, key=rrf_scores.get, reverse=True)
 
-        # ── Stage 3: cross-encoder rerank ────────────────────
-        # A cross-encoder sees [query, doc] together, so it's more accurate than
-        # a bi-encoder but can't be precomputed — hence it runs only on the shortlist.
-        pairs = [[query, by_id[doc_id]["content"]] for doc_id in candidate_ids]
-        scores = self.reranker.predict(pairs)
-        reranked = sorted(zip(candidate_ids, scores), key=lambda x: x[1], reverse=True)[:k]
+        if self.rerank_mode == "none":
+            reranked = [(doc_id, rrf_scores[doc_id]) for doc_id in candidate_ids[:k]]
+        else:
+            # ── Stage 3: cross-encoder rerank ────────────────
+            # A cross-encoder sees [query, doc] together, so it's more accurate than
+            # a bi-encoder but can't be precomputed — it runs only on the shortlist.
+            pairs = [[query, by_id[doc_id]["content"]] for doc_id in candidate_ids]
+            scores = self.reranker.predict(pairs)
+            reranked = sorted(zip(candidate_ids, scores), key=lambda x: x[1], reverse=True)
+            if self.rerank_mode == "ce+rrf":
+                # Fuse the reranker's order with the retrieval order (RRF again),
+                # so one over-confident CE score can't bury a doc both retrievers
+                # ranked highly. The CE logit is kept as the chunk's relevance.
+                ce = dict(reranked)
+                blend: dict[str, float] = {}
+                for order in ([d for d, _ in reranked], candidate_ids):
+                    for rank, doc_id in enumerate(order):
+                        blend[doc_id] = blend.get(doc_id, 0.0) + 1.0 / (self.k_rrf + rank + 1)
+                reranked = [(d, ce[d]) for d in sorted(blend, key=blend.get, reverse=True)]
+            reranked = reranked[:k]
 
         log.info(
             "Hybrid retrieve: dense=%d sparse=%d → %d candidates → %d results in %.0fms",
@@ -129,12 +156,25 @@ class HybridRetriever:
             [(doc_id, round(rrf_scores[doc_id], 4)) for doc_id in candidate_ids[:5]],
         )
 
+        # `rerank_score` orders results but its scale depends on the mode (RRF or
+        # CE logit). `relevance` is always 0..1, for the chain's weak-retrieval
+        # gate. A BM25-only hit has no cosine; it ranked below every dense
+        # candidate, so the lowest dense score is its upper bound.
+        cosine = {item["id"]: item.get("score", 0.0) for item in dense}
+        floor = min(cosine.values(), default=0.0)
+
+        def relevance(doc_id: str, score: float) -> float:
+            if self.rerank_mode == "none":
+                return min(1.0, max(0.0, float(cosine.get(doc_id, floor))))
+            return 1.0 / (1.0 + math.exp(-float(score)))
+
         return [
             {
                 "id": doc_id,
                 "content": by_id[doc_id]["content"],
                 "metadata": by_id[doc_id].get("metadata", {}),
                 "rerank_score": float(score),
+                "relevance": relevance(doc_id, score),
             }
             for doc_id, score in reranked
         ]

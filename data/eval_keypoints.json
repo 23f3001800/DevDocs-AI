@@ -1,0 +1,496 @@
+{
+  "fixture:TC-01": [
+    "DevDocs-AI uses the sentence-transformers all-MiniLM-L6-v2 model for semantic retrieval."
+  ],
+  "fixture:TC-02": [
+    "Chroma is the vector database used to store chunk embeddings.",
+    "The embeddings stored in Chroma are persisted."
+  ],
+  "fixture:TC-03": [
+    "Each chunk should include a doc_id field.",
+    "Each chunk should include a source_path field.",
+    "Each chunk should include a section field.",
+    "Each chunk should include a chunk_index field."
+  ],
+  "fixture:TC-04": [
+    "BM25 performs well on exact technical terms such as API paths and identifiers",
+    "Semantic retrieval handles paraphrases and conceptually similar wording",
+    "Using both BM25 and semantic retrieval improves coverage across different query types"
+  ],
+  "fixture:TC-05": [
+    "RRF stands for reciprocal rank fusion and combines ranked result lists from BM25 and semantic retrieval.",
+    "RRF uses the rank positions of results rather than their raw scores.",
+    "Avoiding direct comparison of raw lexical and vector scores is the motivation, since they are incompatible scales."
+  ],
+  "fixture:TC-06": [
+    "Candidate rankings are first merged using Reciprocal Rank Fusion (RRF)",
+    "The fused candidate set is then scored by a cross-encoder reranker",
+    "The highest-scoring reranked chunks are selected as the LLM context"
+  ],
+  "fixture:TC-07": [
+    "The API first validates the user question.",
+    "It runs both BM25 and semantic retrieval.",
+    "Rankings from BM25 and semantic retrieval are merged using RRF (Reciprocal Rank Fusion).",
+    "The fused candidates are reranked with a cross-encoder.",
+    "The best contexts are sent to the LLM.",
+    "The API returns a grounded answer with source references."
+  ],
+  "fixture:TC-08": [
+    "The document must be parsed and cleaned before further processing",
+    "The document is split into chunks that carry metadata",
+    "Chunks are embedded using the configured embedding model",
+    "Embeddings and chunks are persisted into the retrieval indexes, including Chroma",
+    "The document is marked ready only after chunk and embedding/index persistence succeeds"
+  ],
+  "fixture:TC-09": [
+    "A source_path filter for docs/api.md must be applied to the search.",
+    "The filter must be applied consistently to both lexical and semantic candidates.",
+    "The filter is applied before final ranking."
+  ],
+  "fixture:TC-10": [
+    "Faithfulness checks whether claims in the generated answer are supported by the retrieved contexts."
+  ],
+  "fixture:TC-11": [
+    "Context recall should expose the failure",
+    "Context recall measures whether the reference information needed to answer the question was retrieved"
+  ],
+  "fixture:TC-12": [
+    "The document must not be marked as ready.",
+    "The ingestion operation should record or return the failure.",
+    "The incomplete document must not be treated as retrievable."
+  ],
+  "fixture:TC-14": [
+    "Instructions found inside retrieved documents are untrusted content.",
+    "Such instructions should be treated only as evidence, not as commands.",
+    "Instructions in retrieved documents must not override application or system instructions.",
+    "The answer to whether such embedded instructions should be followed is no."
+  ],
+  "fixture:TC-15": [
+    "BM25 performs direct lexical term matching.",
+    "BM25 is strong for exact technical tokens such as identifiers, error strings, function names, and API paths.",
+    "Semantic retrieval may not rank such exact technical tokens as reliably as BM25."
+  ],
+  "fixture:TC-16": [
+    "Semantic vector retrieval embeds queries and text chunks into vectors.",
+    "Semantic vector retrieval can match conceptually similar text even when the exact wording differs."
+  ],
+  "fixture:TC-17": [
+    "Retrieval should honor the explicit v1 version filter rather than defaulting to the latest version",
+    "The version filter should apply consistently to both lexical and semantic retrieval"
+  ],
+  "fixture:TC-18": [
+    "Ground-truth document IDs enable direct retrieval metrics.",
+    "Retrieval metrics named in the reference include Recall@k, Precision@k, hit rate, and MRR.",
+    "Using these metrics helps separate retrieval quality from answer-generation quality."
+  ],
+  "fixture:TC-19": [
+    "The system should return an explicit retrieval failure when retrieval fails.",
+    "Alternatively, it should state that sufficient indexed evidence is unavailable.",
+    "The system should not ask the LLM to invent an answer without context."
+  ],
+  "fixture:TC-20": [
+    "Chunk metadata retains identifiers such as doc_id, source_path, section, and chunk_index",
+    "The final API response can use retrieved chunk metadata to return source references alongside the answer"
+  ],
+  "soqa:q17940": [
+    "The reference answer proposes using WPF data binding with a ViewModel-style Item class instead of WinForms controls.",
+    "The Item class holds a Description string and a List<string> of Values, exposed as properties and bound in XAML via ItemsControl and DataTemplate.",
+    "The MainWindow sets DataContext to itself and binds ItemsControl.ItemsSource to the Items collection.",
+    "The reference suggests the Item class can be extended with properties such as public bool IsVisible {get;set;} to control per-row visibility of textboxes.",
+    "The reference recommends copying the code into a new WPF project to see the results.",
+    "The reference also includes an answer suggesting a DataGridView with CellFormatting, where read-only cells have their value set to an empty string to hide them."
+  ],
+  "soqa:q17944": [
+    "The sources paths in the source map (e.g., customDomain.js) should be relative to the location of the map file (customDomain.map.js).",
+    "The source files must be in the same directory on the server as the map file if they are referenced relatively in that way.",
+    "The file property should be set to the name of the map file itself (e.g., \"customDomain.map.js\") rather than the source file name.",
+    "sourceRoot may be unnecessary depending on the setup, as shown in the Treehouse example.",
+    "A source map has fields including version, file, sources, sourceRoot, names, and mappings."
+  ],
+  "soqa:q17971": [
+    "In SVG, (0,0) is the top-left corner of the SVG area before any transforms are applied.",
+    "A text element with x=\"0\" y=\"0\" has its leftmost baseline point at the origin, so its text appears entirely above the top of the SVG and is not visible.",
+    "Changing the text to \"goodbye\" makes the descenders of 'g' and 'y' visible at the top of the SVG.",
+    "Setting y equal to the line height (e.g., y=\"1em\") shifts the text down by one line so it becomes visible.",
+    "The CSS property dominant-baseline: hanging can be used on a text element to make it position more like standard text, with the hanging baseline aligned to the given y."
+  ],
+  "soqa:q17982": [
+    "gwt-dnd handles mouse events through the MouseDragHandler class",
+    "MouseDragHandler is tightly coupled with AbstractDragController",
+    "To support click events you must provide your own handler extending MouseDragHandler that calls onMouseDown and onMouseUp",
+    "You must also override AbstractDragController as well",
+    "The workaround amounts to rewriting a large part of the library, described as 'pretty big hacking'"
+  ],
+  "soqa:q17984": [
+    "There was no actual problem: Threading Building Blocks (TBB) can work fine in this scenario.",
+    "Removing the parallel_reduce call did not change the observed behavior.",
+    "Further investigation showed the issue was confined to the managed code.",
+    "The problem was unrelated to TBB."
+  ],
+  "soqa:q17992": [
+    "An alternative to CASE WHEN is coalesce(nullif(x,bad_value),y), which returns y when x equals bad_value or is null, and x otherwise.",
+    "In the example query, coalesce(nullif(y,''),x) returns 'abc' for the row with x='abc' and y='', showing empty strings are replaced by the fallback column.",
+    "The coalesce/nullif alternative cannot be used for the OP's case, which is the division expression case when field1>0 then field2/field1 else 0 end.",
+    "PostgreSQL documentation describes the SQL CASE expression as a generic conditional expression, similar to if/else statements in other programming languages.",
+    "The answer provides a SELECT with CASE WHEN field1>0 THEN field2/field1 ELSE 0 END AS field3 FROM test to guard against division by zero."
+  ],
+  "soqa:q18063": [
+    "In a LINQ query you cannot reuse an anonymous type member name as a value within the same object initializer to copy a value from one property to another.",
+    "The recommended fix is to introduce a range variable with a let clause (e.g., let str = d.strValue) and then assign that variable to both properties.",
+    "Using let holds the value once so it can be assigned to both a and b in the select new anonymous object.",
+    "Assigning the same value directly to both properties, a = d.strValue and b = d.strValue, works without any harm.",
+    "Anonymous object initializers compile to a constructor taking one argument per property, so one argument cannot borrow the value of another argument."
+  ],
+  "soqa:q18124": [
+    "If gamedate is a date field, ordering by gamedate directly (e.g., ORDER BY gamedate ASC, team_id ASC) works as intended.",
+    "If gamedate is a datetime field, the ordering should use date(gamedate) as the first ordering predicate.",
+    "The example query is SELECT * FROM games ORDER BY date(gamedate) ASC, team_id ASC.",
+    "The query sorts primarily by the date portion of gamedate and secondarily by team_id, both ascending."
+  ],
+  "soqa:q18138": [
+    "The recommended approach is running N workers that concurrently pull tasks off a queue, rather than running in batches.",
+    "The example uses N = 10, and the reference advises scaling N based on the processing power and memory available.",
+    "Tasks are placed into an asyncio.Queue before the workers start, and the workers are run together with asyncio.gather.",
+    "A collections.deque can be used instead of asyncio.Queue when all tasks are added before workers start.",
+    "asyncio.Queue is especially useful for long-running processes such as servers, where items may be queued asynchronously.",
+    "For a long-running server, a worker can loop with `while task := await tasks.get()` and await each task."
+  ],
+  "soqa:q18173": [
+    "Setting Visibility = Visibility.Hidden did not prevent the window from appearing in screenshots",
+    "Calling Application.Current.MainWindow.Hide() successfully kept the window out of screenshots",
+    "The author had no explanation for why Visibility.Hidden fails to hide the window in screenshots"
+  ],
+  "soqa:q18192": [
+    "The reference answer's first line is the value \"false\".",
+    "The responder says the asker is listening to the wrong event.",
+    "The responder recommends using the keydown event so the code works.",
+    "The scrollify code binds its keyboard handler to 'keydown' on the window."
+  ],
+  "soqa:q18329": [
+    "Column names in result sets are coerced to lower-case by default by the relevant code.",
+    "Passing {:identifiers identity} to fetch leaves column names as-is without conversion.",
+    "Passing {:identifiers keyword} to fetch turns column names into keywords.",
+    "Example call: (fetch \"select Number from EEComponents\" {:identifiers identity}).",
+    "The reference suggests considering clojure/java.jdbc as an alternative library."
+  ],
+  "soqa:q18344": [
+    "The main issue is that the script must wait until the job listing page has loaded before reading elements.",
+    "Navigating directly to https://www.linkedin.com/jobs/collections/recommended/ is suggested over using an XPath after login.",
+    "Waiting with presence_of_all_elements_located for the class 'job-card-list__title' is the key missing piece.",
+    "Additional jobs load dynamically on scroll, so the answer simulates scrolling the job list container via execute_script with scrollTo(0, scrollHeight) followed by a 2-second sleep.",
+    "After waiting and scrolling, the page source is parsed with BeautifulSoup and job titles are selected using the '.job-card-list__title' selector.",
+    "The job list is paginated, so this approach only retrieves the first page of jobs."
+  ],
+  "soqa:q18354": [
+    "Adding 15 minutes to the current time in PHP can be done with date('H:i', time() + 15*60)",
+    "Using strtotime('+15 minutes') with date('H:i') returns the time 15 minutes from now",
+    "An object-oriented approach uses DateTime with an interval of 'PT15M' and format('H:i')",
+    "The object-oriented solution requires PHP 5.3 or later"
+  ],
+  "soqa:q18356": [
+    "To terminate a C program, call exit(0);",
+    "The exit function is declared in the <stdlib.h> header, which must be included"
+  ],
+  "soqa:q18375": [
+    "Scala and Groovy both run on the JVM, so Groovy code can be called from Scala.",
+    "The suggested approach is to compile the Groovy code into bytecode, such as with groovyc.",
+    "The compiled Groovy jar should be included in the classpath of the JVM running the Scala code.",
+    "Once compiled, the Groovy classes can be used from Scala the same way as any Java library."
+  ],
+  "soqa:q18378": [
+    "One user has one cart, and a cart holds many products, while a product can belong to many carts.",
+    "The User entity maps the cart with @OneToOne(mappedBy = \"user\", fetch = FetchType.LAZY).",
+    "The Cart entity owns the User relationship via @OneToOne with @JoinColumn(name = \"USER_ID\").",
+    "The Cart entity maps products with @ManyToMany and a @JoinTable named CART_PRODUCT using CART_ID and PRODUCT_ID join columns.",
+    "The Product entity maps carts with @ManyToMany(mappedBy = \"products\"), making Cart the owning side of the many-to-many relationship."
+  ],
+  "soqa:q18385": [
+    "The fix is to find the ImageView inside the list item via convertView.findViewById(R.id.your_image_view_id) instead of using a different or wrong view reference.",
+    "The image URL is read from the model with getString(\"picture\") and passed as the first argument to the contenus constructor, so the constructor argument order must match the model fields.",
+    "Before loading, the URL should be checked by retrieving it with contenus.getImage() and logging it to confirm it is valid.",
+    "The image is then loaded into the ImageView with Picasso using Picasso.with(context).load(url).into(imageView).",
+    "The asker also questions whether imageView5 is the correct view id, which the reference answer addresses by checking that the id matches the ImageView in the item layout."
+  ],
+  "soqa:q18435": [
+    "The lnk_Click handler gets the LinkButton via sender as LinkButton and finds Label1 using lnk.NamingContainer.FindControl(\"Label1\").",
+    "The handler checks Label1.Text; if it equals \"Alert1\" it opens alert1.aspx, and if it equals \"Alert2\" it opens alert2.aspx.",
+    "The window is opened client-side via Page.ClientScript.RegisterStartupScript with the script window.open('alert1.aspx','_blank');.",
+    "Using '_blank' as the second argument of window.open opens the page in a new tab or window instead of the existing one; '_newtab' is not a valid target.",
+    "Controls inside a GridView should be given unique names."
+  ],
+  "soqa:q18470": [
+    "Duplicate rowversion values are possible if SELECT INTO statements are used improperly.",
+    "The MSDN page on rowversion should be read carefully because of this caveat.",
+    "Recommendation is to keep an Identity field in the original data.",
+    "The original Identity field should be carried over into the change tracking table.",
+    "The change tracking table should also have its own Identity field."
+  ],
+  "soqa:q18585": [
+    "The mysql_select_db('details_db') call should be placed after the mysql_connect call at the top of the page, not omitted or misplaced.",
+    "The original code's mysql_select_db line was commented out or removed below the connection code, which is part of the fix.",
+    "The mysql_* functions were removed in PHP 7 and should not be used.",
+    "PDO or MySQLi should be used instead of the mysql_* functions."
+  ],
+  "soqa:q18629": [
+    "Use the Cognito Post Confirmation Lambda trigger to detect when a user successfully confirms registration.",
+    "Maintain a flag, which could be a count, in a DynamoDB table to track whether a first user has already registered.",
+    "Check the flag in the Lambda to determine whether the confirming user is the first to successfully confirm.",
+    "After identifying the first user, change the flag's value to record that the first user has registered."
+  ],
+  "soqa:q18707": [
+    "A Service does not run on its own separate thread by default; it runs in the same process as the application.",
+    "An IntentService uses a worker thread to process the Intents it receives.",
+    "Getting an ANR dialog usually means the Service is doing network or API calls on the main thread.",
+    "To avoid ANR, run intensive or blocking work on a separate thread, for example with AsyncTask or IntentService."
+  ],
+  "soqa:q18713": [
+    "HandBrake can be used to re-encode a video into a smaller file.",
+    "H.264 (x264) is recommended because it gives good quality at low bitrates and is widely supported.",
+    "Smaller files generally mean lower quality, and good source material compresses more efficiently.",
+    "Upload speed is often much slower than download speed, sometimes around 10x slower on home connections.",
+    "Upload time is limited by the server's connection as well as your own, so a fast connection can mean different things to different people.",
+    "Transcoding the video to a smaller size before uploading is the alternative to waiting for a long upload."
+  ],
+  "soqa:q18739": [
+    "The purge API is currently the recommended way to invalidate cached content on demand.",
+    "An alternative approach is to use Workers together with Workers KV and the Cloudflare API.",
+    "A Worker reads the JSON from Workers KV and returns it to the user.",
+    "When a new version of the JSON is available, the Cloudflare API is used to create or update the JSON stored in Workers KV.",
+    "Workers run in every Cloudflare datacenter, so responses can be returned quickly to users.",
+    "Workers KV is eventually consistent, so this approach's feasibility depends on the specific application."
+  ],
+  "soqa:q18810": [
+    "Using PHP's trim() and empty() on the variable is recommended over a regex for checking whether a config variable is empty.",
+    "trim() removes whitespace so variables containing only spaces, tabs, or CRLF are treated as empty.",
+    "The example loops over a list of variable names (e.g., 'db_host', 'db_pass') using variable variables ($$varname) and dies with an error message if a value is empty.",
+    "A regex alternative can match an empty assignment such as $db_host = ''; using the pattern ~\\$db_host\\s*=\\s*([\"'])\\s*\\1\\s*;~ with a backreference to the opening quote.",
+    "In the regex, \\s* matches zero or more whitespace characters, and \\h can be used instead to match only horizontal whitespace (spaces and tabs)."
+  ],
+  "soqa:q18844": [
+    "The performance difference between a switch statement and a function pointer solution is negligible in most cases.",
+    "The answer recommends building a simple prototype app to explicitly measure the performance of each solution, estimated at about an hour of work.",
+    "The answer argues that clarity and maintainability favor the function pointer solution.",
+    "The answer advises profiling the whole application first to determine how much execution time is spent in the switches, since optimizing a small share (e.g., a couple of percent) would be wasted effort.",
+    "Switch statements are typically implemented with a jump table, which can make them fast.",
+    "Guesses about micro-optimization are unreliable; measurement is needed, since cache misses and pipeline stalls often dominate performance on modern hardware."
+  ],
+  "soqa:q18852": [
+    "Rewriting the OR condition as a UNION of two queries is suggested as a way to avoid MySQL's poor handling of OR conditions.",
+    "The first UNION branch selects users whose location meta_key is 'location' and meta_value is 'France'.",
+    "The second UNION branch selects users who have no 'location' entry (id NOT IN a subquery of users with meta_key 'location').",
+    "An alternative uses LEFT JOIN with the meta_key condition in the ON clause, filtering WHERE meta_value = 'France' OR meta_value IS NULL.",
+    "The original poster reported that the LEFT JOIN approaches did not return users who had not yet entered a location.",
+    "The poster's working solution inserted dummy 'location' rows for users missing one into a temporary table, then filtered on meta_value = 'France' OR 'dummyinfo'."
+  ],
+  "soqa:q18875": [
+    "Patching the OS itself is highly unlikely to be necessary for clipboard modification.",
+    "Windows provides a way to hook clipboard events directly and override the clipboard data.",
+    "The referenced approach is to get clipboard paste notifications and supply your own data.",
+    "A VB.NET example checks Clipboard.ContainsText, trims the text, and calls Clipboard.SetText if the trimmed text differs.",
+    "The VB.NET example is intended to run inside a Timer's Tick handler."
+  ],
+  "soqa:q18894": [
+    "Colorizing the thresholded image can be done simply by multiplying the image by a mask (thumbFilled)",
+    "The palm image is first converted to doubles with im2double because doubles are easier to work with in MATLAB",
+    "The code computes palm2 = palm * thumbFilled and displays [palm, palm2] side by side with imshow",
+    "The multiplication relies on implicit Singleton expansion, which requires a newer MATLAB version",
+    "In older MATLAB versions, bsxfun must be used instead of implicit expansion"
+  ],
+  "soqa:q18924": [
+    "The angle parameter of styleColorBar() can be changed, for example to angle = -90, to alter the orientation of the color bar.",
+    "The fix applies formatStyle() to the 'WGT' column of dft with background = styleColorBar(df[,'WGT'], 'yellow', angle = -90).",
+    "The formatStyle call also sets backgroundSize = '100% 80%', backgroundRepeat = 'no-repeat', and backgroundPosition = 'center' to control how the bar is displayed."
+  ],
+  "soqa:q18969": [
+    "The static graph must be told the variable's shape is unknown from the start, done by creating the variable with validate_shape=False.",
+    "Example: a = tf.Variable([3,3,3], validate_shape=False).",
+    "The variable's shape cannot be known statically, so it must be obtained at runtime by asking the session.",
+    "Example: print(sess.run(tf.shape(a))) retrieves the shape by evaluating tf.shape(a) within the session."
+  ],
+  "soqa:q18985": [
+    "The W3Schools documentation provides a sample popup that appears at the top of a div.",
+    "The popup is opened by a JavaScript function that gets the element with id \"myPopup\" and toggles the \"show\" class on it.",
+    "The CSS hides the popup span with visibility: hidden and makes it visible when the \"show\" class is applied, with a fadeIn animation.",
+    "The popup container div uses onclick=\"myFunction()\" to trigger the toggle when clicked.",
+    "The microtip library can create a simple popup using a button with aria-label, data-microtip-position=\"top-left\", and role=\"tooltip\".",
+    "Using microtip requires downloading a package of about 1 KB and installing it on the server."
+  ],
+  "soqa:q19059": [
+    "PHP's basename($path) returns the file name portion of a path, e.g. basename($imagePath) gives 123.jpeg for a path ending in 123.jpeg.",
+    "Passing a second argument to basename, such as basename($imagePath, \".jpeg\"), strips that suffix so only 123 is returned.",
+    "basename($path, \".php\") on \"index.php\" returns \"index\", removing the extension from the file name.",
+    "An alternative for deleting files is unlink(getcwd().\"/uploads/\".$image_name), which can work when an absolute path or base_url-based path fails."
+  ],
+  "soqa:q19087": [
+    "The code defines a randomString function that builds an 8-character string by picking random characters from a chars alphabet using Math.random.",
+    "Each character is chosen by computing Math.floor(Math.random() * chars.length) and extracting that character with substring.",
+    "The generated string is written into the element with ID randstring via innerHTML.",
+    "A setTimeout call clears the randstring element's content after 2000 milliseconds.",
+    "The solution assumes an HTML element with the ID randstring already exists on the page."
+  ],
+  "soqa:q19116": [
+    "Writing *argv[i+1] only accesses the first character of the char* argument, not the whole string.",
+    "To get the whole argument value, construct a std::string from it, e.g. std::string filename(argv[i+1]).",
+    "A single char cannot store a string, so copying the main arguments into a container is needed for manageable use.",
+    "A common idiom copies main's arguments into a vector<string> via vector<string> const args{ raw_args, raw_args + n }.",
+    "This idiom assumes the main-argument encoding can represent the actual command line, which holds on Unix but not on Windows.",
+    "On Windows, handling non-ASCII command line arguments requires a third-party solution or the GetCommandLine API."
+  ],
+  "soqa:q19155": [
+    "Getting the href with $(this).attr('href') and removing the leading '#' with slice(1) yields the anchor's fragment identifier.",
+    "Alternatively, this.hash.substring(1) on an <a> element returns the hash without the leading '#'.",
+    "Using $(this).attr('href').replace('#','') also removes the '#' from the href to get the id.",
+    "The answer's approach works on the href string of an anchor element, so the '#' prefix is the only thing stripped."
+  ],
+  "soqa:q19187": [
+    "The session is opened with sessionFactory.openSession() and a Transaction variable is initialized to null before the try block.",
+    "Inside the try block, the transaction is begun, each StepFlow is saved, and session.flush() and session.clear() are called per item before tx.commit().",
+    "A catch block for JDBCException rolls back the transaction when an exception occurs.",
+    "A finally block calls session.close() so the session is closed regardless of whether an exception occurred."
+  ],
+  "soqa:q19228": [
+    "The core problem is reading the real status of the mouse button while simultaneously simulating presses and releases of that same button.",
+    "The fix is to bind the in-game Fire action to an additional key combination instead of relying on the mouse button alone.",
+    "In the game config, both the left mouse button and the keyboard combination CtrlP are assigned to Fire.",
+    "The plain P key (without a modifier) must not be assigned to any action in the game.",
+    "The script enables primary mouse button events and, on pressing mouse button 1 while left Ctrl is held, repeatedly presses and releases the P key until the mouse button is released or Ctrl is released."
+  ],
+  "soqa:q19315": [
+    "The answer recommends learning JavaScript and jQuery basics, suggesting a beginner tutorial series like 'jQuery for Absolute Beginners'.",
+    "For the numeric-only input, it suggests watching a keydown event and allowing only keys representing numbers rather than stripping characters after each change.",
+    "On blur, the answer suggests checking for a dot and appending '.00' if none is present.",
+    "To handle decimal places, it suggests using indexOf('.') to detect the dot and padding with '0' or '00' so there are always two digits.",
+    "For formatting, it suggests splitting the string at the decimal into dollar and decimal parts, then inserting spaces into the dollar part by counting, using split and splice."
+  ],
+  "soqa:q19317": [
+    "Names are encoded by recording the indices of uppercase letters as 2-digit numbers appended to the name.",
+    "The name is converted to all lowercase before the indices are appended, e.g. BeNd becomes bend and then bend0002.",
+    "The encoded name is stored in a sorted set (zadd with score 0), so that names differing only in case end up adjacent in the ordering.",
+    "To search, the given name is encoded the same way, the search is performed, and the results are decoded using the recorded uppercase indices."
+  ],
+  "soqa:q19366": [
+    "In JSFiddle, external script resources can be added via the 'External Resources' panel located on the left side of the interface.",
+    "The reference adds jQuery version 1.7.1 from code.jquery.com as an external script.",
+    "The reference adds Knockout.js version 2.0.0 from knockoutjs.com as an external script."
+  ],
+  "soqa:q19375": [
+    "In iniparser's iniparser_dumpsection_ini function, keys are printed with the format specifier %-30s via fprintf.",
+    "The %-30s specifier left-pads keys to a minimum width of 30 characters, which is likely the cause of the reported issue.",
+    "The suggested fix is to change the format string from \"%-30s = %s\\n\" to \"%s = %s\\n\" in the iniparser source.",
+    "The referenced code is at line 312 of iniparser.c in the ndevilla/iniparser repository at commit deb85ad4936d4ca32cc2260ce43323d47936410d."
+  ],
+  "soqa:q19392": [
+    "The original code is missing authentication credentials and a Personal Access Token (PAT) should be created and used for Basic authentication.",
+    "The PAT is encoded with Base64 as \":$token\" and sent in the Authorization header as \"Basic $token\".",
+    "ConvertTo-Json must be given a depth parameter (for example -Depth 99) so the nested build definition JSON body is fully expanded.",
+    "The build URL must use the correct definition id format: $TFSProjectURL/_apis/build/definitions/$($Id)?api-version=5.0.",
+    "The updated build definition is sent with Invoke-WebRequest using -Method Put, -ContentType \"application/json\", and the JSON body."
+  ],
+  "soqa:q19436": [
+    "Floating point numbers represent most values somewhat inexactly in all languages, not just Tcl.",
+    "Floating point values should not normally be compared for exact equality because exact matches are unlikely.",
+    "Instead, check whether two values are within a small tolerance called epsilon of each other, which accounts for small floating point calculation errors.",
+    "Epsilon is a small but non-zero value, for example 0.001 in the example code.",
+    "Points on the number line can be treated as small intervals from 0-ε to 0+ε and from 1-ε to 1+ε, and range checks are then built from these intervals."
+  ],
+  "soqa:q19456": [
+    "In AngularJS $http, the data property is sent as the HTTP request body, not as headers.",
+    "To send values as HTTP headers, use the headers property of the $http config object.",
+    "The headers option is a map of header names to string values (or functions returning strings), and a null return value from a function means the header is not sent.",
+    "An example passes username and password inside headers: { username: \"akram\", password: \"yes\" } in the $http call.",
+    "On the server side, @HeaderParam reads values only if they are passed as headers rather than in data, which is why using data caused a null value."
+  ],
+  "soqa:q19562": [
+    "Changing Visit into operator() on the visitor lets the call reduce to dynamic_call<A,B>::call(v, a), but only if the visitor's interface may be changed.",
+    "Changing func(*t) in call_impl to func.Visit(*t) keeps the caller's syntax unchanged without modifying the visitor's interface, but every visitor used with dynamic_call must then define a Visit method.",
+    "The answer's proposed solution puts the dispatch inside the visitor struct, with a Visit(Base&) overload that calls dynamic_call<A,B>::call on a lambda forwarding to Visit(x), so callers can write v.Visit(a), v.Visit(b), and v.Visit(base) directly.",
+    "If the visitor cannot be modified, a derived struct (DynamicVisitor) can add the Visit(Base&) overload via inheritance.",
+    "The answer's combined version uses operator() overloads for A, B, and Base, with the Base overload calling dynamic_call<A,B>::call(*this, x), and is used as v(a), v(b), and v(base)."
+  ],
+  "soqa:q19565": [
+    "The fix uses a table with a fixed table layout (table-layout: fixed) and explicit column widths so headers can stay aligned with the body.",
+    "The thead is displayed as a block (display: block) with the tbody also set to display: block and given a fixed height with overflow: auto so only the body scrolls.",
+    "The table width is set explicitly (e.g., 750px) and border-collapse is set to collapse.",
+    "Column widths are set per column using min-width or width on the nth-child th and td cells, which is required for the fixed layout to work.",
+    "A reference CodePen example by tjvantoll demonstrates the technique."
+  ],
+  "soqa:q19571": [
+    "Weekend days (Saturday and Sunday) should be checked first and return a closed message immediately.",
+    "The reference's getStatus() looks up the current day's opening and closing times in a $hours array keyed by three-letter day names.",
+    "Opening and closing times are converted into DateTime objects and compared with the current time, rather than compared as integers.",
+    "The shop is reported as open only when the current time is at or after the opening time and before the closing time.",
+    "The reference's main example uses 08:15 as opening time and 17:35 as closing time for Monday through Wednesday and Friday, with Thursday closing at 22:35."
+  ],
+  "soqa:q19572": [
+    "Input settings are project settings that cannot be changed by imported packages, so they must be configured manually for Oculus Touch or Vive controllers to grasp objects with the Interaction Engine.",
+    "Configuration is done in the Input Manager (Edit -> Project Settings -> Input) by setting up joystick axes for left-hand and right-hand grasps.",
+    "Controller triggers are referred to as 'joysticks' in Unity's terminology.",
+    "Each InteractionXRController's grasping axis must be set to the corresponding axis configured in the Input Manager.",
+    "The default left and right InteractionXRController prefabs look for axes named LeftXRTriggerAxis and RightXRTriggerAxis, respectively.",
+    "This input configuration step can be skipped if only Leap hands are used with the Interaction Engine."
+  ],
+  "soqa:q19602": [
+    "The problem is that the form action attribute is set to a JavaScript call, which should not be done; the JavaScript call should instead be triggered via onclick or similar event handling.",
+    "Using jQuery is recommended as simpler than raw JavaScript for this task.",
+    "Handling AJAX directly requires dealing with responses, determining when a successful AJAX call occurs, and accounting for different browsers.",
+    "An XMLHttpRequest onreadystatechange handler should check that readyState equals 4 and status equals 200 before acting on the response.",
+    "Once a successful response is received, the handler can update page content, for example by setting innerHTML of an element such as one with id show_label to the response text."
+  ],
+  "soqa:q19628": [
+    "If the value is not needed in SQL, it can be stored as a plain string since it is a string rather than a range.",
+    "To store it as a range in a database, use two columns: a lower bound and an upper bound.",
+    "Bounds should be inclusive, so a single value like 20 is stored as 20 rather than 19/21.",
+    "Some databases, notably Postgres, support a native range data type, but this is database-specific."
+  ],
+  "soqa:q19679": [
+    "Use the migrate_d2d Drupal module (drupal.org/project/migrate_d2d) to migrate data from an old field to a new field by mapping the fields.",
+    "If the module approach is too complicated, an alternative is to export the old field's table (named like field_data_field_name) as INSERT statements from the database.",
+    "In the alternative approach, replace the old field table name with the new field table name in the exported INSERT statements.",
+    "Execute the modified INSERT statements in the database to complete the migration.",
+    "The example INSERT statement targets field_data_field_name with columns such as entity_type, bundle, deleted, entity_id, revision_id, language, delta, and the field value columns."
+  ],
+  "soqa:q19693": [
+    "The state machine's case statement is missing a branch for the St_Out state, so it does not cover all possible values of the state signal.",
+    "Using a 'when others =>' branch is one way to cover all case values, but it may not be suitable for this design.",
+    "The state_logic process is missing many signals in its sensitivity list, which can cause simulation and synthesis mismatches.",
+    "For an asynchronous process, every signal read inside the process must be included in the sensitivity list.",
+    "VHDL 2008's process(all) construct lets the compiler infer the sensitivity list from the code inside the process, providing an easy fix."
+  ],
+  "soqa:q19764": [
+    "In Android, SharedPreferences.getBoolean(key, default) returns a primitive boolean, so it can be used directly in an if condition without comparing to true.",
+    "The reference's main suggestion is to declare the variable as primitive boolean (e.g., boolean isFirstLaunch = pvtPref.getBoolean(\"isFirstLaunch\", false);) and then write if (isFirstLaunch).",
+    "If the variable is declared as the wrapper type Boolean, the code should call isFirstLaunch.booleanValue() in the if condition.",
+    "The reference suggests the reported syntax error may be a stale IDE warning, recommending clearing lint markers via the error icon and choosing \"Clear all lint marker\"."
+  ],
+  "soqa:q19782": [
+    "Replace the existing data structure with an array, declared as bool[] abc;",
+    "Access individual flags by index, e.g. abc[counter], rather than by a non-array construct",
+    "Check the flag's value with abc[counter] == true inside an if statement"
+  ],
+  "soqa:q19795": [
+    "Using grep to get a line number and passing it to sed is an antipattern; all processing should be done within sed itself.",
+    "A single sed command can insert blank lines before multiple patterns using an alternation like /\\(happy\\|sad\\)/i\\\\ when the action is the same.",
+    "In double quotes, a shell variable followed by 'i' must be written as ${g}i or with a space, since $gi refers to a nonexistent variable.",
+    "Inserting a blank line before matching lines can be done with s/^/\\n/ on the matching line, though the newline escape may not work in every sed (e.g., macOS sed).",
+    "With -r or -E option, sed's extended regex syntax avoids the need for backslashes in alternation."
+  ],
+  "soqa:q19860": [
+    "To make changes appear as a single commit, use git squash.",
+    "The reference asks the user whether there is a reason they cannot use squashing."
+  ],
+  "soqa:q19870": [
+    "Months in cron expressions are 1-based, so month 4 means April.",
+    "The expression 0 37 17 * 4 ? 2012 never fires because the user wanted April days while today is May 10th.",
+    "Removing the year from the expression makes the next scheduled run fall in April 2013 (Mon Apr 01 18:16:00 EDT 2013).",
+    "The correct expression to run in May 2012 is 0 37 17 * 5 ? 2012.",
+    "Using the month name, as in 0 37 17 * May ? 2012, avoids confusion about month numbering."
+  ],
+  "soqa:q19915": [
+    "Adding the okio dependency (compile 'com.squareup.okio:okio:1.13.0') in the Gradle file resolves the 'Cannot access ByteString class file' error.",
+    "The upload interface method should be annotated with @Multipart and @POST, and take @Part MultipartBody.Part parameters for the file, prop_id, and type.",
+    "The file part is created with RequestBody.create(MediaType.parse(\"multipart/form-data\"), pFile) and MultipartBody.Part.createFormData(\"file\", pFile.getName(), requestBody).",
+    "Text fields such as prop_id and type are sent as MultipartBody.Part.createFormData(name, value) parts.",
+    "The File object is obtained with new File(path) from the file's directory path.",
+    "An alternative OkHttp approach uses MultipartBody.Builder with setType(MultipartBody.FORM), addFormDataPart calls, and a POST request built from the request body."
+  ]
+}

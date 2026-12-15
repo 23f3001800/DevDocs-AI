@@ -2,13 +2,16 @@
 
 import json
 import os
+from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def main():
-    load_dotenv("/home/vikas/DevDocs-AI/.env", override=True)
+    load_dotenv(ROOT / ".env", override=True)
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     headers = {"Authorization": f"Bearer {key}"}
     for endpoint in ("key", "credits"):

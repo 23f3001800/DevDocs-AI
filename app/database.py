@@ -248,14 +248,14 @@ def delete_conversation(conversation_id: int) -> None:
 
 
 # ── Daily free-question usage (per-session) ─────────────────────
-def _today() -> str:
+def usage_day() -> str:
     return datetime.now(UTC).date().isoformat()  # UTC, not local time
 
 
 def get_usage_count(session_id: str, day: str | None = None) -> int:
     """Return how many free questions `session_id` has used on `day` (UTC,
     defaults to today)."""
-    day = day or _today()
+    day = day or usage_day()
     with _connect() as conn:
         row = conn.execute(
             "SELECT count FROM usage WHERE owner = ? AND day = ?", (session_id, day)
@@ -263,18 +263,33 @@ def get_usage_count(session_id: str, day: str | None = None) -> int:
         return row["count"] if row else 0
 
 
-def increment_usage(session_id: str, day: str | None = None) -> int:
-    """Increment and return today's count for `session_id`. Only called for
-    free-key (no X-Api-Key) requests — BYOK requests never touch this table."""
-    day = day or _today()
+def reserve_usage(session_id: str, limit: int, day: str | None = None) -> int | None:
+    """Atomically take one free question. Returns the new count, or None when the
+    daily limit is already used up.
+
+    The limit check and the increment are one statement, so concurrent requests
+    (other threads, or other processes on the same database file) cannot both
+    take the last slot. Pair with release_usage() if no answer was delivered.
+    """
+    if limit <= 0:
+        return None
+    with _connect() as conn:
+        row = conn.execute(
+            "INSERT INTO usage (owner, day, count) VALUES (?, ?, 1) "
+            "ON CONFLICT(owner, day) DO UPDATE SET count = count + 1 WHERE count < ? "
+            "RETURNING count",
+            (session_id, day or usage_day(), limit),
+        ).fetchone()
+        conn.commit()
+        return row["count"] if row else None
+
+
+def release_usage(session_id: str, day: str | None = None) -> None:
+    """Give back a reserved question whose answer failed. Pass the day it was
+    reserved on, so a request that crosses midnight refunds the right row."""
     with _connect() as conn:
         conn.execute(
-            "INSERT INTO usage (owner, day, count) VALUES (?, ?, 1) "
-            "ON CONFLICT(owner, day) DO UPDATE SET count = count + 1",
-            (session_id, day),
+            "UPDATE usage SET count = count - 1 WHERE owner = ? AND day = ? AND count > 0",
+            (session_id, day or usage_day()),
         )
         conn.commit()
-        row = conn.execute(
-            "SELECT count FROM usage WHERE owner = ? AND day = ?", (session_id, day)
-        ).fetchone()
-        return row["count"]

@@ -8,8 +8,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from evals.golden_runner import pin_original_settings, run
 from evals.requests_benchmark import QUESTIONS
-from evals.run_evals import run
 
 # Physical PDF page numbers verified against the downloaded official reference.
 PDF_PAGES = [[20], [20], [19], [21, 22], [22], [24], [36], [35], [34],
@@ -46,6 +46,7 @@ ANSWERS = [
 
 
 def main():
+    pin_original_settings()
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("repository", type=Path)
     parser.add_argument("output", type=Path)
@@ -98,7 +99,7 @@ def main():
         from app.chunker import chunk_documents
         from app.hybrid_retriever import HybridRetriever
         from app.vectorstore import VectorStore
-        from evals.run_evals import (
+        from evals.golden_runner import (
             _BM25OnlyRetriever,
             _DenseOnlyRetriever,
             _HybridNoRerankRetriever,

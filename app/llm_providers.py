@@ -40,9 +40,20 @@ class GeminiProvider:
     def _config(self, system: str, max_tokens: int):
         from google.genai import types
 
+        # Hidden "thinking" tokens count against max_output_tokens. On
+        # gemini-3.6-flash they used 983 of 1,024, cutting answers off
+        # mid-sentence. Answering from supplied context does not need them.
+        # Pro models are left alone: they reject these values.
+        thinking = None
+        if "flash" in self.model:
+            if self.model.startswith("gemini-2.5"):
+                thinking = types.ThinkingConfig(thinking_budget=0)
+            elif self.model.startswith("gemini-3"):
+                thinking = types.ThinkingConfig(thinking_level="minimal")
         return types.GenerateContentConfig(
             system_instruction=system,
             max_output_tokens=max_tokens,
+            thinking_config=thinking,
         )
 
     def generate(self, system: str, user_message: str, max_tokens: int = 1024) -> LLMResponse:
@@ -161,6 +172,12 @@ class LLMManager:
                 log.warning("OpenRouter provider failed to init: %s", e)
 
         if self.providers:
+            if settings.is_production and len(self.providers) == 1:
+                log.warning(
+                    "Production has a single LLM provider (%s). Set OPENROUTER_API_KEY "
+                    "so a Gemini outage or quota error falls back instead of failing.",
+                    self.providers[0].name,
+                )
             return
 
         # Fail closed: a typo'd GOOGLE_API_KEY in production must not degrade

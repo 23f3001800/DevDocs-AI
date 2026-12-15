@@ -10,8 +10,8 @@ from pypdf import PdfReader
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
+from evals.golden_runner import pin_original_settings, run
 from evals.run_ablation import InMemoryHybridRetriever
-from evals.run_evals import run
 
 REVISION = "3c7baaa05ab4aa49cc819ce3a819d260de19c157"
 # Manually assigned file-level evidence labels, independently of retrieval output.
@@ -45,6 +45,7 @@ QUESTIONS = [
 
 
 def main():
+    pin_original_settings()
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("repository", type=Path)
     parser.add_argument("output", type=Path)

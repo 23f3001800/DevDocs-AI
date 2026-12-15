@@ -13,6 +13,7 @@ Precedence (highest first): real environment variables → .env file → default
 
 import logging
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -50,17 +51,38 @@ class Settings(BaseSettings):
     retriever_warmup_enabled: bool = False
 
     # ── Retrieval knobs ──────────────────────────────────────
+    # Every default below was chosen on DEV benchmarks, then scored once on
+    # held-out TEST sets (python -m evals.tune; docs/EVALUATION.md).
+    # Dense-only won on DEV: tuned hybrid tied it (on TEST it was ~1 nDCG point
+    # ahead) and the ms-marco cross-encoder lowered nDCG while adding seconds
+    # per query, so both are opt-in.
+    retrieval_sparse: bool = False  # True → dense + BM25 fused with RRF
+    rerank_mode: Literal["none", "ce", "ce+rrf"] = "none"
     retrieval_initial_k: int = Field(20, ge=1, le=200)
-    rrf_k: int = Field(60, ge=1)
-    # Maximum cross-encoder relevance below this value is treated as weak
-    # retrieval. The chain then avoids citing unrelated chunks and lets the
-    # conversational model decide whether the message is a greeting/general
-    # question or a documentation question that is absent from the KB.
+    # Used only when retrieval_sparse is on: the best fusion found on DEV
+    # (with retrieval_initial_k=50 it scored +0.002 more, within noise).
+    rrf_k: int = Field(10, ge=1)
+    rrf_dense_weight: float = Field(2.0, gt=0)  # BM25's RRF weight is 1.0
+    # BM25 (app/bm25_retriever.py): stop words + stemming won on DEV;
+    # identifier splitting and other k1/b values did not clear the bar.
+    bm25_k1: float = Field(1.5, gt=0)
+    bm25_b: float = Field(0.75, ge=0, le=1)
+    bm25_stopwords: bool = True
+    bm25_stem: bool = True
+    bm25_split_identifiers: bool = False
+    # Weak-retrieval gate: when the best chunk scores below the cutoff, the chain
+    # answers without sources instead of citing unrelated chunks. The two modes
+    # score on different scales, so each has its own cutoff.
+    # Cross-encoder modes: sigmoid(logit).
     retrieval_min_relevance: float = Field(0.15, ge=0.0, le=1.0)
+    # RERANK_MODE=none: cosine similarity. Deliberately low: it only stops clearly
+    # unrelated chunks. 0.40 looked safe on DEV but would have refused 2 of 23
+    # answerable questions on the Requests docs (docs/EVALUATION.md, part 6).
+    retrieval_min_cosine: float = Field(0.25, ge=0.0, le=1.0)
     chunk_size_code: int = Field(1200, ge=100)
     chunk_overlap_code: int = Field(100, ge=0)
-    chunk_size_text: int = Field(600, ge=100)
-    chunk_overlap_text: int = Field(60, ge=0)
+    chunk_size_text: int = Field(1000, ge=100)  # 1000 beat 600 on DEV
+    chunk_overlap_text: int = Field(100, ge=0)
 
     # ── Session database ─────────────────────────────────────
     db_path: str = "./data/devdocs.db"

@@ -47,11 +47,14 @@ class _FakeReranker:
         return [self.scores_by_content.get(doc, 0.0) for _, doc in pairs]
 
 
-def _build(docs, dense_hits, rerank_scores=None, k_rrf=60):
+def _build(docs, dense_hits, rerank_scores=None, k_rrf=60, rerank_mode="ce", use_sparse=True):
     r = HybridRetriever.__new__(HybridRetriever)
     import threading
 
     r.k_rrf = k_rrf
+    r.use_sparse = use_sparse
+    r.dense_weight = 1.0
+    r.rerank_mode = rerank_mode
     r.default_initial_k = 20
     r.vs = _FakeVectorStore(docs)
     r.vs.dense_hits = dense_hits
@@ -278,3 +281,38 @@ def test_retrieve_admin_sees_across_owners():
     )
     results = r.retrieve("private deploy runbook", k=5, owner=None)
     assert {x["id"] for x in results} == {"alice-1", "bob-1"}
+
+
+# ── Fusion / rerank modes ────────────────────────────────────
+_BASE = list(DOCS)  # snapshot: another test appends to DOCS
+
+
+def _hits(*ids):
+    by_id = {d[0]: d for d in _BASE}
+    return [by_id[i] for i in ids]
+
+
+def test_rerank_mode_none_returns_rrf_order_without_calling_reranker():
+    r = _build(list(_BASE), dense_hits=_hits("c", "b", "a"), rerank_mode="none")
+    hits = r.retrieve("BM25 term frequency inverse document", k=2)
+    assert r.reranker.seen_pairs == []
+    assert len(hits) == 2 and hits[0]["rerank_score"] >= hits[1]["rerank_score"]
+
+
+def test_dense_only_mode_skips_bm25():
+    r = _build(list(_BASE), dense_hits=_hits("c", "b"), rerank_mode="none", use_sparse=False)
+    assert [h["id"] for h in r.retrieve("anything", k=3)] == ["c", "b"]
+
+
+def test_ce_plus_rrf_keeps_a_doc_both_retrievers_agree_on():
+    # Reranker alone would put "c" last; fusing CE rank with retrieval rank
+    # keeps it above a doc that only the reranker liked.
+    contents = {doc_id: text for doc_id, text, _ in _BASE}
+    scores = {contents["a"]: 5.0, contents["b"]: 4.0, contents["c"]: -5.0}
+    pure = _build(list(_BASE), dense_hits=_hits("c", "b", "a"), rerank_scores=scores)
+    blend = _build(
+        list(_BASE), dense_hits=_hits("c", "b", "a"), rerank_scores=scores, rerank_mode="ce+rrf"
+    )
+    q = "ChromaDB vector embeddings"  # both retrievers rank "c" first
+    assert [h["id"] for h in pure.retrieve(q, k=3)][-1] == "c"
+    assert [h["id"] for h in blend.retrieve(q, k=3)].index("c") < 2

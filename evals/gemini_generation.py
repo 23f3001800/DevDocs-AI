@@ -14,18 +14,21 @@ from pypdf import PdfReader
 
 from app.chunker import chunk_documents
 from app.vectorstore import make_chunk_id
+from evals.golden_runner import pin_original_settings
 from evals.requests_benchmark import QUESTIONS
 from evals.requests_remaining import ANSWERS
 
+ROOT = Path(__file__).resolve().parents[1]
 MODEL = "gemini-3.1-flash-lite"
 
 
 def main():
+    pin_original_settings()
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("repository", type=Path)
     parser.add_argument("--max-calls", type=int, default=400)
     args = parser.parse_args()
-    load_dotenv("/home/vikas/DevDocs-AI/.env", override=True)
+    load_dotenv(ROOT / ".env", override=True)
     output = Path("output/pdf/gemini-generation.json")
     data = json.loads(output.read_text()) if output.exists() else {
         "model": MODEL, "fallback": False, "attempts": [], "records": {}}
@@ -95,7 +98,7 @@ def main():
                         from app.config import get_settings
                         from app.hybrid_retriever import HybridRetriever
                         from app.vectorstore import VectorStore
-                        from evals.run_evals import (
+                        from evals.golden_runner import (
                             _BM25OnlyRetriever,
                             _DenseOnlyRetriever,
                             _HybridNoRerankRetriever,

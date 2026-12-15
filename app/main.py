@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from urllib.parse import parse_qs, unquote, urlparse
 
+import anyio
 import requests
 from bs4 import BeautifulSoup
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Request, UploadFile
@@ -32,10 +33,12 @@ from app.database import (
     get_conversation,
     get_conversation_messages,
     get_usage_count,
-    increment_usage,
     list_conversations,
     list_sources_for_user,
     record_source,
+    release_usage,
+    reserve_usage,
+    usage_day,
 )
 from app.security import SSRFError, resolve_public_ips
 from app.vectorstore import VectorStore, get_cache_stats
@@ -301,52 +304,64 @@ async def ask(
     ask_started = time.perf_counter()
     owner_filter = session_id  # retrieval is per-session private
 
-    # Free daily limit only applies to the server's own key; checked before
-    # touching conversation/message tables so a blocked question leaves no
-    # half-written turn in history.
-    if not api_key:
-        used = await run_in_threadpool(get_usage_count, session_id)
-        if used >= settings.free_daily_limit:
-
-            async def limit_reached():
-                yield _sse(
-                    "error",
-                    {
-                        "code": "limit_reached",
-                        "message": (
-                            f"You've used your {settings.free_daily_limit} free questions "
-                            "today. Add your own Gemini API key to keep asking."
-                        ),
-                    },
-                )
-                yield _sse("done", {})
-
-            return StreamingResponse(
-                limit_reached(),
-                media_type="text/event-stream",
-                headers={
-                    "Cache-Control": "no-cache",
-                    "Connection": "keep-alive",
-                    "X-Accel-Buffering": "no",
-                },
-            )
-        await run_in_threadpool(increment_usage, session_id)
-
-    # Resolve/create the conversation before streaming starts, so a bad
-    # conversation_id fails fast as a normal HTTP error, not an in-band one.
+    # Resolve the conversation before streaming starts, so a bad conversation_id
+    # fails fast as a normal HTTP error (and costs no free question).
     conversation_id = body.conversation_id
-    is_new_conversation = False
-    if conversation_id is not None:
+    is_new_conversation = conversation_id is None
+    if not is_new_conversation:
         conv = await run_in_threadpool(get_conversation, conversation_id)
         # 404, not 403 — avoids confirming another session's id exists.
         if not conv or conv["owner"] != session_id:
             raise HTTPException(404, "Conversation not found")
-    else:
-        conv = await run_in_threadpool(create_conversation, session_id, body.question[:60])
-        conversation_id = conv["id"]
-        is_new_conversation = True
 
-    await run_in_threadpool(add_message, conversation_id, "user", body.question, None)
+    # The free daily limit only applies to the server's own key. One question is
+    # reserved atomically up front (so concurrent requests can't overshoot) and
+    # given back below if no answer is delivered. It happens before any write to
+    # the conversation tables, so a blocked question leaves no half-written turn.
+    day = usage_day()
+    reserved = not api_key
+    if reserved and not await run_in_threadpool(
+        reserve_usage, session_id, settings.free_daily_limit, day
+    ):
+
+        async def limit_reached():
+            yield _sse(
+                "error",
+                {
+                    "code": "limit_reached",
+                    "message": (
+                        f"You've used your {settings.free_daily_limit} free questions "
+                        "today. Add your own Gemini API key to keep asking."
+                    ),
+                },
+            )
+            yield _sse("done", {})
+
+        return StreamingResponse(
+            limit_reached(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    async def refund():
+        if reserved:
+            # Shielded: a client disconnect cancels this task, and the refund
+            # must still reach the database.
+            with anyio.CancelScope(shield=True):
+                await run_in_threadpool(release_usage, session_id, day)
+
+    try:
+        if is_new_conversation:
+            conv = await run_in_threadpool(create_conversation, session_id, body.question[:60])
+            conversation_id = conv["id"]
+        await run_in_threadpool(add_message, conversation_id, "user", body.question, None)
+    except BaseException:
+        await refund()
+        raise
 
     async def generate():
         collected: list[str] = []
@@ -407,6 +422,10 @@ async def ask(
                 )
         finally:
             _ask_latencies.append((time.perf_counter() - ask_started) * 1000)
+            # Only delivered answers count. A client that disconnects after the
+            # answer started is still charged, or hanging up early would be free.
+            if failed or not collected:
+                await refund()
             # Persist only on success — question was already saved above.
             if not failed and collected:
                 answer_text = "".join(collected)
@@ -418,7 +437,8 @@ async def ask(
                     log.exception(
                         "Failed to persist assistant message for conversation %s", conversation_id
                     )
-            yield _sse("done", {})
+        # Not inside `finally`: yielding while a disconnected stream closes is an error.
+        yield _sse("done", {})
 
     return StreamingResponse(
         generate(),

@@ -1,419 +1,395 @@
-"""Run the golden-set evaluation against the real DevDocs AI pipeline."""
+"""Leak-free evaluation of the DevDocs AI retrieval (and optionally answer) pipeline.
+
+What makes it honest
+--------------------
+1. **Corpus ≠ answer key.** Only `data/eval_corpus.json` (the 13 evidence docs,
+   extracted by `scripts/build_eval_corpus.py`) is indexed. The questions,
+   expected doc IDs and reference answers in `data/eval_dataset*.json` never
+   enter the index. `check_no_leakage` enforces this before every run.
+2. **Isolated index.** The corpus is embedded into a throwaway Chroma directory,
+   so whatever else lives in your local `./chroma_db` cannot help or hurt.
+3. **Relevance from metadata, not text matching.** A retrieved chunk counts as
+   relevant only if its `doc_id` metadata is in the ground truth.
+4. **Unanswerable cases are scored separately.** TC-13 and TC-25 have no relevant
+   doc; they are excluded from retrieval averages and scored as abstention tests.
+5. **No tuning here.** All retrieval knobs are the app's defaults, which were
+   chosen on other corpora (evals/tune.py).
+
+    python -m evals.run_evals                # retrieval table, all 5 configs
+    python -m evals.run_evals --answers      # + LLM answers for the shipped config
+    python -m evals.run_evals --json --out evals/results/latest.json
+"""
 
 import argparse
-import asyncio
 import json
-import re
+import os
 import statistics
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 from evals.metrics import (
-    calculate_citation_coverage,
     calculate_hit_rate,
     calculate_keyword_coverage,
     calculate_mrr,
-    calculate_precision_at_k,
     calculate_recall_at_k,
-    calculate_ttft,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC_ID = re.compile(r"\bdoc_[a-z]+_\d{2}\b")
+DEFAULT_DATASET = ROOT / "data" / "eval_dataset_25.json"
+DEFAULT_CORPUS = ROOT / "data" / "eval_corpus.json"
+SHIPPED = "Dense"  # app defaults (app/config.py), tuned by evals/tune.py
+
+# Strings that only appear in the answer-key part of the fixture PDF.
+_ANSWER_KEY_MARKERS = ("Expected docs", "Ground-truth answer", "Why this case exists", "TC-")
 
 
-# ── RAGAS LLM-judge integration ─────────────────────────────────────────────
-
-def run_ragas(records: dict[str, list]) -> dict[str, float]:
-    """Run paid RAGAS judge metrics through the application's configured LLM."""
-    from datasets import Dataset
-    from langchain_core.embeddings import Embeddings
-    from langchain_core.outputs import Generation, LLMResult
-    from ragas import evaluate
-    from ragas.llms.base import BaseRagasLLM
-    from ragas.metrics import answer_relevancy, faithfulness
-
-    from app.llm_providers import llm_manager
-    from app.vectorstore import VectorStore
-
-    class PipelineJudge(BaseRagasLLM):
-        def generate_text(self, prompt, n=1, temperature=0.01, stop=None, callbacks=None):
-            text = llm_manager.generate(
-                "You are a strict RAG evaluation judge. Return only the format requested.",
-                prompt.to_string(),
-                max_tokens=2048,
-            ).text
-            return LLMResult(generations=[[Generation(text=text)] for _ in range(n)])
-
-        async def agenerate_text(self, prompt, n=1, temperature=0.01, stop=None, callbacks=None):
-            return await asyncio.to_thread(
-                self.generate_text, prompt, n, temperature, stop, callbacks
-            )
-
-        def is_finished(self, response):
-            return True
-
-    class PipelineEmbeddings(Embeddings):
-        def embed_documents(self, texts: list[str]) -> list[list[float]]:
-            return VectorStore()._embedder.encode(texts).tolist()
-
-        def embed_query(self, text: str) -> list[float]:
-            return VectorStore()._embedder.encode([text])[0].tolist()
-
-    result = evaluate(
-        Dataset.from_dict(records),
-        metrics=[faithfulness, answer_relevancy],
-        llm=PipelineJudge(),
-        embeddings=PipelineEmbeddings(),
-    )
-    return {
-        "ragas_faithfulness": float(result["faithfulness"]),
-        "ragas_answer_relevancy": float(result["answer_relevancy"]),
-    }
+# ── Data loading + leakage guard ─────────────────────────────────────────────
 
 
-# ── Dataset loader ───────────────────────────────────────────────────────────
+def load_json(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as file:
+        data = json.load(file)
+    if not isinstance(data, list) or not data:
+        raise ValueError(f"{path} must contain a non-empty JSON list")
+    return data
+
 
 def load_cases(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8") as file:
-        cases = json.load(file)
-    if isinstance(cases, dict) and "extends" in cases:
-        base_path = (path.parent / cases["extends"]).resolve()
-        extension = cases.get("cases", [])
-        if base_path == path.resolve():
-            raise ValueError(f"Evaluation dataset cannot extend itself: {path}")
-        cases = [*load_cases(base_path), *extension]
-    if not isinstance(cases, list) or not cases:
-        raise ValueError(f"Evaluation dataset must contain a non-empty JSON list: {path}")
+    """Read a case list. `{"extends": "base.json", "cases": [...]}` adds to a base set."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and "extends" in raw:
+        cases = [*load_json((path.parent / raw["extends"]).resolve()), *raw["cases"]]
+    else:
+        cases = load_json(path)
+    ids = [case.get("case_id") for case in cases]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{path} has missing or duplicate case_ids")
     required = {"question", "ground_truth_doc_ids", "ground_truth_answer"}
-    seen_case_ids = set()
     for index, case in enumerate(cases):
         missing = required - case.keys()
         if missing:
             raise ValueError(f"Case {index} is missing: {', '.join(sorted(missing))}")
-        case_id = case.get("case_id")
-        if not case_id or case_id in seen_case_ids:
-            raise ValueError(f"Case {index} has a missing or duplicate case_id: {case_id!r}")
-        seen_case_ids.add(case_id)
     return cases
 
 
-def _retrieved_doc_id(chunk: dict) -> str:
-    """Resolve corpus identity independently from the expected answer.
-
-    Clean in-memory fixtures carry ``metadata.doc_id``.  The regex fallback is
-    retained for older persisted fixtures, but searches all corpus IDs rather
-    than only the expected IDs.  That prevents an irrelevant result from being
-    mislabeled merely because the evaluator already knows the answer key.
-    """
-    metadata = chunk.get("metadata") or {}
-    if metadata.get("doc_id"):
-        return str(metadata["doc_id"])
-    match = DOC_ID.search(chunk.get("content", ""))
-    return match.group(0) if match else str(chunk.get("id", "unknown"))
-
-
-# ── Core evaluation runner ───────────────────────────────────────────────────
-
-def run(
-    cases: list[dict],
-    k: int,
-    retrieval_only: bool,
-    use_ragas: bool,
-    retriever=None,
-    include_case_results: bool = False,
-) -> dict[str, float | int | list[dict]]:
-    if retriever is None:
-        from app.retriever_instance import get_retriever
-
-        retriever = get_retriever()
-    retrieval = {name: [] for name in ("recall_at_k", "precision_at_k", "mrr", "hit_rate")}
-    answer_scores = {name: [] for name in ("keyword_coverage", "citation_coverage")}
-    latencies = []
-    failures = 0
-    hallucinations = 0
-    answerability = []
-    retrieval_cases = 0
-    ragas_records = {"question": [], "contexts": [], "answer": [], "ground_truth": []}
-    case_results = []
-    generation_results = []
-
+def check_no_leakage(corpus: list[dict], cases: list[dict]) -> None:
+    """Fail loudly if any part of the answer key could be retrieved."""
+    corpus_ids = {doc["doc_id"] for doc in corpus}
+    problems = []
+    for doc in corpus:
+        text = doc["text"]
+        problems += [f"{doc['doc_id']}: contains {m!r}" for m in _ANSWER_KEY_MARKERS if m in text]
+        # A doc mentioning another doc's ID would let ID-string matching cheat.
+        problems += [f"{doc['doc_id']}: mentions id {i}" for i in corpus_ids if i in text]
+    normalised = " ".join(" ".join(d["text"] for d in corpus).lower().split())
     for case in cases:
-        started = time.perf_counter()
-        chunks = retriever.retrieve(case["question"], k=k)
-        relevant_ids = set(case["ground_truth_doc_ids"])
-        retrieved_ids = [_retrieved_doc_id(chunk) for chunk in chunks]
-        # An intentionally unanswerable case has no relevant IDs. Mixing its
-        # forced zero into positive-retrieval metrics makes Recall/Precision/
-        # MRR look worse while failing to measure the behavior we actually care
-        # about: abstention. Score it separately under answerability instead.
-        if relevant_ids:
-            retrieval_cases += 1
-            retrieval["recall_at_k"].append(calculate_recall_at_k(relevant_ids, retrieved_ids, k))
-            retrieval["precision_at_k"].append(
-                calculate_precision_at_k(relevant_ids, retrieved_ids, k)
-            )
-            retrieval["mrr"].append(calculate_mrr(relevant_ids, retrieved_ids, k))
-            retrieval["hit_rate"].append(calculate_hit_rate(relevant_ids, retrieved_ids, k))
-            case_results.append(
-                {
-                    "case_id": case["case_id"],
-                    "relevant_ids": sorted(relevant_ids),
-                    "retrieved_ids": retrieved_ids[:k],
-                    "retrieved_chunk_ids": [chunk["id"] for chunk in chunks[:k]],
-                    "recall_at_k": retrieval["recall_at_k"][-1],
-                    "precision_at_k": retrieval["precision_at_k"][-1],
-                    "mrr": retrieval["mrr"][-1],
-                }
-            )
-
-        if not retrieval_only:
-            from app.chain import ask
-
-            # Generate from the same retrieval strategy being evaluated. The
-            # previous comparison path always re-retrieved with the global
-            # Hybrid+Reranking singleton, so its four generation rows did not
-            # actually compare four configurations.
-            response = ask(
-                case["question"],
-                k=k,
-                retriever=retriever,
-                retrieved_chunks=chunks,
-            )
-            ragas_records["question"].append(case["question"])
-            ragas_records["contexts"].append([chunk["content"] for chunk in chunks])
-            ragas_records["answer"].append(response.answer)
-            ragas_records["ground_truth"].append(case["ground_truth_answer"])
-            answer_scores["keyword_coverage"].append(
-                calculate_keyword_coverage(response.answer, case["ground_truth_answer"])
-            )
-            answer_scores["citation_coverage"].append(
-                calculate_citation_coverage(
-                    response.answer,
-                    response.sources,
-                    has_answer=response.has_answer,
-                )
-            )
-            expected_answer = bool(relevant_ids)
-            answerability.append(float(response.has_answer == expected_answer))
-            failures += int(expected_answer and not response.has_answer)
-            hallucinations += int(not expected_answer and response.has_answer)
-            if include_case_results:
-                generation_results.append({
-                    "case_id": case["case_id"],
-                    "question": case["question"],
-                    "answer": response.answer,
-                    "sources": response.sources,
-                    "has_answer": response.has_answer,
-                    "expected_answer": expected_answer,
-                    "ground_truth_answer": case["ground_truth_answer"],
-                })
-        latencies.append((time.perf_counter() - started) * 1000)
-
-    scores = {**retrieval, **answer_scores}
-    results = {name: statistics.fmean(values) for name, values in scores.items() if values}
-    results["avg_latency_ms"] = statistics.fmean(latencies)
-    results["cases"] = len(cases)
-    results["retrieval_cases"] = retrieval_cases
-    results["unanswerable_cases"] = len(cases) - retrieval_cases
-    results["answer_failures"] = failures
-    results["unsupported_answers"] = hallucinations
-    if answerability:
-        results["answerability_accuracy"] = statistics.fmean(answerability)
-    if use_ragas:
-        results.update(run_ragas(ragas_records))
-    if include_case_results:
-        results["case_results"] = case_results
-        if generation_results:
-            results["generation_results"] = generation_results
-    return results
+        if " ".join(case["question"].lower().split()) in normalised:
+            problems.append(f"{case.get('case_id')}: question appears verbatim in corpus")
+        unknown = set(case["ground_truth_doc_ids"]) - corpus_ids
+        if unknown:
+            problems.append(f"{case.get('case_id')}: unknown ground-truth ids {sorted(unknown)}")
+    if problems:
+        raise ValueError("Evaluation leakage / integrity check failed:\n  " + "\n  ".join(problems))
 
 
-# ── Multi-configuration comparison ──────────────────────────────────────────
-# Wrappers isolate a single retrieval strategy so we can benchmark each one
-# independently against the same golden set.
+def build_isolated_index(corpus: list[dict], collection: str = "eval_fixture") -> str:
+    """Point the app at a fresh temp Chroma dir and ingest only the corpus.
 
+    Must run before any retriever is constructed: settings and the Chroma
+    client are process-wide singletons.
+    """
+    tmp = tempfile.mkdtemp(prefix="devdocs-eval-")
+    os.environ["CHROMA_PATH"] = tmp
+    os.environ["CHROMA_COLLECTION"] = collection
 
-class _DenseOnlyRetriever:
-    """Use only dense (vector) search — no BM25, no reranking."""
+    from langchain_core.documents import Document
 
-    def retrieve(self, query, k=5, owner=None):
-        from app.vectorstore import VectorStore
+    from app.chunker import chunk_documents
+    from app.config import get_settings
+    from app.vectorstore import VectorStore
 
-        chunks = VectorStore().query(query, k=k, owner=owner)
-        for c in chunks:
-            c["rerank_score"] = 1.0
-        return chunks
-
-
-class _BM25OnlyRetriever:
-    """Use only BM25 sparse search — no dense, no reranking."""
-
-    def __init__(self):
-        from app.bm25_retriever import BM25Retriever
-        from app.vectorstore import VectorStore
-
-        self.bm25 = BM25Retriever()
-        vs = VectorStore()
-        result = vs.all_documents()
-        self.bm25.build_index(
-            result.get("documents") or [],
-            result.get("metadatas") or [],
-            result.get("ids") or None,
+    get_settings.cache_clear()
+    docs = [
+        Document(
+            page_content=doc["text"],
+            metadata={
+                "doc_id": doc["doc_id"],
+                "source": collection,
+                "file_path": doc.get("source_path", doc["doc_id"]),
+                "file_type": doc.get("file_type", "md"),
+            },
         )
+        for doc in corpus
+    ]
+    chunks, store = chunk_documents(docs), VectorStore()
+    for start in range(0, len(chunks), 4000):  # Chroma caps a single upsert batch
+        store.upsert(chunks[start : start + 4000])
+    return tmp
 
-    def retrieve(self, query, k=5, owner=None):
-        chunks = self.bm25.search(query, k=k, owner=owner)
-        for c in chunks:
-            c["rerank_score"] = 1.0
-        return chunks
+
+# ── Retrieval configurations ────────────────────────────────────────────────
+# Every ablation reuses the shipped HybridRetriever's own components (same
+# embedder, BM25 index, RRF constant, candidate depth and reranker), so the
+# only thing that differs between rows is which stages are switched on.
 
 
-class _HybridNoRerankRetriever:
-    """Dense + BM25 fused via RRF, but skip the cross-encoder reranking step."""
+class Ablation:
+    """Retrieval variants over the same isolated index, for comparison only.
 
-    def __init__(self):
-        from app.hybrid_retriever import HybridRetriever
+    Owns its BM25 index and cross-encoder (the shipped retriever is dense-only
+    and loads neither), and uses the same weighted RRF as app/hybrid_retriever.
+    """
 
-        self._hr = HybridRetriever()
+    _bm25 = None
+    _reranker = None
 
-    def retrieve(self, query, k=5, owner=None):
-        initial_k = self._hr.default_initial_k
-        dense = self._hr.vs.query(query, k=initial_k, owner=owner)
-        with self._hr._bm25_lock:
-            sparse = self._hr.bm25.search(query, k=initial_k, owner=owner)
-        rrf_scores: dict[str, float] = {}
+    def __init__(self, hybrid, dense: bool, sparse: bool, rerank: bool):
+        self.hr, self.dense, self.sparse, self.rerank = hybrid, dense, sparse, rerank
+
+    @classmethod
+    def _sparse_index(cls, hr):
+        if cls._bm25 is None:
+            from app.bm25_retriever import BM25Retriever
+
+            docs = hr.vs.all_documents()
+            cls._bm25 = BM25Retriever()
+            cls._bm25.build_index(docs["documents"], docs["metadatas"], docs["ids"])
+        return cls._bm25
+
+    @classmethod
+    def _cross_encoder(cls):
+        if cls._reranker is None:
+            from sentence_transformers import CrossEncoder
+
+            from app.config import get_settings
+
+            cls._reranker = CrossEncoder(get_settings().reranker_model)
+        return cls._reranker
+
+    def retrieve(self, query: str, k: int = 5) -> list[dict]:
+        hr, depth = self.hr, self.hr.default_initial_k
+        lists = []
+        if self.dense:
+            lists.append((hr.vs.query(query, k=depth), hr.dense_weight))
+        if self.sparse:
+            lists.append((self._sparse_index(hr).search(query, k=depth), 1.0))
+        scores: dict[str, float] = {}
         by_id: dict[str, dict] = {}
-        for hits in (dense, sparse):
+        for hits, weight in lists:
             for rank, item in enumerate(hits):
-                doc_id = item["id"]
-                rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (self._hr.k_rrf + rank + 1)
-                by_id.setdefault(doc_id, item)
-        candidate_ids = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:k]
-        return [
-            {
-                "id": doc_id,
-                "content": by_id[doc_id]["content"],
-                "metadata": by_id[doc_id].get("metadata", {}),
-                "rerank_score": rrf_scores[doc_id],
-            }
-            for doc_id in candidate_ids
-        ]
+                scores[item["id"]] = scores.get(item["id"], 0.0) + weight / (hr.k_rrf + rank + 1)
+                by_id.setdefault(item["id"], item)
+        ranked = sorted(scores, key=scores.get, reverse=True)
+        if self.rerank and ranked:
+            ce = self._cross_encoder().predict([[query, by_id[i]["content"]] for i in ranked])
+            ranked = [i for i, _ in sorted(zip(ranked, ce), key=lambda x: x[1], reverse=True)]
+        return [by_id[i] for i in ranked[:k]]
 
 
-def run_compare(cases: list[dict], k: int, retrieval_only: bool, use_ragas: bool) -> dict[str, dict]:
-    """Run evaluation across all four retrieval configurations and return a
-    ``{config_name: results_dict}`` mapping."""
+def build_configs() -> dict:
     from app.hybrid_retriever import HybridRetriever
 
-    configs = {
-        "Dense": _DenseOnlyRetriever(),
-        "BM25": _BM25OnlyRetriever(),
-        "Hybrid": _HybridNoRerankRetriever(),
-        "Hybrid + Reranking": HybridRetriever(),
-    }
-    all_results = {}
-    for name, retriever in configs.items():
-        print(f"Running {name}...")
-        all_results[name] = run(
-            cases, k=k, retrieval_only=retrieval_only,
-            use_ragas=use_ragas, retriever=retriever,
-        )
-    return all_results
-
-
-# ── TTFT measurement ────────────────────────────────────────────────────────
-
-def run_ttft(question: str, k: int = 5, runs: int = 1) -> dict[str, float]:
-    """Measure streaming time-to-first-token over *runs* iterations."""
-    from app.chain import ask_stream
-
-    ttfts = []
-    for _ in range(runs):
-        ttfts.append(asyncio.run(calculate_ttft(ask_stream, question, k=k)))
+    Ablation._bm25 = None  # the index is per run (a fresh isolated collection)
+    hr = HybridRetriever()
     return {
-        "ttft_avg_ms": statistics.fmean(ttfts),
-        "ttft_min_ms": min(ttfts),
-        "ttft_max_ms": max(ttfts),
-        "ttft_runs": runs,
+        SHIPPED: hr,  # the real production code path, not a re-implementation
+        "BM25": Ablation(hr, dense=False, sparse=True, rerank=False),
+        "Hybrid (RRF)": Ablation(hr, dense=True, sparse=True, rerank=False),
+        "Dense + Rerank": Ablation(hr, dense=True, sparse=False, rerank=True),
+        "Hybrid + Rerank": Ablation(hr, dense=True, sparse=True, rerank=True),
     }
 
 
-# ── CLI ──────────────────────────────────────────────────────────────────────
+# ── Scoring ──────────────────────────────────────────────────────────────────
+
+
+def ranked_doc_ids(chunks: list[dict]) -> list[str]:
+    """Chunk ranking → document ranking (first occurrence wins)."""
+    return list(dict.fromkeys(c["metadata"]["doc_id"] for c in chunks))
+
+
+def score_retrieval(retriever, cases: list[dict], k: int) -> dict:
+    from app.vectorstore import _embed_cache
+
+    per_case, latencies = [], []
+    for case in cases:
+        relevant = set(case["ground_truth_doc_ids"])
+        if not relevant:
+            continue  # unanswerable: scored by the abstention check instead
+        # Every config pays for its own query embedding, as a fresh query does;
+        # otherwise whichever config runs first subsidises the rest.
+        _embed_cache.clear()
+        started = time.perf_counter()
+        docs = ranked_doc_ids(retriever.retrieve(case["question"], k=k))
+        latencies.append((time.perf_counter() - started) * 1000)
+        per_case.append(
+            {
+                "case_id": case.get("case_id"),
+                "retrieved": docs,
+                "hit@1": calculate_hit_rate(relevant, docs, 1),
+                "recall@3": calculate_recall_at_k(relevant, docs, 3),
+                f"recall@{k}": calculate_recall_at_k(relevant, docs, k),
+                "mrr": calculate_mrr(relevant, docs, k),
+            }
+        )
+    metric_names = ["hit@1", "recall@3", f"recall@{k}", "mrr"]
+    summary = {m: statistics.fmean(c[m] for c in per_case) for m in metric_names}
+    summary["latency_ms_p50"] = statistics.median(latencies)
+    summary["cases"] = len(per_case)
+    return {"summary": summary, "per_case": per_case}
+
+
+def paired(results: dict, baseline: str, metric: str) -> dict[str, str]:
+    """Per-question wins/ties/losses of each config against the baseline."""
+    base = {c["case_id"]: c[metric] for c in results[baseline]["per_case"]}
+    out = {}
+    for name, res in results.items():
+        if name == baseline:
+            continue
+        diffs = [c[metric] - base[c["case_id"]] for c in res["per_case"]]
+        wins = sum(d > 1e-9 for d in diffs)
+        losses = sum(d < -1e-9 for d in diffs)
+        out[name] = f"{wins}W / {len(diffs) - wins - losses}T / {losses}L"
+    return out
+
+
+def score_answers(cases: list[dict], k: int) -> dict:
+    """Run the shipped pipeline end-to-end (calls the configured LLM)."""
+    from app.chain import ask
+
+    rows = []
+    for case in cases:
+        response = ask(case["question"], k=k)
+        answerable = bool(case["ground_truth_doc_ids"])
+        rows.append(
+            {
+                "case_id": case.get("case_id"),
+                "answerable": answerable,
+                "has_answer": response.has_answer,
+                "keyword_coverage": calculate_keyword_coverage(
+                    response.answer, case["ground_truth_answer"]
+                )
+                if answerable
+                else None,
+                "answer": response.answer,
+            }
+        )
+    answerable = [r for r in rows if r["answerable"]]
+    unanswerable = [r for r in rows if not r["answerable"]]
+    return {
+        "summary": {
+            "keyword_coverage": statistics.fmean(r["keyword_coverage"] for r in answerable),
+            "answered_when_answerable": f"{sum(r['has_answer'] for r in answerable)}/{len(answerable)}",
+            "abstained_when_unanswerable": f"{sum(not r['has_answer'] for r in unanswerable)}/{len(unanswerable)}",
+        },
+        "per_case": rows,
+    }
+
+
+def measure_ttft(question: str, k: int, runs: int) -> dict:
+    """Time from request to first streamed token, over *runs* calls."""
+    import asyncio
+
+    from app.chain import ask_stream
+    from evals.metrics import calculate_ttft
+
+    samples = [asyncio.run(calculate_ttft(ask_stream, question, k=k)) for _ in range(runs)]
+    return {"runs": runs, "median": statistics.median(samples), "min": min(samples)}
+
+
+# ── Reporting ────────────────────────────────────────────────────────────────
+
+
+def markdown_table(results: dict, k: int) -> str:
+    vs = paired(results, SHIPPED, f"recall@{k}")
+    lines = [
+        f"| Configuration | Hit@1 | Recall@3 | Recall@{k} | MRR | vs shipped (Recall@{k}) | p50 ms |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name, res in results.items():
+        s = res["summary"]
+        label = f"**{name}** (shipped)" if name == SHIPPED else name
+        lines.append(
+            f"| {label} | {s['hit@1']:.3f} | {s['recall@3']:.3f} | {s[f'recall@{k}']:.3f} "
+            f"| {s['mrr']:.3f} | {vs.get(name, '—')} | {s['latency_ms_p50']:.0f} |"
+        )
+    return "\n".join(lines)
+
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "data" / "eval_dataset.json")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     parser.add_argument("--k", type=int, default=5)
-    parser.add_argument("--retrieval-only", action="store_true", help="Skip LLM answer evaluation")
-    parser.add_argument("--ragas", action="store_true", help="Run RAGAS LLM-judge metrics")
-    parser.add_argument("--json", action="store_true", dest="as_json", help="Print JSON output")
-    parser.add_argument("--fail-under", type=float, help="Fail if mean quality is lower")
     parser.add_argument(
-        "--compare", action="store_true",
-        help="Run all four retrieval configs (Dense, BM25, Hybrid, Hybrid+Rerank) side-by-side",
+        "--answers",
+        action="store_true",
+        help="Also score LLM answers (shipped config; uses API quota)",
     )
     parser.add_argument(
-        "--ttft", action="store_true",
-        help="Measure streaming time-to-first-token",
+        "--json", action="store_true", dest="as_json", help="Print JSON instead of a table"
     )
-    parser.add_argument("--ttft-runs", type=int, default=3, help="Number of TTFT iterations (default: 3)")
+    parser.add_argument("--out", type=Path, help="Write full per-case results as JSON")
+    parser.add_argument("--fail-under", type=float, help="Exit 1 if shipped Recall@k is lower")
+    parser.add_argument(
+        "--ttft", type=int, metavar="RUNS", help="Also measure streaming time-to-first-token"
+    )
     args = parser.parse_args()
-    if args.k < 1:
-        parser.error("--k must be at least 1")
+    if args.k < 3:
+        parser.error("--k must be at least 3")
 
     try:
-        if args.ragas and args.retrieval_only:
-            parser.error("--ragas requires answer evaluation; remove --retrieval-only")
-
-        cases = load_cases(args.dataset)
-
-        # ── Compare mode: run all four configs side-by-side ──────────────
-        if args.compare:
-            all_results = run_compare(cases, args.k, args.retrieval_only, args.ragas)
-            if args.as_json:
-                print(json.dumps(all_results, indent=2, sort_keys=True))
-            else:
-                header = "Configuration | Recall@K | Hit Rate | MRR | Keyword Cov. | Citation Cov. | Latency (ms)"
-                print(f"\n{'=' * len(header)}")
-                print(header)
-                print(f"{'-' * len(header)}")
-                for name, res in all_results.items():
-                    print(
-                        f"{name:25s} | {res.get('recall_at_k', 0):.3f}    | {res.get('hit_rate', 0):.3f}    "
-                        f"| {res.get('mrr', 0):.3f} | {res.get('keyword_coverage', 0):.3f}        "
-                        f"| {res.get('citation_coverage', 0):.3f}         | {res.get('avg_latency_ms', 0):.0f}"
-                    )
-                print(f"{'=' * len(header)}\n")
-            return 0
-
-        # ── Standard single-config eval ──────────────────────────────────
-        results = run(cases, args.k, args.retrieval_only, args.ragas)
-
+        cases, corpus = load_cases(args.dataset), load_json(args.corpus)
+        check_no_leakage(corpus, cases)
+        build_isolated_index(corpus)
+        results = {name: score_retrieval(r, cases, args.k) for name, r in build_configs().items()}
+        report = {
+            "corpus_docs": len(corpus),
+            "answerable_cases": results[SHIPPED]["summary"]["cases"],
+            "unanswerable_cases": sum(not c["ground_truth_doc_ids"] for c in cases),
+            "k": args.k,
+            "retrieval": results,
+        }
+        if args.answers:
+            report["answers"] = score_answers(cases, args.k)
         if args.ttft:
-            sample_question = cases[0]["question"] if cases else "What is FastAPI?"
-            ttft_results = run_ttft(sample_question, k=args.k, runs=args.ttft_runs)
-            results.update(ttft_results)
-
+            report["ttft_ms"] = measure_ttft(cases[0]["question"], args.k, args.ttft)
     except Exception as error:
         print(f"Evaluation failed: {error}", file=sys.stderr)
         return 2
 
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
     if args.as_json:
-        print(json.dumps(results, indent=2, sort_keys=True))
+        print(json.dumps({n: r["summary"] for n, r in results.items()}, indent=2))
     else:
-        print("Evaluation summary")
-        for name, value in results.items():
-            print(f"{name:22} {value:.3f}" if isinstance(value, float) else f"{name:22} {value}")
+        print(
+            f"\nCorpus: {report['corpus_docs']} docs · {report['answerable_cases']} answerable "
+            f"questions (+{report['unanswerable_cases']} unanswerable, scored separately) · k={args.k}\n"
+        )
+        print(markdown_table(results, args.k))
+        if args.answers:
+            print("\nAnswer quality (shipped config):")
+            for name, value in report["answers"]["summary"].items():
+                print(
+                    f"  {name:30} {value:.3f}"
+                    if isinstance(value, float)
+                    else f"  {name:30} {value}"
+                )
+        if args.ttft:
+            t = report["ttft_ms"]
+            print(f"\nTTFT over {t['runs']} runs: median {t['median']:.0f} ms (min {t['min']:.0f})")
 
     if args.fail_under is not None:
-        quality_names = {"recall_at_k", "mrr", "keyword_coverage", "citation_coverage"}
-        quality = statistics.fmean(
-            value for name, value in results.items() if name in quality_names
-        )
-        if quality < args.fail_under:
-            print(f"Quality gate failed: {quality:.3f} < {args.fail_under:.3f}", file=sys.stderr)
+        shipped = results[SHIPPED]["summary"][f"recall@{args.k}"]
+        if shipped < args.fail_under:
+            print(f"Quality gate failed: {shipped:.3f} < {args.fail_under:.3f}", file=sys.stderr)
             return 1
     return 0
 
