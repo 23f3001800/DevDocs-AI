@@ -18,6 +18,7 @@ from evals.golden_runner import pin_original_settings
 from evals.requests_benchmark import QUESTIONS
 from evals.requests_remaining import ANSWERS
 
+ROOT = Path(__file__).resolve().parents[1]
 MODEL = "gemini-3.1-flash-lite"
 
 
@@ -27,7 +28,7 @@ def main():
     parser.add_argument("repository", type=Path)
     parser.add_argument("--max-calls", type=int, default=400)
     args = parser.parse_args()
-    load_dotenv("/home/vikas/DevDocs-AI/.env", override=True)
+    load_dotenv(ROOT / ".env", override=True)
     output = Path("output/pdf/gemini-generation.json")
     data = json.loads(output.read_text()) if output.exists() else {
         "model": MODEL, "fallback": False, "attempts": [], "records": {}}
