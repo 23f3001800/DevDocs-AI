@@ -1,4 +1,4 @@
-"""Runner behind the November 2026 Requests benchmark (docs/EVALUATION.md, section 8).
+"""Runner behind the saved Requests results in output/pdf/.
 
 Used by run_ablation, requests_benchmark, requests_remaining and
 gemini_generation. The CI gate and the shipped-config evaluation live in

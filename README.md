@@ -8,9 +8,9 @@
 |:---:|:---:|
 | <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-| **0.60 → 0.85** | **0.41 → 0.52** | **0 s reranking** |
+| **0.85** | **89%** | **52%** |
 |:---:|:---:|:---:|
-| Search quality (nDCG@10) on 500 unseen StackOverflow questions. A second test set moved less: 0.37 → 0.40 | Share of answer claims backed by the sources, 60 questions | Removed a step that cost ~6.5 s per question on a laptop CPU |
+| Search score (nDCG@10) on 500 unseen StackOverflow questions; 0.40 on 506 Webmasters questions | Right answer is in the 5 chunks the LLM reads (StackOverflow) | Answer claims backed by the sources, 60 questions |
 
 **Retrieval mode chosen by eval:** dense search is the default; hybrid (BM25) and reranking are settings for corpora where the eval favours them. [Evaluation and limits](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
@@ -220,12 +220,12 @@ DevDocs-AI/
 │   └── app.js               # SSE client + markdown render
 ├── evals/
 │   ├── tune.py              # DEV sweep + one-time TEST scoring (nDCG@10, bootstrap CIs)
-│   ├── e2e.py               # Full /ask pipeline: old vs new defaults, poisoned-doc slice
+│   ├── e2e.py               # Full /ask pipeline: two setups compared, poisoned-doc slice
 │   ├── judge.py             # Claude Haiku 5.5 claim-level judge + controls
 │   ├── run_evals.py         # Leak-free in-repo fixture (CI regression gate)
 │   ├── requests_shipped.py  # Outside check: Requests code + PDF
 │   ├── relevance_gate.py    # Chooses the weak-retrieval cutoff
-│   ├── golden_runner.py, run_ablation.py, requests_*.py, gemini_generation.py  # Nov 2026 Requests run
+│   ├── golden_runner.py, run_ablation.py, requests_*.py, gemini_generation.py  # Runner for the saved results in output/pdf
 │   ├── corpora.py, index_cache.py  # Benchmark loaders + cached embeddings
 │   └── results/             # Raw numbers behind docs/EVALUATION.md
 ├── docs/                    # EVALUATION.md (all tables) + SCALING.md

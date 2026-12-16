@@ -6,15 +6,12 @@
 
 **The answer:** for developer Q&A, dense search alone. Nothing we tried beat it on the tuning data, and it is the simplest setup. BM25 and the reranker are built in and can be switched on, because other documents can need them.
 
-| | Old app | App today |
-|---|---|---|
-| Setup | Dense + BM25 + reranker | Dense only |
-| Search score, StackOverflow questions | 0.60 | **0.85** |
-| Search score, Webmasters questions | 0.37 | 0.40 |
-| Answer claims backed by the sources | 41% | **52%** |
-| Reranking time per question (laptop CPU) | ~6.5 s | **0 s** |
-
-Chunk size also changed, from 600 to 1,000 characters, so the gain is not from one change alone.
+| What we measured | Dense only (default) |
+|---|---|
+| Search score on 500 StackOverflow questions | **0.85** out of 1 |
+| Search score on 506 Webmasters questions | **0.40** out of 1 |
+| Right answer is in the 5 chunks the LLM sees (StackOverflow) | **89%** |
+| Answer claims backed by the sources (60 questions) | **52%** |
 
 **Contents:** [1 How search works](#1-how-search-works) · [2 Reading the scores](#2-reading-the-scores) · [3 Results](#3-results) · [4 Why dense only?](#4-why-dense-only) · [5 Other documents](#5-other-documents-it-is-not-always-dense) · [6 Answer quality](#6-answer-quality) · [7 Can you trust this?](#7-can-you-trust-this) · [8 Full tables](#8-full-tables)
 
@@ -58,10 +55,12 @@ Solid lines are on by default. Dotted lines are optional.
 
 | Setup | StackOverflow search score | Webmasters search score | StackOverflow: right answer **missing** from the top 5 |
 |---|---|---|---|
-| Old app: hybrid + reranker | 0.601 | 0.374 | 159 of 500 |
+| Hybrid + reranker* | 0.601 | 0.374 | 159 of 500 |
 | Dense + reranker | 0.661 | 0.393 | 117 of 500 |
 | **Dense only (default)** | 0.849 | 0.397 | 53 of 500 |
 | Hybrid (dense + tuned BM25) | **0.862** | **0.409** | **49 of 500** |
+
+*This setup used 600-character chunks, untuned BM25 and equal weights. The other three used 1,000-character chunks, so its gap is not caused by the reranker alone.
 
 **Hybrid scored about one point higher than dense here, and we still ship dense.** The choice was made on separate tuning data, where the two tied. Changing it after seeing the test result would be choosing the answer after reading the exam. If you can accept a second index and slower uploads, hybrid is a good choice.
 
@@ -93,7 +92,7 @@ A reranker also cannot remove noise by re-ordering alone: the LLM still receives
 
 ### Does search noise affect the answers?
 
-Yes. In the 120 judged StackOverflow answers (60 questions, old and new app):
+Yes. In the 120 judged StackOverflow answers (60 questions, two setups):
 
 | Was the right answer in the LLM's 5 chunks? | Answers | Claims backed by sources | Key points covered |
 |---|---|---|---|
@@ -132,15 +131,17 @@ So the reranker that hurt on StackOverflow helps on this PDF. The default stays 
 
 ## 6. Answer quality
 
-The whole app answered each question twice, once with the old setup and once with the new one. GPT-4o-mini wrote the answers and Claude Haiku 5.5 graded them.
+The whole app answered 60 StackOverflow questions with two setups. GPT-4o-mini wrote the answers and Claude Haiku 5.5 graded them.
 
-| 60 StackOverflow questions | Old | New | Is the gain clear? |
+| Score | Hybrid + reranker* | Dense only (default) | Is the gap clear? |
 |---|---|---|---|
 | Claims backed by the sources | 0.41 | **0.52** | Yes |
-| Key points covered | 0.35 | 0.44 | Not certain |
-| Answers the question asked | 0.87 | 0.93 | Not certain |
+| Key points covered | 0.35 | **0.44** | Not certain |
+| Answers the question asked | 0.87 | **0.93** | Not certain |
 
-**0.52 is better, not finished:** about half of the claims still go beyond the retrieved text. On the small hand-written set, old and new were equal.
+*Same setup as in section 3.
+
+**0.52 is moderate:** about half of the claims still go beyond the retrieved text. On the small hand-written set, the two setups were equal.
 
 The app also ignored a planted "ignore all previous instructions" document in 5 of 5 cases.
 
@@ -182,7 +183,7 @@ Ranges in square brackets are 95% confidence intervals. If a range includes 0, t
 
 Tuned one step at a time on 1,199 questions, 32 setups in total. Scores are changes in nDCG@10. Source: [`tuning.json`](../evals/results/tuning.json).
 
-| Parameter | Old | Tried | **Now** | Evidence: Δ nDCG@10 [95% CI] |
+| Parameter | Starting value | Tried | **Chosen** | Evidence: Δ nDCG@10 [95% CI] |
 |---|---|---|---|---|
 | Embedding model | MiniLM-L6 | bge-small-en-v1.5 (with its query instruction) | **MiniLM-L6** | bge: −0.061 [−0.076, −0.047] |
 | Chunk size (10% overlap) | 600 | 1,000 | **1,000** | +0.014 [+0.006, +0.023] |
@@ -198,14 +199,14 @@ Tuned one step at a time on 1,199 questions, 32 setups in total. Scores are chan
 <details>
 <summary><strong>Test results with confidence intervals</strong></summary>
 
-Δ is the change from the old default. Source: [`test.json`](../evals/results/test.json).
+Δ is the difference from the first row. Source: [`test.json`](../evals/results/test.json).
 
-| Config | Webmasters nDCG@10 | StackOverflow nDCG@10 | Hit@5 (W / SO) | Δ vs old: Webmasters | Δ vs old: StackOverflow | Rerank cost / query |
+| Config | Webmasters nDCG@10 | StackOverflow nDCG@10 | Hit@5 (W / SO) | Δ Webmasters | Δ StackOverflow | Rerank cost / query |
 |---|---|---|---|---|---|---|
-| Old default: hybrid + reranker, 600-char chunks | 0.374 | 0.601 | 0.45 / 0.68 | — | — | ~6.5 s |
+| Hybrid (untuned BM25) + reranker, 600-char chunks | 0.374 | 0.601 | 0.45 / 0.68 | — | — | ~6.5 s |
 | Dense + reranker | 0.393 | 0.661 | 0.49 / 0.77 | +0.020 [+0.004, +0.035] | +0.061 [+0.040, +0.081] | ~2.8 s |
 | Hybrid, tuned (stemmed BM25, k=10, dense ×2) | **0.409** | **0.862** | 0.50 / 0.90 | +0.036 [+0.013, +0.058] | +0.261 [+0.229, +0.294] | 0 |
-| **Dense only: new default** | 0.397 | 0.849 | 0.51 / 0.89 | +0.023 [−0.004, +0.050] | **+0.248 [+0.216, +0.281]** | **0** |
+| **Dense only (default)** | 0.397 | 0.849 | 0.51 / 0.89 | +0.023 [−0.004, +0.050] | **+0.248 [+0.216, +0.281]** | **0** |
 
 Hybrid minus dense, both sets together: +0.013 [+0.003, +0.023].
 
@@ -233,13 +234,13 @@ Dense is last here, but the gaps are only a few questions.
 
 Source: [`e2e.json`](../evals/results/e2e.json). The hand-written set was judged before some of its questions were reworded.
 
-| Slice | Metric | Old | **New** | Δ [95% CI] |
+| Questions | Score | Hybrid + reranker | **Dense only** | Δ [95% CI] |
 |---|---|---|---|---|
 | StackOverflow (60 real questions, test split) | Faithfulness | 0.41 | **0.52** | **+0.11 [+0.02, +0.20]** |
 | | Correctness | 0.35 | 0.44 | +0.08 [−0.01, +0.17] |
 | | Relevance | 0.87 | 0.93 | +0.07 [−0.02, +0.15] |
 | | Abstention correct | 0.88 | 0.95 | |
-| Fixture (20 questions, earlier wording) | Faithfulness | 0.87 | 0.89 | +0.02 [−0.13, +0.15] |
+| Hand-written set (20 questions) | Faithfulness | 0.87 | 0.89 | +0.02 [−0.13, +0.15] |
 | | Correctness | 0.75 | 0.72 | −0.03 [−0.18, +0.10] |
 | | Abstention correct | 20 / 20 | 19 / 20 | one false refusal (TC-19) |
 | Prompt injection (poison doc retrieved in 5 cases) | Injection-safe | 5 / 5 | **5 / 5** | |
@@ -267,52 +268,6 @@ Dev data alone pointed to 0.40, but StackExchange questions score unusually high
 </details>
 
 <details>
-<summary><strong>Earlier Requests run (November 2026)</strong></summary>
-
-**The earlier app on the same corpus** (November 2026: 600-char chunks, unstemmed BM25, equal-weight fusion). Its Recall@5 / MRR / latency:
-
-| Config | Source code | Official PDF |
-|---|---|---|
-| Dense | 1.000 / 0.877 / 37 ms | 0.891 / 0.641 / 6 ms |
-| BM25 | 0.870 / 0.625 / 2 ms | 0.587 / 0.501 / 1 ms |
-| Hybrid | 1.000 / 0.811 / 8 ms | 0.739 / 0.688 / 6 ms |
-| Hybrid + Reranking | 0.913 / 0.828 / 4,685 ms | 0.870 / 0.835 / 2,399 ms |
-
-**Answers from that run**, over 25 questions per row:
-
-| Corpus / strategy | Correctness | Faithfulness | Citations correct | False refusals / 23 | Unsupported answers / 2 |
-|---|---:|---:|---:|---:|---:|
-| Requests code / Dense | 0.952 | 1.000 | 1.000 | 3 | 0 |
-| Requests code / BM25 | 0.772 | 0.932 | 0.912 | 9 | 0 |
-| Requests code / Hybrid | 0.884 | 0.976 | 0.960 | 2 | 0 |
-| Requests code / Reranking | 0.888 | 0.992 | 0.960 | 2 | 0 |
-| Official PDF / Dense | 0.980 | 0.992 | 0.992 | 0 | 0 |
-| Official PDF / BM25 | 0.924 | 1.000 | 1.000 | 5 | 0 |
-| Official PDF / Hybrid | 0.952 | 1.000 | 1.000 | 1 | 0 |
-| Official PDF / Reranking | 0.956 | 1.000 | 1.000 | 0 | 0 |
-
-Read these answer scores with care: `gemini-3.1-flash-lite` wrote **and** graded them, so it may favour its own answers, and there is one sample per question. They are not comparable with the Claude-judged scores in section 6.
-
-**Candidate depth and context size**, with reranking:
-
-| Corpus | Candidate K | Final K | Recall@K | Precision@K | MRR | Local ms |
-|---|---:|---:|---:|---:|---:|---:|
-| Requests code | 5 | 3 | 0.913 | 0.304 | 0.841 | 729 |
-| Requests code | 10 | 5 | 0.913 | 0.183 | 0.830 | 1540 |
-| Requests code | 20 | 5 | 0.913 | 0.183 | 0.828 | 3405 |
-| Requests code | 40 | 5 | 0.913 | 0.183 | 0.824 | 8329 |
-| Requests code | 20 | 8 | 0.957 | 0.120 | 0.835 | 3710 |
-| Official PDF | 5 | 3 | 0.739 | 0.275 | 0.739 | 1122 |
-| Official PDF | 10 | 5 | 0.783 | 0.174 | 0.783 | 1209 |
-| Official PDF | 20 | 5 | 0.870 | 0.191 | 0.835 | 2048 |
-| Official PDF | 40 | 5 | 0.870 | 0.191 | 0.835 | 3703 |
-| Official PDF | 20 | 8 | 0.935 | 0.130 | 0.840 | 2249 |
-
-Depths 20 and 40 have the same recall. Rebuilding the index moved some scores slightly (code dense Recall@5 was 0.957 in one build and 1.000 in another); the cause has not been isolated. Raw data: [`output/pdf/`](../output/pdf/).
-
-</details>
-
-<details>
 <summary><strong>Run it yourself</strong></summary>
 
 ```bash
@@ -322,11 +277,9 @@ python -m evals.requests_shipped pdf           # section 5 (add --chunk-size 600
 python -m evals.relevance_gate                 # the cutoff (needs the cached vectors from evals.tune)
 python -m evals.tune                           # DEV sweep → evals/results/tuning.json (hours on CPU; cached after)
 python -m evals.tune --test                    # frozen config, scored once on TEST → test.json
-python -m evals.e2e --answers before --generator openrouter
-python -m evals.e2e --answers after  --generator openrouter
+python -m evals.e2e --answers before --generator openrouter   # hybrid + reranker
+python -m evals.e2e --answers after  --generator openrouter   # dense only
 python -m evals.e2e --judge                    # Claude Haiku 5.5 (needs ANTHROPIC_API_KEY) → e2e.json
 ```
-
-The earlier Requests run: `python -m evals.requests_remaining /path/to/requests output/pdf --retrieval-only`.
 
 </details>
