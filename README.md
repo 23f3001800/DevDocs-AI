@@ -255,7 +255,7 @@ DevDocs-AI/
 ## Known limitations
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
-- **The default is not best for every document type.** On the one PDF manual we tested, smaller chunks worked better. See [docs/EVALUATION.md](docs/EVALUATION.md#5--requests-library-an-outside-check).
+- **The default is not best for every document type.** On the one PDF manual we tested, smaller chunks worked better. See [docs/EVALUATION.md](docs/EVALUATION.md#5-other-documents-it-is-not-always-dense).
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 

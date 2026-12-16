@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     retrieval_min_relevance: float = Field(0.15, ge=0.0, le=1.0)
     # RERANK_MODE=none: cosine similarity. Deliberately low: it only stops clearly
     # unrelated chunks. 0.40 looked safe on DEV but would have refused 2 of 23
-    # answerable questions on the Requests docs (docs/EVALUATION.md, part 6).
+    # answerable questions on the Requests docs (docs/EVALUATION.md, section 8).
     retrieval_min_cosine: float = Field(0.25, ge=0.0, le=1.0)
     chunk_size_code: int = Field(1200, ge=100)
     chunk_overlap_code: int = Field(100, ge=0)
