@@ -67,23 +67,28 @@ Open http://localhost:8000, go to **Ingest Docs**, add a source, then ask a ques
 | What | What it shows | How to see it |
 |---|---|---|
 | **Details on each answer** | Search time, writing time, time to first word, confidence, sources | Under every answer in the chat |
-| **Metrics** | Requests, errors, average and p95 latency, LLM calls, cache hits | **Metrics** page, or `GET /metrics` |
-| **Logs** | Each search and failure, without document text | Server output; set the level with `LOG_LEVEL` |
-| **LangSmith traces** (optional) | Each question's inputs, output, timing and errors | Off by default; see below |
+| **Metrics** | Requests, errors, p50 and p95 latency, time to first word, LLM calls, which provider answered | **Metrics** page, or `GET /metrics` |
+| **Logs** | Each request, search and failure, without document text | Server output; set the level with `LOG_LEVEL` |
+| **LangSmith traces** (optional) | Search and each LLM call as separate steps, with timing, tokens and errors | Off until you add a key; see below |
+
+**Find one request:** every response has an `X-Request-Id` header. The same ID is in square brackets on that request's log lines, and in its trace as `request_id`.
 
 **Turn on LangSmith:**
 
-1. Create an API key at [smith.langchain.com](https://smith.langchain.com).
-2. Set these in `.env`:
-   ```env
-   LANGCHAIN_TRACING_V2=true
-   LANGCHAIN_API_KEY=your-langsmith-api-key
-   LANGCHAIN_PROJECT=devdocs-ai
-   ```
-3. Restart with the command above. The `--env-file .env` part is needed: without it, tracing stays off.
-4. Ask a question, then look for `ask_stream` in your LangSmith project.
+1. In [LangSmith](https://smith.langchain.com), create an agent with the ID `devdocs-ai`, and an API key.
+2. Paste the key into `LANGSMITH_API_KEY` in `.env`. The other settings are already in `.env.example`.
+3. If you have an old `LANGCHAIN_PROJECT` or `LANGSMITH_PROJECT`, remove it. LangSmith records nothing when both a project and an agent are set.
+4. Restart with the command above. The `--env-file .env` part is needed: without it, tracing stays off.
 
-**Good to know:** tracing sends users' questions and answers to LangSmith. `/metrics` is public, counts one process only, and resets on restart.
+Each question becomes one trace, and each chat becomes one thread:
+
+```text
+ask_stream
+├── retrieve      files found and their scores
+└── llm_stream    one per provider tried, so a fallback is visible
+```
+
+**Good to know:** traces send questions, answers and file names to LangSmith. They do not send document text, session IDs or users' own API keys, though an answer may quote a document. `/metrics` is public, counts one process only, and resets on restart.
 
 ---
 

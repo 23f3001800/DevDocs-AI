@@ -26,6 +26,7 @@ from app.llm_providers import GeminiProvider, LLMManager, LLMResponse, MockProvi
 from app.main import validate_ingest_source
 from app.models import RAGResponse
 from app.vectorstore import get_cache_stats
+from evals.citations import citation_scores
 from evals.metrics import calculate_citation_coverage
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -231,6 +232,19 @@ def test_citation_coverage_accepts_an_uncited_abstention():
         "The answer is not in the knowledge base.", [], has_answer=False
     ) == 1.0
     assert calculate_citation_coverage("A supported answer", [], has_answer=True) == 0.0
+
+
+def test_citation_scores_separate_coverage_from_correctness():
+    rows = [
+        {"id": "right", "answer": "x", "retrieved_doc_ids": ["a", "a", "b"]},
+        {"id": "wrong", "answer": "x", "retrieved_doc_ids": ["b"]},
+        {"id": "refused", "answer": "not found", "retrieved_doc_ids": ["b", "c"]},
+    ]
+    scores = citation_scores(rows, {r["id"]: {"a"} for r in rows}, refused={"refused"})
+    assert scores["citation_coverage"] == 1.0  # both answers list a source
+    assert scores["right_source_cited"] == pytest.approx(1 / 3)
+    assert scores["citation_precision"] == pytest.approx(0.5 / 3)  # duplicates count once
+    assert scores["refusals_listing_sources"] == 1
 
 
 # ─────────────────────────────────────────────────────────────

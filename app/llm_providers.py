@@ -7,11 +7,16 @@ silently serving mock text behind a green /health.
 """
 
 import logging
+from collections import Counter
 from dataclasses import dataclass
 
 from app.config import get_settings
+from app.tracing import joined_text, llm_inputs, record_usage, tag_run, traceable
 
 log = logging.getLogger(__name__)
+
+# Answers completed per provider: shows how often the fallback was needed.
+providers_used: Counter[str] = Counter()
 
 
 @dataclass
@@ -76,9 +81,13 @@ class GeminiProvider:
             contents=user_message,
             config=self._config(system, max_tokens),
         )
+        usage = None
         async for chunk in stream:
+            usage = getattr(chunk, "usage_metadata", None) or usage
             if chunk.text:
                 yield chunk.text
+        if usage:
+            record_usage(usage.prompt_token_count, usage.candidates_token_count)
 
 
 # ─── OpenRouter Provider ──────────────────────────────────────
@@ -124,6 +133,8 @@ class OpenRouterProvider:
             stream=True,
         )
         async for chunk in stream:
+            if usage := getattr(chunk, "usage", None):
+                record_usage(usage.prompt_tokens, usage.completion_tokens)
             if chunk.choices and chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
@@ -144,6 +155,26 @@ class MockProvider:
 
     async def stream(self, system: str, user_message: str, max_tokens: int = 1024):
         yield "Mock response (testing mode)"
+
+
+# ─── Traced calls: one LLM run per provider tried ─────────────
+# `provider` holds the API client, so `llm_inputs` never records it.
+@traceable(
+    name="llm_generate",
+    run_type="llm",
+    process_inputs=llm_inputs,
+    process_outputs=lambda r: {"role": "assistant", "content": r.text},
+)
+def _generate(provider, system: str, user_message: str, max_tokens: int) -> LLMResponse:
+    tag_run(ls_provider=provider.name, ls_model_name=provider.model)
+    return provider.generate(system, user_message, max_tokens)
+
+
+@traceable(name="llm_stream", run_type="llm", process_inputs=llm_inputs, reduce_fn=joined_text)
+async def _stream(provider, system: str, user_message: str, max_tokens: int):
+    tag_run(ls_provider=provider.name, ls_model_name=provider.model)
+    async for token in provider.stream(system, user_message, max_tokens):
+        yield token
 
 
 # ─── Manager ─────────────────────────────────────────────────
@@ -210,14 +241,16 @@ class LLMManager:
         built from that key — no fallback chain."""
         if api_key:
             provider = self._byok_provider(api_key)
-            result = provider.generate(system, user_message, max_tokens)
+            result = _generate(provider, system, user_message, max_tokens)
+            providers_used[provider.name] += 1
             log.info("LLM response from %s (BYOK)", provider.name)
             return result
 
         errors = []
         for provider in self.providers:
             try:
-                result = provider.generate(system, user_message, max_tokens)
+                result = _generate(provider, system, user_message, max_tokens)
+                providers_used[provider.name] += 1
                 log.info("LLM response from %s (%s)", provider.name, result.model)
                 return result
             except Exception as e:
@@ -241,17 +274,19 @@ class LLMManager:
         """
         if api_key:
             provider = self._byok_provider(api_key)
-            async for token in provider.stream(system, user_message, max_tokens):
+            async for token in _stream(provider, system, user_message, max_tokens):
                 yield token
+            providers_used[provider.name] += 1
             return
 
         errors = []
         yielded = False
         for provider in self.providers:
             try:
-                async for token in provider.stream(system, user_message, max_tokens):
+                async for token in _stream(provider, system, user_message, max_tokens):
                     yielded = True
                     yield token
+                providers_used[provider.name] += 1
                 return  # success
             except Exception as e:
                 log.warning("Provider %s stream failed: %s", provider.name, e)

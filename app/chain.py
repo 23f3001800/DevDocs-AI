@@ -1,43 +1,28 @@
 import json
 import logging
 import math
-import os
 import re
 import time
 
 from starlette.concurrency import run_in_threadpool
 
 from app.config import get_settings
-from app.llm_providers import llm_manager
+from app.llm_providers import llm_manager, providers_used
 from app.models import RAGResponse
 from app.retriever_instance import get_retriever
+from app.tracing import (
+    answer_outputs,
+    question_inputs,
+    retrieval_inputs,
+    retrieval_outputs,
+    tag_run,
+    traceable,
+)
 
 log = logging.getLogger(__name__)
 
-# ── LangSmith tracing (optional) ─────────────────────────────
-# Opt-in: when disabled, @traceable becomes a no-op so it costs nothing.
-_tracing_enabled = os.getenv("LANGCHAIN_TRACING_V2", "").lower() == "true"
-
-
-def _noop_traceable(*args, **kwargs):
-    def decorator(fn):
-        return fn
-
-    # Handles both @traceable and @traceable(name=...) forms.
-    return decorator if not args or not callable(args[0]) else args[0]
-
-
-if _tracing_enabled:
-    try:
-        from langsmith import traceable
-    except ImportError:
-        traceable = _noop_traceable
-else:
-    traceable = _noop_traceable
-
-
 # ── Metrics tracking ─────────────────────────────────────────
-_llm_stats = {"calls": 0, "errors": 0, "total_ms": 0.0, "providers_used": {}}
+_llm_stats = {"calls": 0, "errors": 0, "total_ms": 0.0}
 
 
 def get_llm_stats() -> dict:
@@ -48,7 +33,7 @@ def get_llm_stats() -> dict:
         "llm_errors": _llm_stats["errors"],
         "llm_avg_ms": round(_llm_stats["total_ms"] / calls, 1) if calls else 0,
         "providers_available": llm_manager.provider_names(),
-        "providers_used": dict(_llm_stats["providers_used"]),
+        "providers_used": dict(providers_used),
     }
 
 
@@ -168,7 +153,34 @@ def _no_documents_message(owner: str | None) -> str:
     return "No documents have been ingested yet. Run scripts/ingest.py first."
 
 
-@traceable(name="ask_sync", run_type="chain")
+@traceable(
+    name="retrieve",
+    run_type="retriever",
+    process_inputs=retrieval_inputs,
+    process_outputs=retrieval_outputs,
+)
+def _retrieve(question: str, k: int, owner: str | None, retriever=None) -> list[dict]:
+    tag_run()
+    return (retriever or get_retriever()).retrieve(question, k=k, owner=owner)
+
+
+async def _stream_llm(system: str, user_message: str, max_tokens: int, api_key: str | None):
+    """Stream from the provider chain, counting the call for /metrics."""
+    started = time.perf_counter()
+    _llm_stats["calls"] += 1
+    try:
+        async for token in llm_manager.stream(
+            system, user_message, max_tokens=max_tokens, api_key=api_key
+        ):
+            yield token
+    except Exception:
+        _llm_stats["errors"] += 1
+        raise
+    finally:
+        _llm_stats["total_ms"] += (time.perf_counter() - started) * 1000
+
+
+@traceable(name="ask_sync", run_type="chain", process_inputs=question_inputs)
 def ask(
     question: str,
     k: int = 5,
@@ -186,7 +198,7 @@ def ask(
     chunks = (
         retrieved_chunks
         if retrieved_chunks is not None
-        else (retriever or get_retriever()).retrieve(question, k=k, owner=owner)
+        else _retrieve(question, k, owner, retriever)
     )
 
     if not _has_relevant_context(chunks):
@@ -216,9 +228,6 @@ def ask(
     _llm_stats["calls"] += 1
     try:
         result = llm_manager.generate(SYSTEM, user_message, max_tokens=max_tokens, api_key=api_key)
-        _llm_stats["providers_used"][result.provider] = (
-            _llm_stats["providers_used"].get(result.provider, 0) + 1
-        )
     except Exception:
         _llm_stats["errors"] += 1
         raise
@@ -259,15 +268,21 @@ def ask(
             )
 
 
-@traceable(name="ask_stream", run_type="chain")
+@traceable(
+    name="ask_stream",
+    run_type="chain",
+    process_inputs=question_inputs,
+    reduce_fn=answer_outputs,
+)
 async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_key: str | None = None):
     """Async streaming RAG query. Yields ("token", text), ("status", metadata),
     and exactly one ("sources", [paths]); SSE framing is the API layer's concern.
     """
+    tag_run()
     total_started = time.perf_counter()
     retrieval_started = time.perf_counter()
     yield "status", {"phase": "retrieving", "message": "Searching your sources…"}
-    chunks = await run_in_threadpool(lambda: get_retriever().retrieve(question, k=k, owner=owner))
+    chunks = await run_in_threadpool(_retrieve, question, k, owner)
     retrieval_ms = (time.perf_counter() - retrieval_started) * 1000
     average_relevance, maximum_relevance = _retrieval_confidence(chunks)
 
@@ -277,11 +292,11 @@ async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_ke
             "message": "Checking whether this needs your knowledge base…",
         }
         generation_started = time.perf_counter()
-        async for token in llm_manager.stream(
+        async for token in _stream_llm(
             CONVERSATIONAL_SYSTEM,
             f"User message: {question}",
-            max_tokens=min(get_settings().llm_max_tokens, 256),
-            api_key=api_key,
+            min(get_settings().llm_max_tokens, 256),
+            api_key,
         ):
             yield "token", token
         generation_ms = (time.perf_counter() - generation_started) * 1000
@@ -308,22 +323,11 @@ async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_ke
 
     yield "status", {"phase": "thinking", "message": "Reviewing the retrieved evidence…"}
     yield "status", {"phase": "composing", "message": "Writing a source-backed answer…"}
-    t0 = time.time()
     generation_started = time.perf_counter()
-    _llm_stats["calls"] += 1
-    try:
-        async for token in llm_manager.stream(
-            STREAM_SYSTEM, user_message, max_tokens=get_settings().llm_max_tokens, api_key=api_key
-        ):
-            yield "token", token
-        _llm_stats["providers_used"][llm_manager.active_provider] = (
-            _llm_stats["providers_used"].get(llm_manager.active_provider, 0) + 1
-        )
-    except Exception:
-        _llm_stats["errors"] += 1
-        raise
-    finally:
-        _llm_stats["total_ms"] += (time.time() - t0) * 1000
+    async for token in _stream_llm(
+        STREAM_SYSTEM, user_message, get_settings().llm_max_tokens, api_key
+    ):
+        yield "token", token
 
     unique_sources = list(dict.fromkeys(sources))
     generation_ms = (time.perf_counter() - generation_started) * 1000

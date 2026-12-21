@@ -43,7 +43,7 @@ slowapi==0.1.9
 python-multipart==0.0.20
 
 # ── Observability ────────────────────────────────────────────
-langsmith==0.8.9
+langsmith==0.18.0  # agent addressing (LANGSMITH_AGENT_ID) needs a recent SDK
 
 # ── Testing + linting ────────────────────────────────────────
 pytest==8.4.2

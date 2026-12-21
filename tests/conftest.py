@@ -32,7 +32,9 @@ os.environ["UPLOAD_DIR"] = str(_TMP / "uploads")
 # variable wins over the file, so LLMManager falls back to MockProvider and the
 # suite can never make a paid API call.
 os.environ["GOOGLE_API_KEY"] = ""
-os.environ["LANGCHAIN_TRACING_V2"] = "false"
+# Both names: the suite must never send traces, even from a shell that exports them.
+for _name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2"):
+    os.environ[_name] = "false"
 # Every request from TestClient shares one socket peer ("testclient"), so
 # without this every test in the suite would fall into the SAME per-IP rate
 # limit bucket for /ask and /ingest — tripping ASK_RATE_LIMIT / INGEST_RATE_LIMIT

@@ -18,6 +18,8 @@ from typing import Literal
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.tracing import RequestIdFilter
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -163,10 +165,13 @@ def configure_logging() -> None:
     level = getattr(logging, get_settings().log_level.strip().upper(), logging.INFO)
     logging.basicConfig(
         level=level,
-        format="%(asctime)s %(levelname)-8s %(name)s | %(message)s",
+        format="%(asctime)s %(levelname)-8s [%(request_id)s] %(name)s | %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%S",
         force=True,
     )
+    # Filters go on handlers, so records from every library get an id too.
+    for handler in logging.getLogger().handlers:
+        handler.addFilter(RequestIdFilter())
     # These libraries are extremely chatty at INFO.
     for noisy in ("httpx", "httpcore", "urllib3", "chromadb", "sentence_transformers"):
         logging.getLogger(noisy).setLevel(max(level, logging.WARNING))

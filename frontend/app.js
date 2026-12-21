@@ -1185,6 +1185,8 @@ async function loadMetrics() {
 
         set("m-total-requests", data.total_requests ?? 0);
         set("m-ask-requests", data.ask_requests ?? 0);
+        set("m-p50-latency", data.p50_latency_ms ?? 0);
+        set("m-p50-ttft", data.p50_ttft_ms ?? 0);
         set("m-p95-latency", data.p95_latency_ms ?? 0);
         set("m-p95-ttft", data.p95_ttft_ms ?? 0);
         set("m-cited-answers", data.answers_with_citations ?? 0);

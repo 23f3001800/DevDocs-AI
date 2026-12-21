@@ -48,6 +48,18 @@ services:
       - key: RERANK_MODE
         value: none
 
+      # ── Tracing (optional): off until the key is set ───────────────────
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_ENDPOINT
+        value: https://api.smith.langchain.com
+      - key: LANGSMITH_AGENT_ID
+        value: devdocs-ai
+      - key: LANGSMITH_AGENT_ENVIRONMENT
+        value: production
+
       # ── Memory: keep one small process on a small instance ──────────────
       - key: OMP_NUM_THREADS
         value: "1"

@@ -41,6 +41,7 @@ from app.database import (
     usage_day,
 )
 from app.security import SSRFError, resolve_public_ips
+from app.tracing import conversation_id_var, request_id_var
 from app.vectorstore import VectorStore, get_cache_stats
 from scripts.ingest import ingest as run_ingest
 
@@ -52,7 +53,8 @@ settings = get_settings()
 # NOTE: these counters live in process memory. With more than one uvicorn worker
 # or replica, /metrics reports whichever process happened to serve the request.
 # For a real deployment scrape a Prometheus endpoint and aggregate there.
-_metrics = defaultdict(int)
+# Zeroed up front, so /metrics lists every counter even as the first request.
+_metrics = defaultdict(int, answers_with_citations=0, ask_requests=0, chain_errors=0, errors=0, total_requests=0)
 _latencies: deque[float] = deque(maxlen=1000)  # bounded: an unbounded list leaks
 _ask_latencies: deque[float] = deque(maxlen=1000)
 _ttfts: deque[float] = deque(maxlen=1000)
@@ -162,6 +164,7 @@ app.add_middleware(
 @app.middleware("http")
 async def log_and_track(request: Request, call_next):
     rid = str(uuid.uuid4())[:8]
+    request_id_var.set(rid)
     start = time.time()
     session_id = session_id_from_token(request.cookies.get(_SESSION_COOKIE_NAME))
     new_session_token = None
@@ -176,8 +179,17 @@ async def log_and_track(request: Request, call_next):
     if response.status_code >= 400:
         _metrics["errors"] += 1
     # Correlation ID: a user can quote this and you can find the exact request
-    # across every log line.
+    # across every log line (app.tracing.RequestIdFilter) and in its trace.
     response.headers["X-Request-Id"] = rid
+    # Health probes run every few seconds and would drown out real requests.
+    log.log(
+        logging.DEBUG if request.url.path == "/health" else logging.INFO,
+        "%s %s -> %d in %.0fms",
+        request.method,
+        request.url.path,
+        response.status_code,
+        ms,
+    )
     if new_session_token:
         response.set_cookie(
             key=_SESSION_COOKIE_NAME,
@@ -362,6 +374,8 @@ async def ask(
     except BaseException:
         await refund()
         raise
+
+    conversation_id_var.set(str(conversation_id))  # groups the chat into one LangSmith thread
 
     async def generate():
         collected: list[str] = []
@@ -747,20 +761,25 @@ async def delete_conversation_endpoint(
     return {"status": "ok"}
 
 
+def _percentile(ordered: list[float], q: float) -> float:
+    """Nearest-rank percentile of an already sorted list; 0 when empty."""
+    return round(ordered[min(int(len(ordered) * q), len(ordered) - 1)], 1) if ordered else 0
+
+
 # ── Operational metrics (public — no accounts left to gate it) ──
 @app.get("/metrics", tags=["ops"], summary="Operational metrics")
 async def metrics():
     lats = sorted(_ask_latencies or _latencies)
     ttfts = sorted(_ttfts)
-    # p95, not the mean: averages hide tail latency, and the tail is what users
-    # actually complain about.
-    p95 = lats[min(int(len(lats) * 0.95), len(lats) - 1)] if lats else 0
-    p95_ttft = ttfts[min(int(len(ttfts) * 0.95), len(ttfts) - 1)] if ttfts else 0
+    # p50 is the typical request; p95 is the tail users complain about, which
+    # an average hides.
     return {
         **dict(_metrics),
-        "p95_latency_ms": round(p95, 1),
+        "p50_latency_ms": _percentile(lats, 0.50),
+        "p95_latency_ms": _percentile(lats, 0.95),
         "avg_latency_ms": round(sum(lats) / len(lats), 1) if lats else 0,
-        "p95_ttft_ms": round(p95_ttft, 1),
+        "p50_ttft_ms": _percentile(ttfts, 0.50),
+        "p95_ttft_ms": _percentile(ttfts, 0.95),
         "avg_ttft_ms": round(sum(ttfts) / len(ttfts), 1) if ttfts else 0,
         "latency_samples": len(lats),
         "ttft_samples": len(ttfts),

@@ -443,6 +443,47 @@ def test_metrics_is_public():
     assert r.status_code == 200
     data = r.json()
     assert "total_requests" in data
-    assert "p95_latency_ms" in data
+    assert data["p50_latency_ms"] <= data["p95_latency_ms"]
+    assert data["p50_ttft_ms"] <= data["p95_ttft_ms"]
     assert "embedding_cache_hit_rate" in data
     assert "llm_calls" in data
+
+
+def test_request_id_is_on_the_log_lines(caplog):
+    """The id a user quotes from X-Request-Id must find their log lines."""
+    import logging
+
+    from app.tracing import RequestIdFilter
+
+    caplog.handler.addFilter(RequestIdFilter())
+    with caplog.at_level(logging.INFO, logger="app.main"):
+        rid = client.get("/metrics").headers["X-Request-Id"]
+        client.get("/metrics")
+    lines = [r for r in caplog.records if r.getMessage().startswith("GET /metrics")]
+    assert len(lines) == 2
+    assert lines[0].request_id == rid != lines[1].request_id
+
+
+def test_request_and_conversation_ids_reach_the_streamed_answer(monkeypatch):
+    """The answer streams after the middleware has returned, and search runs in
+    a worker thread. Both must still see this request's ids."""
+    from starlette.concurrency import run_in_threadpool
+
+    from app import main
+    from app.tracing import conversation_id_var, request_id_var
+
+    seen = []
+
+    async def fake_ask_stream(*args, **kwargs):
+        seen.append(request_id_var.get())
+        seen.append(await run_in_threadpool(request_id_var.get))
+        seen.append(conversation_id_var.get())
+        yield "token", "hi"
+        yield "sources", []
+
+    monkeypatch.setattr(main, "ask_stream", fake_ask_stream)
+    r = client.post("/ask", json={"question": "How?"}, headers=session_headers())
+    rid = r.headers["X-Request-Id"]
+    assert seen[:2] == [rid, rid]
+    # A string (LangSmith threads need one) matching the id in the `meta` event.
+    assert f'"conversation_id": {seen[2]}' in r.text and isinstance(seen[2], str)
