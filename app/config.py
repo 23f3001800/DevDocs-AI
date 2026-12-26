@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     # ── LLM (Gemini is the only provider) ────────────────────
     google_api_key: str = ""
-    gemini_model: str = "gemini-3.6-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"  # small and cheap; see docs/EVALUATION.md
     openrouter_api_key: str = ""
     openrouter_model: str = "openai/gpt-4o-mini"
     llm_max_tokens: int = Field(1024, ge=64, le=32768)
@@ -95,6 +95,12 @@ class Settings(BaseSettings):
     # Free questions per calendar day (UTC) per signed session cookie, absent
     # an X-Api-Key — see the `usage` table.
     free_daily_limit: int = Field(5, ge=0)
+    # Dropping the cookie gives a new session, so the server's key also needs
+    # caps that a client cannot reset. Several people can share one IP (an
+    # office, a phone network), hence the higher per-IP figure.
+    free_daily_limit_per_ip: int = Field(20, ge=0)
+    free_daily_limit_total: int = Field(500, ge=0)
+    llm_timeout_seconds: int = Field(60, ge=5, le=600)
     # HMAC signing key for the anonymous session cookie. Development may use a
     # process-local fallback so a checkout works out of the box; production
     # must set a durable secret or every session would be invalidated on restart.

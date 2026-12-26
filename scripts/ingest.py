@@ -4,7 +4,7 @@ import time
 
 from app.chunker import chunk_documents
 from app.config import configure_logging
-from app.loaders import load_github_repo, load_pdf, load_url
+from app.loaders import load_github_repo, load_pdf, load_remote_pdf, load_url, source_kind
 from app.vectorstore import VectorStore
 
 log = logging.getLogger(__name__)
@@ -28,18 +28,16 @@ def ingest(source: str, owner: str | None = None) -> dict:
 
     # Auto-detect source type. Repos are version-tagged and non-destructive
     # (see below); URLs and PDFs are not, and stay delete-then-insert.
-    is_repo = source.startswith("https://github.com")
-    if is_repo:
-        docs = load_github_repo(source)
-        kind = "github"
-    elif source.startswith("http"):
-        docs = load_url(source)
-        kind = "url"
-    elif source.endswith(".pdf"):
-        docs = load_pdf(source)
-        kind = "pdf"
-    else:
-        raise ValueError(f"Unknown source type: {source}")
+    kind = source_kind(source)
+    is_repo = kind == "github"
+    loader = {
+        "github": load_github_repo,
+        "url": load_url,
+        "remote_pdf": load_remote_pdf,
+        "pdf": load_pdf,
+    }[kind]
+    docs = loader(source)
+    kind = "pdf" if kind == "remote_pdf" else kind
 
     if not docs:
         log.warning("No documents loaded from %s — check the source", source)

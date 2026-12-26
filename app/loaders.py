@@ -21,6 +21,26 @@ DOC_EXTENSIONS = {".md", ".mdx", ".txt", ".rst"}
 SKIP_DIRS = {"node_modules", ".git", "__pycache__", "dist", "build", ".venv", "venv"}
 
 
+MAX_PDF_BYTES = 20 * 1024 * 1024
+
+
+def source_kind(source: str) -> str:
+    """github | url | remote_pdf | pdf. Decided on the parsed URL, never on a
+    string prefix: "HTTP://" is a valid URL, and "https://github.com.evil.io"
+    is not GitHub."""
+    parsed = urlparse(source)
+    scheme = parsed.scheme.lower()
+    if scheme in ("http", "https"):
+        if scheme == "https" and (parsed.hostname or "") == "github.com":
+            return "github"
+        return "remote_pdf" if parsed.path.lower().endswith(".pdf") else "url"
+    if "://" in source:
+        raise ValueError(f"Unsupported source scheme: {source}")
+    if source.lower().endswith(".pdf"):
+        return "pdf"
+    raise ValueError(f"Unknown source type: {source}")
+
+
 def _revalidate_before_fetch(url: str) -> None:
     """Re-resolve DNS and re-check is-global right before the network hop.
 
@@ -34,7 +54,7 @@ def _revalidate_before_fetch(url: str) -> None:
     call that makes the request closes that window.
     """
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https"):
+    if parsed.scheme.lower() not in ("http", "https"):
         raise SSRFError(f"Refusing to fetch — disallowed scheme in {url!r}")
     host = parsed.hostname
     if not host:
@@ -158,10 +178,45 @@ def load_url(url: str) -> list[Document]:
         return []
 
 
+def load_remote_pdf(url: str) -> list[Document]:
+    """Download a PDF with the same guards as load_url, then parse it locally.
+
+    PyPDFLoader can download URLs itself, but it follows redirects, has no
+    timeout and skips the address check, so it is only ever given a file.
+    """
+    _revalidate_before_fetch(url)
+    settings = get_settings()
+    with requests.get(
+        url,
+        timeout=settings.ingest_timeout_seconds,
+        headers={"User-Agent": "DevDocsAI/1.0"},
+        allow_redirects=False,
+        stream=True,
+    ) as r:
+        if r.is_redirect or r.is_permanent_redirect:
+            raise ValueError(f"Refusing to follow a redirect from {url}; pass the final URL.")
+        r.raise_for_status()
+        data = b""
+        for block in r.iter_content(64 * 1024):
+            data += block
+            if len(data) > MAX_PDF_BYTES:
+                raise ValueError(f"PDF at {url} is larger than {MAX_PDF_BYTES // 2**20} MB")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / (Path(urlparse(url).path).name or "document.pdf")
+        path.write_bytes(data)
+        docs = load_pdf(str(path))
+    for d in docs:
+        d.metadata["source"] = url
+    return docs
+
+
 def load_pdf(path: str) -> list[Document]:
     """Load a local PDF file, one Document per page."""
     from langchain_community.document_loaders import PyPDFLoader
 
+    if not os.path.isfile(path):
+        # Also stops PyPDFLoader from treating the string as a URL to download.
+        raise ValueError(f"Not a PDF file on this machine: {path}")
     loader = PyPDFLoader(path)
     docs = loader.load()
     name = Path(path).name

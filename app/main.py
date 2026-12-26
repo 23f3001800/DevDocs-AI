@@ -8,7 +8,7 @@ import time
 import uuid
 from collections import OrderedDict, defaultdict, deque
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, unquote, urlparse
 
 import anyio
@@ -35,9 +35,12 @@ from app.database import (
     get_usage_count,
     list_conversations,
     list_sources_for_user,
+    purge_old_usage,
+    purge_owner,
     record_source,
-    release_usage,
-    reserve_usage,
+    release_usage_all,
+    reserve_usage_all,
+    stale_owners,
     usage_day,
 )
 from app.security import SSRFError, resolve_public_ips
@@ -103,6 +106,37 @@ def session_id_from_token(token: str | None) -> str | None:
     return canonical_owner if hmac.compare_digest(signature, expected) else None
 
 
+_EXPIRY_INTERVAL_SECONDS = 6 * 60 * 60
+
+
+def expire_stale_sessions(now: datetime | None = None) -> int:
+    """Erase sessions idle for longer than a cookie lives: rows, chunks and the
+    in-memory BM25 index. Returns how many sessions were erased."""
+    now = now or datetime.now(UTC)
+    cutoff = now - timedelta(seconds=settings.session_max_age_seconds)
+    owners = stale_owners(cutoff.isoformat())
+    if owners:
+        store = VectorStore()
+        for owner in owners:
+            store.delete_by_owner(owner)
+            purge_owner(owner)
+        from app.retriever_instance import get_retriever
+
+        get_retriever().rebuild_bm25()
+        log.info("Expired %d idle sessions", len(owners))
+    purge_old_usage(now.date().isoformat())
+    return len(owners)
+
+
+async def _expire_periodically():
+    while True:
+        try:
+            await asyncio.to_thread(expire_stale_sessions)
+        except Exception:  # noqa: BLE001 — retried on the next pass
+            log.exception("Session expiry failed")
+        await asyncio.sleep(_EXPIRY_INTERVAL_SECONDS)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup: best-effort pre-warm of the retriever.
@@ -127,7 +161,9 @@ async def lifespan(app: FastAPI):
         log.info("Retriever warm-up started in the background.")
     else:
         log.info("Retriever warm-up disabled; models will load on the first document query.")
+    expiry = asyncio.create_task(_expire_periodically())
     yield
+    expiry.cancel()
     log.info("Shutting down.")
 
 
@@ -251,10 +287,12 @@ def validate_ingest_source(source: str) -> None:
     `loaders.load_url` also refuses to follow redirects, for the same reason.
     """
     if "://" not in source:
-        return  # local path (e.g. /data/manual.pdf) — no network fetch, skip URL checks
+        # A server path would let any visitor read files on the server.
+        # PDFs come in through /ingest/upload instead.
+        raise HTTPException(400, "Use a public http(s) URL, or upload the PDF")
 
     parsed = urlparse(source)
-    if parsed.scheme not in ("http", "https"):
+    if parsed.scheme.lower() not in ("http", "https"):
         # Reject file://, ftp://, gopher://, etc. — only http(s) may be fetched.
         raise HTTPException(400, "Only http(s) URL sources are allowed")
     host = parsed.hostname
@@ -332,21 +370,28 @@ async def ask(
     # the conversation tables, so a blocked question leaves no half-written turn.
     day = usage_day()
     reserved = not api_key
-    if reserved and not await run_in_threadpool(
-        reserve_usage, session_id, settings.free_daily_limit, day
-    ):
+    # A cookie alone is no limit (drop it, get a new one), so free questions
+    # are also capped per client IP and for the server's key as a whole.
+    buckets = [
+        (session_id, settings.free_daily_limit),
+        (f"ip:{_client_key(request)}", settings.free_daily_limit_per_ip),
+        ("server", settings.free_daily_limit_total),
+    ]
+    full = await run_in_threadpool(reserve_usage_all, buckets, day) if reserved else None
+    if full is not None:
+        if full == session_id:
+            message = (
+                f"You've used your {settings.free_daily_limit} free questions "
+                "today. Add your own Gemini API key to keep asking."
+            )
+        else:
+            message = (
+                "Today's free questions are used up. "
+                "Add your own Gemini API key to keep asking."
+            )
 
         async def limit_reached():
-            yield _sse(
-                "error",
-                {
-                    "code": "limit_reached",
-                    "message": (
-                        f"You've used your {settings.free_daily_limit} free questions "
-                        "today. Add your own Gemini API key to keep asking."
-                    ),
-                },
-            )
+            yield _sse("error", {"code": "limit_reached", "message": message})
             yield _sse("done", {})
 
         return StreamingResponse(
@@ -364,7 +409,7 @@ async def ask(
             # Shielded: a client disconnect cancels this task, and the refund
             # must still reach the database.
             with anyio.CancelScope(shield=True):
-                await run_in_threadpool(release_usage, session_id, day)
+                await run_in_threadpool(release_usage_all, [key for key, _ in buckets], day)
 
     try:
         if is_new_conversation:
@@ -527,6 +572,16 @@ def _run_ingest_job(job_id: str, source: str, owner: str) -> None:
         job.update(status="failed", error=str(e))
     finally:
         job["finished_at"] = datetime.now(UTC).isoformat()
+        _remove_upload(source)
+
+
+def _remove_upload(source: str) -> None:
+    """An uploaded PDF is only needed until its chunks are stored. Keeping it
+    would leave the user's file on disk after they delete the document."""
+    upload_dir = pathlib.Path(settings.upload_dir).resolve()
+    path = pathlib.Path(source).resolve()
+    if path.is_relative_to(upload_dir) and path.is_file():
+        path.unlink()
 
 
 @app.post(

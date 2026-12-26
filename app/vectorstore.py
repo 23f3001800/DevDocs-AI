@@ -168,6 +168,13 @@ class VectorStore:
             )
         return len(ids)
 
+    def delete_by_owner(self, owner: str) -> int:
+        """Remove every chunk one session ingested (used when it expires)."""
+        ids = self.collection.get(where={"owner": owner}, include=[]).get("ids") or []
+        if ids:
+            self.collection.delete(ids=ids)
+        return len(ids)
+
     def query(
         self, text: str, k: int = 5, file_type: str | None = None, owner: str | None = None
     ) -> list[dict]:

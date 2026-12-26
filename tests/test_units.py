@@ -327,7 +327,7 @@ def test_gemini_provider_byok_uses_the_caller_key_not_the_server_key(monkeypatch
     seen = {}
 
     class _FakeClient:
-        def __init__(self, api_key):
+        def __init__(self, api_key, **options):
             seen["api_key"] = api_key
 
     monkeypatch.setattr(genai_mod, "Client", _FakeClient)
@@ -381,10 +381,10 @@ def test_validate_ingest_source_rejects_internal(bad):
         validate_ingest_source(bad)
 
 
-def test_validate_ingest_source_allows_public_and_local():
-    # Public host and non-URL local paths should pass without raising.
+def test_validate_ingest_source_allows_public_urls_but_not_server_paths():
     validate_ingest_source("https://github.com/tiangolo/fastapi")
-    validate_ingest_source("/data/manual.pdf")
+    with pytest.raises(HTTPException):
+        validate_ingest_source("/data/manual.pdf")  # PDFs come in through upload
 
 
 # ─────────────────────────────────────────────────────────────

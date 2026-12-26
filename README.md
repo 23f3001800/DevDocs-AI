@@ -100,7 +100,7 @@ The Docker image runs in production mode and needs these settings:
 |---|---|---|
 | `GOOGLE_API_KEY` | **Required** | The app will not start without it |
 | `SESSION_SECRET` | **Required**, 32+ characters | Signs the session cookies; the app will not start without it |
-| `GEMINI_MODEL` | Recommended: `gemini-2.5-flash` | The model the demo was recorded with; if unset, the code uses `gemini-3.6-flash` |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | The small model the evaluation was run with: cheap, and enough for answering from given text |
 | `OPENROUTER_API_KEY` | Recommended | Without it there is no fallback when Gemini fails |
 | `ALLOWED_ORIGINS` | Recommended | Defaults to `*`; set it to your site's address |
 

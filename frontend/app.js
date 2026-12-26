@@ -772,7 +772,7 @@ async function deleteConversation(id, title) {
 
 /**
  * Best-effort deletion of every source ingested under *this session* — used
- * by the "history + my documents" delete option. Failures for individual
+ * by the "chat + all my documents" delete option. Failures for individual
  * sources are swallowed so one bad source doesn't block the rest;
  * loadMySources()/loadHistory() reflect whatever actually succeeded.
  */
@@ -781,10 +781,8 @@ async function deleteMyUploadedDocuments() {
         const res = await fetch(`${API}/sources/mine`, { headers: sessionHeaders() });
         if (!res.ok) return;
         const data = await res.json();
-        const uploaded = (data.sources || []).filter((s) => {
-            const kind = (s.kind || "").toLowerCase();
-            return kind.includes("pdf") || kind.includes("upload");
-        });
+        // Every kind: documents belong to the session, not to one chat.
+        const uploaded = [...new Set((data.sources || []).map((s) => s.source))].map((source) => ({ source }));
         await Promise.all(
             uploaded.map((s) =>
                 fetch(`${API}/sources`, {
@@ -809,7 +807,7 @@ let modalPrevFocus = null;
 function openDeleteConversationModal(title) {
     confirmModalTitle.textContent = "Delete conversation";
     confirmModalBody.textContent =
-        `Delete "${title || "this conversation"}"? Choose whether to also remove documents you personally uploaded. This can't be undone.`;
+        `Delete "${title || "this conversation"}"? Your documents are shared by all your chats, so you can also delete every document you added (PDFs, web pages and repos). This can't be undone.`;
     modalPrevFocus = document.activeElement;
     confirmModal.classList.remove("hidden");
     $("#confirm-history-only").focus();
