@@ -42,7 +42,7 @@ services:
       - key: ALLOWED_ORIGINS
         value: "*"
 
-      # ── Retrieval: the benchmark-tuned defaults (docs/EVALUATION.md) ──
+      # ── Retrieval: the benchmark-tuned defaults (the earlier benchmark (git history, commit 840571d)) ──
       - key: RETRIEVAL_SPARSE
         value: "false"
       - key: RERANK_MODE

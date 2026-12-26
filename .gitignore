@@ -14,11 +14,6 @@ chroma_db/chroma_db/
 # Keep local databases and ad-hoc data out of Git, while versioning the small
 # deterministic fixtures that make the evaluation job reproducible in CI.
 data/*
-!data/devdocs_ragas_eval_test_cases.pdf
-!data/eval_dataset.json
-!data/eval_corpus.json
-!data/eval_keypoints.json
-!data/eval_dataset_25.json
 
 # Coverage
 .coverage
@@ -36,3 +31,6 @@ Thumbs.db
 # Local working notes — never commit
 GUIDE.md
 LEARNING.md
+
+# Evaluation: downloaded corpus, indexes and drafts (results are committed)
+evals/.cache/

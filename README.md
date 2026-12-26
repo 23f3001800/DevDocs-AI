@@ -8,11 +8,11 @@
 |:---:|:---:|
 | <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-| **0.85** | **89%** | **52%** |
+| **37 / 40** | **95%** | **0** |
 |:---:|:---:|:---:|
-| Search score (nDCG@10) on 500 unseen StackOverflow questions; 0.40 on 506 Webmasters questions | Right answer is in the 5 chunks the LLM reads (StackOverflow) | Answer claims backed by the sources, 60 questions |
+| Edge cases handled correctly so far (conflicts, injections, refusals, messy input) | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
 
-**Retrieval mode chosen by eval:** dense search is the default; hybrid (BM25) and reranking are settings for corpora where the eval favours them. [Evaluation and limits](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
+Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. The full 100-question run with a Claude judge is in progress. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
@@ -192,13 +192,13 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | Part | Choice | Why |
 |---|---|---|
 | **LLM** | Gemini, then OpenRouter (`gpt-4o-mini`) | Low cost, and answers continue when Gemini is down. No Anthropic model runs in production |
-| **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in our tests (+0.061 nDCG@10) |
+| **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in an earlier benchmark (+0.061 nDCG@10, in git history) |
 | **Vector database** | ChromaDB | Runs inside the app, no separate server |
 | **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Tied with dense search on the tuning data |
 | **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
 | **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
-| **Evaluation** | Public benchmarks + Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
-| **CI** | GitHub Actions | Lint → tests → search-quality check → Docker build |
+| **Evaluation** | 100 edge cases through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
+| **CI** | GitHub Actions | Lint → tests → retrieval gate (Hit@5, user isolation) → Docker build |
 
 <details>
 <summary><strong>Project structure</strong></summary>
@@ -224,32 +224,28 @@ DevDocs-AI/
 │   ├── styles.css           # Dark mode + glassmorphism
 │   └── app.js               # SSE client + markdown render
 ├── evals/
-│   ├── tune.py              # DEV sweep + one-time TEST scoring (nDCG@10, bootstrap CIs)
-│   ├── e2e.py               # Full /ask pipeline: two setups compared, poisoned-doc slice
-│   ├── judge.py             # Claude Haiku 5.5 claim-level judge + controls
-│   ├── run_evals.py         # Leak-free in-repo fixture (CI regression gate)
-│   ├── requests_shipped.py  # Outside check: Requests code + PDF
-│   ├── relevance_gate.py    # Chooses the weak-retrieval cutoff
-│   ├── golden_runner.py, run_ablation.py, requests_*.py, gemini_generation.py  # Runner for the saved results in output/pdf
-│   ├── corpora.py, index_cache.py  # Benchmark loaders + cached embeddings
-│   └── results/             # Raw numbers behind docs/EVALUATION.md
-├── docs/                    # EVALUATION.md (all tables) + SCALING.md
-├── output/pdf/              # Requests benchmark: PDF, questions, raw results
+│   ├── run.py               # The evaluation: ingest via the API, ask /ask, check, judge
+│   ├── cases_manual.json    # 40 hand-written edge cases (the answer key; never ingested)
+│   ├── cases_passages.json  # 60 cases written from the source text, with evidence quotes
+│   ├── sources.py           # The corpus: repo, PDFs, web pages, fixture uploads
+│   ├── make_fixtures.py     # Builds the invented PDFs (conflict, injection, secret)
+│   ├── fixtures/            # Those PDFs
+│   └── results/             # One row per question: answer, sources, tokens, timings
+├── docs/                    # EVALUATION.md + SCALING.md
 ├── scripts/
-│   ├── ingest.py            # CLI ingestion tool
-│   └── build_eval_corpus.py # Extracts fixture docs, never the answer key
+│   └── ingest.py            # CLI ingestion tool
 ├── tests/
 │   ├── conftest.py          # Temp DB/Chroma isolation for the whole suite
 │   ├── test_api.py          # API integration tests
 │   ├── test_units.py        # Offline unit tests
 │   ├── test_retrieval.py    # RRF fusion + rerank ordering + chunk IDs
-│   ├── test_eval_integrity.py # Fails if the answer key leaks into the eval corpus
+│   ├── test_eval_harness.py # Case files valid, answer key never ingested, leak checks work
 │   └── test_stream.py       # SSE framing + stream fallback
 ├── .github/workflows/ci.yml # CI/CD pipeline
 ├── Dockerfile               # Multi-stage production build
 ├── docker-compose.yml       # One-command deployment
 ├── requirements.txt         # Python dependencies
-├── requirements-eval.txt    # Offline eval extras (datasets, anthropic)
+├── requirements-eval.txt    # Evaluation extras (anthropic, reportlab)
 └── pyproject.toml           # Ruff + pytest config
 ```
 
@@ -260,7 +256,7 @@ DevDocs-AI/
 ## Known limitations
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
-- **The default is not best for every document type.** On the one PDF manual we tested, smaller chunks worked better. See [docs/EVALUATION.md](docs/EVALUATION.md#5-other-documents-it-is-not-always-dense).
+- **Weak spots the evaluation found.** It follows extra instructions written into the user's own question, it can refuse non-English questions it has the answer for, and a repo's translated docs crowd out the English ones. See [docs/EVALUATION.md](docs/EVALUATION.md).
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 
