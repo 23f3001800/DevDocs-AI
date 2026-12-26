@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import re
 from collections import OrderedDict
 
 import chromadb
@@ -27,7 +28,7 @@ def get_cache_stats() -> dict:
     }
 
 
-# Query-side instructions from each model's card; keep in sync with evals/index_cache.py.
+# Query-side instructions from each model's card; the earlier benchmark used the same ones (git history, commit 840571d).
 QUERY_PREFIX = {
     "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
 }
@@ -76,8 +77,7 @@ def make_chunk_id(metadata: dict, fallback_index: int = 0) -> str:
     file_path can't collapse onto shared "doc_0" ids, and same-named files from
     different repos don't clobber each other. Determinism makes re-ingest
     idempotent. `commit_sha` and `owner` are appended ONLY when present (legacy
-    chunks keep their old ids): `commit_sha` makes repo ingests version-tagged
-    and non-destructive; `owner` keeps two sessions ingesting the same source
+    chunks keep their old ids): `commit_sha` makes repo ingests version-tagged; `owner` keeps two sessions ingesting the same source
     on independent, per-session-private rows.
     """
     source = str(metadata.get("source", ""))
@@ -91,6 +91,19 @@ def make_chunk_id(metadata: dict, fallback_index: int = 0) -> str:
     if owner:
         key = f"{key}\x00{owner}"
     return hashlib.sha256(key.encode()).hexdigest()[:32]
+
+
+UPSERT_BATCH = 1000
+
+
+def embedding_text(doc: Document) -> str:
+    """What gets embedded: the chunk plus where it comes from. A chunk from the
+    middle of a file often never says what it is about. Only the vector sees
+    this; the stored text, shown to the LLM, stays unchanged."""
+    # Uploads are stored as "<12 hex>_name.pdf"; the prefix means nothing.
+    path = re.sub(r"^[0-9a-f]{12}_", "", str(doc.metadata.get("file_path", "")))
+    label = " > ".join(part for part in (path, doc.metadata.get("heading", "")) if part)
+    return f"{label}\n{doc.page_content}" if label else doc.page_content
 
 
 class VectorStore:
@@ -127,21 +140,42 @@ class VectorStore:
         """Embed and store documents. Returns count added."""
         if not docs:
             return 0
-        texts = [d.page_content for d in docs]
-        embeddings = self.embedder.encode(texts, show_progress_bar=False, batch_size=64).tolist()
         ids = [make_chunk_id(d.metadata, i) for i, d in enumerate(docs)]
-
-        # Sanitise metadata — ChromaDB only accepts str/int/float/bool
-        metadatas = []
-        for d in docs:
-            clean = {
-                k: (str(v) if not isinstance(v, str | int | float | bool) else v)
-                for k, v in d.metadata.items()
-            }
-            metadatas.append(clean)
-
-        self.collection.upsert(documents=texts, embeddings=embeddings, ids=ids, metadatas=metadatas)
+        # In batches: Chroma rejects very large writes, and a big repo's
+        # vectors never have to be in memory all at once.
+        for start in range(0, len(docs), UPSERT_BATCH):
+            batch = docs[start : start + UPSERT_BATCH]
+            # Sanitise metadata — ChromaDB only accepts str/int/float/bool
+            metadatas = [
+                {
+                    k: (v if isinstance(v, str | int | float | bool) else str(v))
+                    for k, v in d.metadata.items()
+                }
+                for d in batch
+            ]
+            self.collection.upsert(
+                documents=[d.page_content for d in batch],
+                embeddings=self.embedder.encode(
+                    [embedding_text(d) for d in batch], show_progress_bar=False, batch_size=64
+                ).tolist(),
+                ids=ids[start : start + UPSERT_BATCH],
+                metadatas=metadatas,
+            )
         return len(docs)
+
+    def delete_stale(self, source: str, owner: str | None, keep: list[Document]) -> int:
+        """After a re-ingest: remove this owner's chunks of `source` that are
+        not in `keep` (an older commit, a deleted file, a page that shrank)."""
+        fresh = {make_chunk_id(d.metadata, i) for i, d in enumerate(keep)}
+        found = self.collection.get(where={"source": source}, include=["metadatas"])
+        ids = [
+            i
+            for i, m in zip(found["ids"], found["metadatas"], strict=True)
+            if i not in fresh and (m.get("owner") or None) == owner
+        ]
+        for start in range(0, len(ids), UPSERT_BATCH):
+            self.collection.delete(ids=ids[start : start + UPSERT_BATCH])
+        return len(ids)
 
     def delete_by_source(self, source: str, owner: str | None = None) -> int:
         """Remove chunks that came from `source`. Returns count deleted.

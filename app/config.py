@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     # ── LLM (Gemini is the only provider) ────────────────────
     google_api_key: str = ""
-    gemini_model: str = "gemini-3.5-flash-lite"  # small and cheap; see docs/EVALUATION.md
+    gemini_model: str = "gemini-3.5-flash-lite"  # small and cheap; the model docs/EVALUATION.md tests
     openrouter_api_key: str = ""
     openrouter_model: str = "openai/gpt-4o-mini"
     llm_max_tokens: int = Field(1024, ge=64, le=32768)
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
 
     # ── Retrieval knobs ──────────────────────────────────────
     # Every default below was chosen on DEV benchmarks, then scored once on
-    # held-out TEST sets (python -m evals.tune; docs/EVALUATION.md).
+    # held-out TEST sets (the earlier benchmark (git history, commit 840571d)).
     # Dense-only won on DEV: tuned hybrid tied it (on TEST it was ~1 nDCG point
     # ahead) and the ms-marco cross-encoder lowered nDCG while adding seconds
     # per query, so both are opt-in.
@@ -79,7 +79,7 @@ class Settings(BaseSettings):
     retrieval_min_relevance: float = Field(0.15, ge=0.0, le=1.0)
     # RERANK_MODE=none: cosine similarity. Deliberately low: it only stops clearly
     # unrelated chunks. 0.40 looked safe on DEV but would have refused 2 of 23
-    # answerable questions on the Requests docs (docs/EVALUATION.md, section 8).
+    # answerable questions on the Requests docs (the earlier benchmark (git history, commit 840571d)).
     retrieval_min_cosine: float = Field(0.25, ge=0.0, le=1.0)
     chunk_size_code: int = Field(1200, ge=100)
     chunk_overlap_code: int = Field(100, ge=0)
@@ -123,6 +123,11 @@ class Settings(BaseSettings):
     # ── Ingestion ────────────────────────────────────────────
     ingest_max_pages: int = Field(20, ge=1)
     ingest_timeout_seconds: int = Field(10, ge=1)
+    # A repo is cloned and embedded whole, so bound it before the slow part.
+    ingest_clone_timeout_seconds: int = Field(120, ge=5)
+    ingest_max_repo_mb: int = Field(500, ge=1)  # on disk while cloning
+    ingest_max_chunks: int = Field(25_000, ge=1)  # ~15 chunks/s on a laptop CPU
+    ingest_skip_translations: bool = True  # keep docs/en, skip docs/de, docs/fr, …
 
     @property
     def is_production(self) -> bool:

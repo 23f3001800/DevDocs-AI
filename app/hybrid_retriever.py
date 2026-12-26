@@ -12,7 +12,7 @@
       top-k → LLM
 
 Defaults are dense-only with no reranker: on the DEV benchmarks
-(python -m evals.tune) the tuned hybrid tied dense (on TEST it was ~1 nDCG
+(the earlier benchmark (git history, commit 840571d)) the tuned hybrid tied dense (on TEST it was ~1 nDCG
 point ahead), and the ms-marco cross-encoder lowered nDCG@10 on both while
 adding seconds of CPU per query. The
 other stages stay available behind settings, and are unit-tested, so a corpus
@@ -84,7 +84,7 @@ class HybridRetriever:
         everyone — offline scripts only). Filtered at both recall stages so
         RRF and the reranker only ever see candidates the caller may read.
         """
-        t0 = time.time()
+        t0 = time.perf_counter()
         initial_k = initial_k or self.default_initial_k
 
         if self.use_sparse:
@@ -147,7 +147,7 @@ class HybridRetriever:
             len(sparse),
             len(candidate_ids),
             len(reranked),
-            (time.time() - t0) * 1000,
+            (time.perf_counter() - t0) * 1000,
         )
         # Document *content* is deliberately not logged: ingested material would
         # otherwise flow into the log aggregator on every single query.

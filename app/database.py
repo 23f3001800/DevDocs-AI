@@ -128,8 +128,9 @@ def _connect():
 # ── Sources (per-session "what have I ingested") ────────────────
 def record_source(session_id: str, source: str, kind: str, chunks: int, commit_sha: str = "") -> None:
     """Record a successful ingest so it shows up under GET /sources/mine and
-    can later be deleted by its owner."""
+    can later be deleted by its owner. A re-ingest replaces the old row."""
     with _connect() as conn:
+        conn.execute("DELETE FROM sources WHERE owner = ? AND source = ?", (session_id, source))
         conn.execute(
             "INSERT INTO sources (owner, source, kind, chunks, commit_sha, created) "
             "VALUES (?, ?, ?, ?, ?, ?)",

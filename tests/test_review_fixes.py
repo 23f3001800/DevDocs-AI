@@ -91,6 +91,7 @@ def test_remote_pdfs_are_checked_and_not_redirected(monkeypatch):
     class Redirect:
         is_redirect = True
         is_permanent_redirect = False
+        headers = {"Location": "http://10.0.0.1/"}
 
         def __enter__(self):
             return self
