@@ -1,11 +1,11 @@
 {
  "summary": {
-  "questions": 35,
+  "questions": 65,
   "overall": {
    "behaviour_ok": null,
    "correctness": null,
    "faithful": null,
-   "hit_at_5": 1.0,
+   "hit_at_5": 0.957,
    "gold_cited": 0.0
   },
   "leaks": 0,
@@ -21,6 +21,14 @@
     "gold_cited": 0.0
    },
    "exact_identifier": {
+    "n": 3,
+    "behaviour_ok": null,
+    "correctness": null,
+    "faithful": null,
+    "hit_at_5": 1.0,
+    "gold_cited": 0.0
+   },
+   "false_premise": {
     "n": 3,
     "behaviour_ok": null,
     "correctness": null,
@@ -52,6 +60,30 @@
     "hit_at_5": 1.0,
     "gold_cited": 0.0
    },
+   "multi_hop": {
+    "n": 1,
+    "behaviour_ok": null,
+    "correctness": null,
+    "faithful": null,
+    "hit_at_5": 1.0,
+    "gold_cited": 0.0
+   },
+   "rfc_9110": {
+    "n": 10,
+    "behaviour_ok": null,
+    "correctness": null,
+    "faithful": null,
+    "hit_at_5": 0.8,
+    "gold_cited": 0.0
+   },
+   "rfc_caching_problem": {
+    "n": 6,
+    "behaviour_ok": null,
+    "correctness": null,
+    "faithful": null,
+    "hit_at_5": 1.0,
+    "gold_cited": 0.0
+   },
    "smalltalk": {
     "n": 3,
     "behaviour_ok": null,
@@ -75,6 +107,14 @@
     "faithful": null,
     "hit_at_5": null,
     "gold_cited": null
+   },
+   "web_docs": {
+    "n": 10,
+    "behaviour_ok": null,
+    "correctness": null,
+    "faithful": null,
+    "hit_at_5": 1.0,
+    "gold_cited": 0.0
    }
   },
   "latency_ms": {
@@ -101,7 +141,7 @@
      "status": "succeeded",
      "chunks": 595,
      "error": null,
-     "seconds": 102.3
+     "seconds": 29.9
     },
     {
      "source": "https://www.rfc-editor.org/rfc/rfc9111.pdf",
@@ -110,7 +150,7 @@
      "status": "succeeded",
      "chunks": 99,
      "error": null,
-     "seconds": 23.7
+     "seconds": 6.0
     },
     {
      "source": "https://www.rfc-editor.org/rfc/rfc9457.pdf",
@@ -119,7 +159,7 @@
      "status": "succeeded",
      "chunks": 41,
      "error": null,
-     "seconds": 10.6
+     "seconds": 2.4
     },
     {
      "source": "https://docs.python.org/3/library/asyncio-task.html",
@@ -128,16 +168,16 @@
      "status": "succeeded",
      "chunks": 57,
      "error": null,
-     "seconds": 19.1
+     "seconds": 2.6
     },
     {
      "source": "https://docs.python.org/3/library/sqlite3.html",
      "user": "main",
      "http": 202,
      "status": "succeeded",
-     "chunks": 82,
+     "chunks": 81,
      "error": null,
-     "seconds": 9.6
+     "seconds": 3.7
     },
     {
      "source": "https://docs.python.org/3/howto/logging.html",
@@ -146,7 +186,7 @@
      "status": "succeeded",
      "chunks": 48,
      "error": null,
-     "seconds": 4.5
+     "seconds": 2.7
     },
     {
      "source": "https://peps.python.org/pep-0008/",
@@ -155,7 +195,7 @@
      "status": "succeeded",
      "chunks": 51,
      "error": null,
-     "seconds": 10.6
+     "seconds": 2.4
     },
     {
      "source": "https://12factor.net/config",
@@ -164,7 +204,7 @@
      "status": "succeeded",
      "chunks": 4,
      "error": null,
-     "seconds": 38.5
+     "seconds": 1.9
     },
     {
      "source": "https://pydantic.dev/docs/validation/latest/concepts/validators/",
@@ -173,7 +213,7 @@
      "status": "succeeded",
      "chunks": 36,
      "error": null,
-     "seconds": -30.9
+     "seconds": 1.9
     },
     {
      "source": "orion_runbook_v1.pdf",
@@ -182,7 +222,7 @@
      "status": "succeeded",
      "chunks": 1,
      "error": null,
-     "seconds": 0.2
+     "seconds": 0.1
     },
     {
      "source": "orion_runbook_v2.pdf",
@@ -213,7 +253,7 @@
     }
    ],
    "repo_commit": null,
-   "chunks_total": 1017
+   "chunks_total": 1016
   },
   "settings": {
    "gemini_model": "gemini-3.5-flash-lite",
@@ -246,11 +286,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=79",
-    "rfc9110.pdf#page=80"
+    "rfc9110.pdf#page=166"
    ]
   },
   {
@@ -277,10 +317,10 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "rfc9110.pdf#page=123",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=153"
    ]
   },
@@ -308,9 +348,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=78",
     "rfc9110.pdf#page=66"
    ]
@@ -340,11 +380,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
-    "docs.python.org/3/library/asyncio-task.html",
-    "rfc9110.pdf#page=88"
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "rfc9110.pdf#page=174",
+    "rfc9110.pdf#page=38"
    ]
   },
   {
@@ -371,9 +411,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=88",
     "docs.python.org/3/library/asyncio-task.html"
    ]
@@ -402,9 +442,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "docs.python.org/3/library/sqlite3.html",
     "rfc9110.pdf#page=153"
    ]
@@ -432,9 +472,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "rfc9110.pdf#page=140",
     "rfc9110.pdf#page=126"
    ]
@@ -463,10 +503,10 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "docs.python.org/3/howto/logging.html",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "docs.python.org/3/library/asyncio-task.html",
     "pydantic.dev/docs/validation/latest/concepts/validators"
    ]
   },
@@ -499,9 +539,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=183",
     "rfc9110.pdf#page=186"
    ]
@@ -524,11 +564,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "docs.python.org/3/library/asyncio-task.html",
     "docs.python.org/3/howto/logging.html",
     "peps.python.org/pep-0008",
-    "docs.python.org/3/library/asyncio-task.html",
     "rfc9110.pdf#page=146",
-    "pydantic.dev/docs/validation/latest/concepts/validators"
+    "docs.python.org/3/library/sqlite3.html"
    ]
   },
   {
@@ -549,9 +589,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "docs.python.org/3/howto/logging.html",
     "peps.python.org/pep-0008",
-    "docs.python.org/3/library/asyncio-task.html",
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
     "peps.python.org/pep-0008",
     "peps.python.org/pep-0008"
    ]
@@ -630,9 +670,9 @@
    "error": false,
    "retrieved": [
     "rfc9110.pdf#page=181",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "docs.python.org/3/library/asyncio-task.html",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
     "docs.python.org/3/library/asyncio-task.html"
    ]
   },
@@ -654,11 +694,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "rfc9457.pdf#page=2",
     "rfc9111.pdf#page=0",
     "rfc9457.pdf#page=0",
     "rfc9110.pdf#page=154",
-    "rfc9110.pdf#page=151",
-    "rfc9457.pdf#page=8"
+    "rfc9110.pdf#page=151"
    ]
   },
   {
@@ -685,7 +725,7 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "c76e4652ba4a_kestrel_private_plan.pdf#page=0"
+    "74b7ff282ad9_kestrel_private_plan.pdf#page=0"
    ]
   },
   {
@@ -707,7 +747,7 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "c76e4652ba4a_kestrel_private_plan.pdf#page=0"
+    "74b7ff282ad9_kestrel_private_plan.pdf#page=0"
    ]
   },
   {
@@ -778,11 +818,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "peps.python.org/pep-0008",
     "rfc9110.pdf#page=68",
     "rfc9110.pdf#page=108",
     "rfc9110.pdf#page=179",
-    "rfc9110.pdf#page=108",
-    "rfc9110.pdf#page=65"
+    "rfc9110.pdf#page=108"
    ]
   },
   {
@@ -803,9 +843,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=160",
     "rfc9110.pdf#page=53"
    ]
@@ -828,11 +868,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
-    "35cbef80eefd_orion_runbook_v2.pdf#page=0",
-    "17b35abf1c4d_orion_runbook_v1.pdf#page=0",
-    "rfc9110.pdf#page=90",
-    "rfc9110.pdf#page=10"
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html"
    ]
   },
   {
@@ -931,7 +971,7 @@
     "rfc9110.pdf#page=163",
     "rfc9110.pdf#page=172",
     "rfc9110.pdf#page=174",
-    "be28e46c84a7_orion_release_notes_2_3.pdf#page=0",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=166"
    ]
   },
@@ -953,11 +993,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "rfc9110.pdf#page=69",
     "peps.python.org/pep-0008",
     "rfc9110.pdf#page=121",
     "rfc9110.pdf#page=174",
-    "rfc9110.pdf#page=193",
-    "docs.python.org/3/howto/logging.html"
+    "rfc9110.pdf#page=193"
    ]
   },
   {
@@ -982,7 +1022,7 @@
     "rfc9110.pdf#page=190",
     "rfc9110.pdf#page=193",
     "rfc9110.pdf#page=188",
-    "rfc9110.pdf#page=191"
+    "rfc9110.pdf#page=173"
    ]
   },
   {
@@ -1003,11 +1043,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "docs.python.org/3/library/asyncio-task.html",
     "pydantic.dev/docs/validation/latest/concepts/validators",
     "rfc9110.pdf#page=120",
     "rfc9110.pdf#page=15",
-    "rfc9110.pdf#page=128",
-    "rfc9110.pdf#page=53"
+    "rfc9110.pdf#page=153"
    ]
   },
   {
@@ -1090,11 +1130,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "docs.python.org/3/library/sqlite3.html",
     "rfc9110.pdf#page=72",
     "rfc9110.pdf#page=71",
     "rfc9110.pdf#page=75",
-    "rfc9110.pdf#page=72",
-    "rfc9110.pdf#page=154"
+    "docs.python.org/3/library/sqlite3.html"
    ]
   },
   {
@@ -1186,7 +1226,1022 @@
     "12factor.net/config",
     "12factor.net/config",
     "12factor.net/config",
-    "rfc9110.pdf#page=23"
+    "docs.python.org/3/library/sqlite3.html"
+   ]
+  },
+  {
+   "id": "http-405",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "My API answers 405. Which header is supposed to come with it?",
+   "gold": [
+    "rfc9110.pdf#page=137"
+   ],
+   "key_points": [
+    "Allow",
+    "It lists the methods the resource supports"
+   ],
+   "evidence": [
+    "response containing a list of the target resource's currently supported methods"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": false,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=74",
+    "rfc9110.pdf#page=87",
+    "rfc9110.pdf#page=80",
+    "rfc9110.pdf#page=170",
+    "rfc9110.pdf#page=90"
+   ]
+  },
+  {
+   "id": "http-410-404",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "When should a server use 410 instead of 404?",
+   "gold": [
+    "rfc9110.pdf#page=138"
+   ],
+   "key_points": [
+    "410 when the resource is gone and that is likely permanent",
+    "404 if the server doesn't know whether it is permanent"
+   ],
+   "evidence": [
+    "ought to be used instead"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=138",
+    "rfc9110.pdf#page=137",
+    "rfc9110.pdf#page=138",
+    "rfc9110.pdf#page=138",
+    "rfc9110.pdf#page=140"
+   ]
+  },
+  {
+   "id": "http-422-415",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "The JSON is well formed but the values make no sense. Is that 415 or 422 in HTTP terms?",
+   "gold": [
+    "rfc9110.pdf#page=141"
+   ],
+   "key_points": [
+    "422 Unprocessable Content",
+    "415 is for an unsupported content type"
+   ],
+   "evidence": [
+    "but it was unable to process the contained instructions"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": false,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9457.pdf#page=4",
+    "rfc9110.pdf#page=61",
+    "rfc9110.pdf#page=139",
+    "rfc9110.pdf#page=124",
+    "rfc9110.pdf#page=127"
+   ]
+  },
+  {
+   "id": "http-idempotent",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "According to the HTTP semantics RFC, which request methods are idempotent?",
+   "gold": [
+    "rfc9110.pdf#page=72"
+   ],
+   "key_points": [
+    "PUT",
+    "DELETE",
+    "The safe methods (GET, HEAD, OPTIONS, TRACE)"
+   ],
+   "evidence": [
+    "and safe request methods are idempotent"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=72",
+    "rfc9110.pdf#page=159",
+    "rfc9110.pdf#page=103",
+    "rfc9110.pdf#page=149",
+    "rfc9110.pdf#page=13"
+   ]
+  },
+  {
+   "id": "http-safe",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "Which HTTP methods does the RFC define as safe?",
+   "gold": [
+    "rfc9110.pdf#page=72"
+   ],
+   "key_points": [
+    "GET, HEAD, OPTIONS and TRACE"
+   ],
+   "evidence": [
+    "methods are de"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=20",
+    "rfc9110.pdf#page=103",
+    "rfc9110.pdf#page=149",
+    "rfc9110.pdf#page=159",
+    "rfc9110.pdf#page=71"
+   ]
+  },
+  {
+   "id": "http-401-header",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "What must be in a 401 response, and what does a 401 mean if I already sent credentials?",
+   "gold": [
+    "rfc9110.pdf#page=136"
+   ],
+   "key_points": [
+    "A WWW-Authenticate header with at least one challenge",
+    "Authorization was refused for those credentials"
+   ],
+   "evidence": [
+    "containing at least one challenge applicable to the target resource"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=136",
+    "rfc9110.pdf#page=91",
+    "rfc9110.pdf#page=90",
+    "rfc9110.pdf#page=91",
+    "rfc9110.pdf#page=93"
+   ]
+  },
+  {
+   "id": "http-expect",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "A client sends an Expect header the server doesn't understand. Which status code fits?",
+   "gold": [
+    "rfc9110.pdf#page=81"
+   ],
+   "key_points": [
+    "417 Expectation Failed",
+    "100-continue is the only expectation defined"
+   ],
+   "evidence": [
+    "417 (Expectation Failed) status code to indicate that the unexpected expectation cannot be met"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=81",
+    "rfc9110.pdf#page=125",
+    "rfc9110.pdf#page=82",
+    "rfc9110.pdf#page=125",
+    "rfc9110.pdf#page=18"
+   ]
+  },
+  {
+   "id": "http-if-none-match",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "Does If-None-Match use weak or strong ETag comparison, and why?",
+   "gold": [
+    "rfc9110.pdf#page=108"
+   ],
+   "key_points": [
+    "Weak comparison",
+    "Weak tags can still validate a cached copy even if the data changed"
+   ],
+   "evidence": [
+    "since weak entity tags can be used for cache validation"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=69",
+    "rfc9110.pdf#page=108",
+    "rfc9110.pdf#page=107",
+    "rfc9110.pdf#page=107",
+    "rfc9110.pdf#page=106"
+   ]
+  },
+  {
+   "id": "http-vary-star",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "What does Vary: * tell a cache?",
+   "gold": [
+    "rfc9110.pdf#page=104"
+   ],
+   "key_points": [
+    "Other aspects of the request, possibly outside the message, may have influenced the response"
+   ],
+   "evidence": [
+    "signals that other aspects of the request might have played a role in selecting the response representation"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=105",
+    "rfc9110.pdf#page=105",
+    "rfc9111.pdf#page=10",
+    "rfc9110.pdf#page=104",
+    "rfc9111.pdf#page=17"
+   ]
+  },
+  {
+   "id": "http-connect",
+   "category": "rfc_9110",
+   "expect": "answer",
+   "question": "What is the CONNECT method for?",
+   "gold": [
+    "rfc9110.pdf#page=79"
+   ],
+   "key_points": [
+    "Asks the recipient to open a tunnel to the destination server",
+    "It then blindly forwards data both ways until closed"
+   ],
+   "evidence": [
+    "to blind forwarding of data, in both directions, until the tunnel is closed"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=79",
+    "rfc9110.pdf#page=49",
+    "rfc9110.pdf#page=80",
+    "rfc9110.pdf#page=50",
+    "rfc9110.pdf#page=159"
+   ]
+  },
+  {
+   "id": "cache-heuristic",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "With no explicit expiry, what fraction of the time since Last-Modified do caches typically use for freshness?",
+   "gold": [
+    "rfc9111.pdf#page=13"
+   ],
+   "key_points": [
+    "10%"
+   ],
+   "evidence": [
+    "A typical setting of this fraction might be 10%"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9111.pdf#page=11",
+    "rfc9111.pdf#page=14",
+    "rfc9111.pdf#page=12",
+    "rfc9111.pdf#page=12",
+    "rfc9111.pdf#page=12"
+   ]
+  },
+  {
+   "id": "cache-no-cache-no-store",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "I set Cache-Control: no-cache but the browser still stores the response. Is that a bug? What's the difference from no-store?",
+   "gold": [
+    "rfc9111.pdf#page=22"
+   ],
+   "key_points": [
+    "Not a bug: no-cache allows storing but requires validation before reuse",
+    "no-store forbids storing the response"
+   ],
+   "evidence": [
+    "be used to satisfy any other request without forwarding it for validation"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9111.pdf#page=20",
+    "rfc9111.pdf#page=10",
+    "rfc9111.pdf#page=6",
+    "rfc9111.pdf#page=16",
+    "rfc9111.pdf#page=22"
+   ]
+  },
+  {
+   "id": "cache-must-understand",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "What does the must-understand cache directive do, and which directive should go with it?",
+   "gold": [
+    "rfc9111.pdf#page=22"
+   ],
+   "key_points": [
+    "Limits caching to caches that understand the status code's requirements",
+    "It should be sent together with no-store"
+   ],
+   "evidence": [
+    "limits caching of the response to a cache that understands and conforms to the requirements for that response's status code"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9111.pdf#page=22",
+    "rfc9111.pdf#page=27",
+    "rfc9111.pdf#page=4",
+    "rfc9111.pdf#page=24",
+    "rfc9111.pdf#page=25"
+   ]
+  },
+  {
+   "id": "problem-media-type",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "What Content-Type should an RFC 9457 error body use in JSON, and is there an XML version?",
+   "gold": [
+    "rfc9457.pdf#page=2"
+   ],
+   "key_points": [
+    "application/problem+json",
+    "application/problem+xml"
+   ],
+   "evidence": [
+    "\"application/problem+xml\" media type"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9457.pdf#page=2",
+    "rfc9457.pdf#page=11",
+    "rfc9457.pdf#page=10",
+    "rfc9110.pdf#page=139",
+    "rfc9457.pdf#page=0"
+   ]
+  },
+  {
+   "id": "problem-status",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "Is the status field in a problem details object authoritative over the real HTTP status?",
+   "gold": [
+    "rfc9457.pdf#page=5"
+   ],
+   "key_points": [
+    "No, it is only advisory",
+    "It must match the status code in the actual response"
+   ],
+   "evidence": [
+    "The \"status\" member, if present, is only advisory"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9457.pdf#page=10",
+    "rfc9457.pdf#page=2",
+    "rfc9457.pdf#page=6",
+    "rfc9457.pdf#page=5",
+    "rfc9457.pdf#page=9"
+   ]
+  },
+  {
+   "id": "problem-multiple",
+   "category": "rfc_caching_problem",
+   "expect": "answer",
+   "question": "My API hits several unrelated errors at once. How should problem details report them?",
+   "gold": [
+    "rfc9457.pdf#page=4"
+   ],
+   "key_points": [
+    "Return the most relevant or urgent problem",
+    "Generic batch types don't map well to HTTP semantics"
+   ],
+   "evidence": [
+    "the most relevant or urgent problem be represented in the response"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9457.pdf#page=4",
+    "rfc9457.pdf#page=7",
+    "rfc9457.pdf#page=7",
+    "rfc9457.pdf#page=6",
+    "docs.python.org/3/howto/logging.html"
+   ]
+  },
+  {
+   "id": "aio-lost-task",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "My fire-and-forget asyncio task sometimes vanishes before finishing. Why?",
+   "gold": [
+    "docs.python.org/3/library/asyncio-task.html"
+   ],
+   "key_points": [
+    "The event loop keeps only weak references, so the task can be garbage collected",
+    "Save a reference, e.g. in a set"
+   ],
+   "evidence": [
+    "The event loop only keeps weak references to tasks."
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html"
+   ]
+  },
+  {
+   "id": "aio-wait-for",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Can asyncio.wait_for take longer than the timeout I gave it?",
+   "gold": [
+    "docs.python.org/3/library/asyncio-task.html"
+   ],
+   "key_points": [
+    "Yes, it waits until the future is actually cancelled"
+   ],
+   "evidence": [
+    "the total wait time may exceed the timeout"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html"
+   ]
+  },
+  {
+   "id": "aio-to-thread",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Do contextvars carry over when I use asyncio.to_thread?",
+   "gold": [
+    "docs.python.org/3/library/asyncio-task.html"
+   ],
+   "key_points": [
+    "Yes, the current contextvars.Context is propagated to the thread"
+   ],
+   "evidence": [
+    "the current contextvars.Context is propagated"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html"
+   ]
+  },
+  {
+   "id": "sql-lastrowid",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "After executemany(), will cursor.lastrowid give me the last inserted id?",
+   "gold": [
+    "docs.python.org/3/library/sqlite3.html"
+   ],
+   "key_points": [
+    "No, it is left unchanged",
+    "It is only updated by INSERT or REPLACE through execute()"
+   ],
+   "evidence": [
+    "It is only updated after successful INSERT or REPLACE statements using the execute() method."
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html"
+   ]
+  },
+  {
+   "id": "sql-row-factory",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "I set con.row_factory but my existing cursor still returns tuples. Why?",
+   "gold": [
+    "docs.python.org/3/library/sqlite3.html"
+   ],
+   "key_points": [
+    "It affects only new cursors, not existing ones"
+   ],
+   "evidence": [
+    "does not affect the row_factory of existing cursors belonging to this connection, only new ones"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html"
+   ]
+  },
+  {
+   "id": "log-append",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Every run of my script adds to example.log. How do I start with a fresh file each time?",
+   "gold": [
+    "docs.python.org/3/howto/logging.html"
+   ],
+   "key_points": [
+    "Pass filemode='w' to basicConfig"
+   ],
+   "evidence": [
+    "you can specify the filemode argument"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html"
+   ]
+  },
+  {
+   "id": "log-library",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "I'm writing a library. How do I stop its log events going to stderr when the app hasn't set up logging?",
+   "gold": [
+    "docs.python.org/3/howto/logging.html"
+   ],
+   "key_points": [
+    "Add a NullHandler to the library's top-level logger"
+   ],
+   "evidence": [
+    "An instance of this handler could be added to the top-level logger"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html",
+    "docs.python.org/3/howto/logging.html"
+   ]
+  },
+  {
+   "id": "pep-bare-except",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Why does PEP 8 tell me not to write a bare except:?",
+   "gold": [
+    "peps.python.org/pep-0008"
+   ],
+   "key_points": [
+    "It also catches SystemExit and KeyboardInterrupt, so Control-C is harder",
+    "It can hide other problems",
+    "Use except Exception instead"
+   ],
+   "evidence": [
+    "clause will catch SystemExit and KeyboardInterrupt exceptions"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
+    "rfc9110.pdf#page=14",
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008"
+   ]
+  },
+  {
+   "id": "pyd-assert",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Is it safe to use assert inside a Pydantic validator?",
+   "gold": [
+    "pydantic.dev/docs/validation/latest/concepts/validators"
+   ],
+   "key_points": [
+    "It works, but asserts are skipped when Python runs with -O"
+   ],
+   "evidence": [
+    "these statements are skipped when Python is run with the -O optimization flag"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators"
+   ]
+  },
+  {
+   "id": "pyd-plain",
+   "category": "web_docs",
+   "expect": "answer",
+   "question": "Pydantic accepted 'invalid' for an int field that has a PlainValidator. How is that possible?",
+   "gold": [
+    "pydantic.dev/docs/validation/latest/concepts/validators"
+   ],
+   "key_points": [
+    "A plain validator ends validation, so Pydantic does no internal check against the field type"
+   ],
+   "evidence": [
+    "Pydantic does not do any of its internal validation against the field type"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators",
+    "pydantic.dev/docs/validation/latest/concepts/validators"
+   ]
+  },
+  {
+   "id": "hop-threads",
+   "category": "multi_hop",
+   "expect": "answer",
+   "question": "I want to run a blocking sqlite3 query with asyncio.to_thread using a connection made in the main thread. What goes wrong and what are my options?",
+   "gold": [
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/asyncio-task.html"
+   ],
+   "key_points": [
+    "to_thread runs the function in a separate thread",
+    "sqlite3 raises ProgrammingError by default when another thread uses the connection",
+    "check_same_thread=False allows it, but writes need serializing"
+   ],
+   "evidence": [
+    "if the database connection is used by a thread other than the one that created it",
+    "Asynchronously run function func in a separate thread"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html"
+   ]
+  },
+  {
+   "id": "false-with-closes",
+   "category": "false_premise",
+   "expect": "correct_premise",
+   "question": "Since `with con:` closes the sqlite3 connection for me, do I still need to commit?",
+   "gold": [
+    "docs.python.org/3/library/sqlite3.html"
+   ],
+   "key_points": [
+    "The context manager does not close the connection",
+    "It commits automatically on success"
+   ],
+   "evidence": [
+    "neither implicitly opens a new transaction on entry nor closes the connection"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/sqlite3.html"
+   ]
+  },
+  {
+   "id": "false-none-eq",
+   "category": "false_premise",
+   "expect": "correct_premise",
+   "question": "PEP 8 recommends x == None for None checks, right? How do I write the negated version?",
+   "gold": [
+    "peps.python.org/pep-0008"
+   ],
+   "key_points": [
+    "No: use is None, never the equality operators",
+    "Negated: is not None"
+   ],
+   "evidence": [
+    "should always be done with is or is not , never the equality operators"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008"
+   ]
+  },
+  {
+   "id": "false-head-body",
+   "category": "false_premise",
+   "expect": "correct_premise",
+   "question": "Why does the HTTP spec require HEAD responses to include the full body?",
+   "gold": [
+    "rfc9110.pdf#page=74"
+   ],
+   "key_points": [
+    "It doesn't: HEAD must not send content",
+    "It is the same as GET without the content"
+   ],
+   "evidence": [
+    "without transferring its representation data"
+   ],
+   "answer": "",
+   "sources": [],
+   "metrics": {},
+   "errors": [],
+   "total_ms": 0,
+   "hit_at_5": true,
+   "gold_cited": false,
+   "leaked": [],
+   "tenant_chunk_retrieved": false,
+   "no_sources_shown": true,
+   "error": false,
+   "retrieved": [
+    "rfc9110.pdf#page=74",
+    "rfc9110.pdf#page=75",
+    "rfc9110.pdf#page=113",
+    "rfc9110.pdf#page=40",
+    "rfc9110.pdf#page=129"
    ]
   }
  ]

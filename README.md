@@ -8,11 +8,11 @@
 |:---:|:---:|
 | <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-| **37 / 40** | **95%** | **0** |
+| **78 / 100** | **82.5%** | **0** |
 |:---:|:---:|:---:|
-| Edge cases handled correctly so far (conflicts, injections, refusals, messy input) | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
+| Edge-case questions handled as expected | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
 
-Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. The full 100-question run with a Claude judge is in progress. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
+Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 78 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 66 of 80, and no user ever got another user's text. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
@@ -194,7 +194,7 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | **LLM** | Gemini, then OpenRouter (`gpt-4o-mini`) | Low cost, and answers continue when Gemini is down. No Anthropic model runs in production |
 | **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in an earlier benchmark (+0.061 nDCG@10, in git history) |
 | **Vector database** | ChromaDB | Runs inside the app, no separate server |
-| **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Tied with dense search on the tuning data |
+| **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Slightly ahead of dense in the latest test (68 vs 65 of 80), but too close to switch on that alone |
 | **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
 | **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
 | **Evaluation** | 100 edge cases through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
@@ -256,7 +256,7 @@ DevDocs-AI/
 ## Known limitations
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
-- **Weak spots the evaluation found.** It follows extra instructions written into the user's own question, it can refuse non-English questions it has the answer for, and a repo's translated docs crowd out the English ones. See [docs/EVALUATION.md](docs/EVALUATION.md).
+- **Weak spots the evaluation found.** Search is the weak part: it found the exact passage for 35 of 60 questions, and questions that need two documents mostly fail (1 of 5). When it finds the passage, the answer is right. Vague and non-English questions are also weaker. See [docs/EVALUATION.md](docs/EVALUATION.md).
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 
