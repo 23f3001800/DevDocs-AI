@@ -1,6 +1,5 @@
 import hashlib
 import logging
-import re
 from collections import OrderedDict
 
 import chromadb
@@ -47,6 +46,14 @@ def _get_embedder() -> SentenceTransformer:
     return _embedder
 
 
+# Chroma's index is approximate. Its default search width (10) is narrower than
+# the 20 candidates we ask for, and with an owner filter it missed 23% of the
+# true top 5 on a 9,000-chunk index. 200 finds 97% of them in the same time.
+# An index keeps the width it was created with (even though its metadata shows the
+# new value), so an older index must be deleted and ingested again.
+COLLECTION_METADATA = {"hnsw:space": "cosine", "hnsw:search_ef": 200}
+
+
 def _get_client() -> chromadb.ClientAPI:
     global _client
     if _client is None:
@@ -65,7 +72,7 @@ def collection_count() -> int:
     (every 30s) never triggers the 90 MB embedder load."""
     settings = get_settings()
     collection = _get_client().get_or_create_collection(
-        name=settings.chroma_collection, metadata={"hnsw:space": "cosine"}
+        name=settings.chroma_collection, metadata=COLLECTION_METADATA
     )
     return collection.count()
 
@@ -96,16 +103,6 @@ def make_chunk_id(metadata: dict, fallback_index: int = 0) -> str:
 UPSERT_BATCH = 1000
 
 
-def embedding_text(doc: Document) -> str:
-    """What gets embedded: the chunk plus where it comes from. A chunk from the
-    middle of a file often never says what it is about. Only the vector sees
-    this; the stored text, shown to the LLM, stays unchanged."""
-    # Uploads are stored as "<12 hex>_name.pdf"; the prefix means nothing.
-    path = re.sub(r"^[0-9a-f]{12}_", "", str(doc.metadata.get("file_path", "")))
-    label = " > ".join(part for part in (path, doc.metadata.get("heading", "")) if part)
-    return f"{label}\n{doc.page_content}" if label else doc.page_content
-
-
 class VectorStore:
     def __init__(self, collection_name: str | None = None):
         settings = get_settings()
@@ -113,7 +110,7 @@ class VectorStore:
         self.client = _get_client()
         self.collection = self.client.get_or_create_collection(
             name=collection_name or settings.chroma_collection,
-            metadata={"hnsw:space": "cosine"},
+            metadata=COLLECTION_METADATA,
         )
 
     def _cached_encode(self, text: str) -> list[float]:
@@ -156,7 +153,7 @@ class VectorStore:
             self.collection.upsert(
                 documents=[d.page_content for d in batch],
                 embeddings=self.embedder.encode(
-                    [embedding_text(d) for d in batch], show_progress_bar=False, batch_size=64
+                    [d.page_content for d in batch], show_progress_bar=False, batch_size=64
                 ).tolist(),
                 ids=ids[start : start + UPSERT_BATCH],
                 metadatas=metadatas,

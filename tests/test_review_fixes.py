@@ -192,3 +192,13 @@ def test_a_refusal_shows_no_sources(monkeypatch):
 def test_brackets_in_code_are_not_lost(monkeypatch):
     text, sources, _ = _stream_with(monkeypatch, "Use `a[[0]]` here.")
     assert text == "Use `a[[0]]` here." and sources == ["f1.md", "f2.md", "f3.md"]
+
+
+@pytest.mark.parametrize("ending", [".", "**", "`\n", " ).\n"])
+def test_source_line_is_hidden_even_with_punctuation_after_it(ending):
+    from app.chain import _TrailerFilter
+
+    trailer = _TrailerFilter()
+    shown = trailer.feed("Every two weeks ") + trailer.feed("[[SOURCES: 1, 2]]" + ending)
+    rest, numbers = trailer.finish()
+    assert shown + rest == "Every two weeks" and numbers == [1, 2]

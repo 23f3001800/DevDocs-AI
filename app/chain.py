@@ -91,7 +91,7 @@ Rules:
 
 # The trailer the model ends a grounded answer with (rule 8 above). The user
 # never sees it: it decides which sources are shown.
-_TRAILER = re.compile(r"\[\[\s*SOURCES\s*:\s*([^\]]*)\]\]\s*$", re.IGNORECASE)
+_TRAILER = re.compile(r"\[\[\s*SOURCES\s*:\s*([^\]]*)\]\][\s.)*_`]*$", re.IGNORECASE)
 
 
 class _TrailerFilter:

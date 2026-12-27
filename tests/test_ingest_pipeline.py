@@ -1,5 +1,5 @@
 """Fixes from the pipeline review: page encoding, repo limits, failed loads
-reported as failed, translations, outdated chunks, chunk context, symlinks."""
+reported as failed, translations, outdated chunks, symlinks."""
 
 import subprocess
 from types import SimpleNamespace
@@ -8,9 +8,8 @@ import pytest
 from langchain_core.documents import Document
 
 from app import loaders
-from app.chunker import chunk_documents
 from app.config import get_settings
-from app.vectorstore import VectorStore, embedding_text
+from app.vectorstore import VectorStore
 from scripts import ingest as ingest_module
 
 
@@ -156,15 +155,9 @@ def test_large_writes_are_split_into_batches(monkeypatch):
     assert vs.upsert(docs) == 5 and sizes == [2, 2, 1]
 
 
-def test_chunks_know_their_file_and_heading():
-    text = "# Guide { #guide }\n\n" + "intro " * 200 + "\n\n## Limits\n\n```\n# not a heading\n```\n" + "word " * 400
-    chunks = chunk_documents([Document(page_content=text, metadata={
-        "file_path": "0123456789ab_guide.md", "file_type": "md"})])
-    assert chunks[0].metadata["heading"] == "Guide"
-    assert chunks[-1].metadata["heading"] == "Limits"
-    # Only the vector sees the label, and the random upload prefix is dropped.
-    assert embedding_text(chunks[-1]).startswith("guide.md > Limits\n")
-    assert not chunks[-1].page_content.startswith("guide.md")
+def test_index_search_is_wider_than_the_candidates_we_ask_for():
+    width = VectorStore().collection.metadata["hnsw:search_ef"]
+    assert width >= 5 * get_settings().retrieval_initial_k
 
 
 def test_defaults_are_bounded():
