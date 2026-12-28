@@ -8,11 +8,11 @@
 |:---:|:---:|
 | <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-| **78 / 100** | **82.5%** | **0** |
+| **81 / 100** | **86.3%** | **0** |
 |:---:|:---:|:---:|
 | Edge-case questions handled as expected | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
 
-Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 78 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 66 of 80, and no user ever got another user's text. These scores are from before hybrid search was turned on, which raised 66 to 69. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
+Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 81 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 69 of 80, and no user ever got another user's text. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
@@ -256,7 +256,7 @@ DevDocs-AI/
 ## Known limitations
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
-- **Weak spots the evaluation found.** Search is the weak part: it found the exact passage for 35 of 60 questions, and questions that need two documents mostly fail (1 of 5). When it finds the passage, the answer is right. Vague and non-English questions are also weaker. See [docs/EVALUATION.md](docs/EVALUATION.md).
+- **Weak spots the evaluation found.** Search is the weak part: it found the exact passage for 40 of 60 questions, and questions that need two documents mostly fail (1 of 5). When it finds the passage and Gemini finishes, the answer is right. Gemini cut 4 of 100 answers short with a 503. Vague and non-English questions are also weaker. See [docs/EVALUATION.md](docs/EVALUATION.md).
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 

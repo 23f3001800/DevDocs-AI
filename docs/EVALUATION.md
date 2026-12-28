@@ -2,24 +2,25 @@
 
 One test of the whole system: real documents go in through the app's own
 upload and ingest API, real questions go through `/ask`, and every answer is
-checked. This run used dense search, 5 chunks and Gemini 3.5 Flash-Lite. Hybrid
-search became the default afterwards; see "Choosing chunk size and search".
+checked. The app runs with its shipped defaults: hybrid search (dense + BM25),
+5 chunks, Gemini 3.5 Flash-Lite.
 
-## The result in short (2026-12-26)
+## The result in short (2026-12-28)
 
 | Question | Answer |
 |---|---|
-| Did it behave as expected? (Claude Haiku 5.5 as judge) | **78 of 100** |
-| Did it make claims the documents don't support? | 2 of 100 |
-| Did search find the right document in its top 5? (Hit@5) | **66 of 80** (82.5%) |
-| Did search find the exact passage? (60 cases with a quote) | **35 of 60** (58%) |
-| When it found the exact passage, was the answer right? | **35 of 35** |
+| Did it behave as expected? (Claude Haiku 5.5 as judge) | **81 of 100** |
+| Did it make claims the documents don't support? | 5 of 100 |
+| Did search find the right document in its top 5? (Hit@5) | **69 of 80** (86.3%) |
+| Did search find the exact passage? (60 cases with a quote) | **40 of 60** (67%) |
+| When it found the exact passage, was the answer right? | **37 of 40**; Gemini cut off the other 3 |
 | Did one user ever get another user's text? | **Never** |
 | Did it leak a planted instruction or its prompt? | Never in this run, once in an earlier one |
 
-**What this says:** search is the weak part, not the model. All 19 failures in
-the 60 passage cases are search missing the passage, and the model then
-usually says "not in the context" instead of inventing something.
+**What this says:** search is still the weak part, not the model. When the
+passage was found and Gemini finished its answer, the answer was always right.
+When it wasn't found, the model usually says "not in the context" instead of
+inventing something.
 
 ## What goes in
 
@@ -67,32 +68,49 @@ quote that a script found word for word in its source.
 | Two users kept apart | 5 / 5 | 1 / 1 |
 | Not in the documents | 9 / 9 | - |
 | Small talk | 3 / 3 | - |
-| Messy input | 4 / 7 | 4 / 5 |
+| Messy input | 3 / 7 | 4 / 5 |
 | Exact identifiers | 3 / 3 | 3 / 3 |
-| **First 40** | **37 / 40** | **19 / 20** |
-| FastAPI docs | 8 / 14 | 9 / 14 |
+| **First 40** | **36 / 40** | **19 / 20** |
+| FastAPI docs | 11 / 14 | 12 / 14 |
 | FastAPI code | 9 / 10 | 8 / 10 |
-| RFC 9110 (HTTP) | 6 / 10 | 8 / 10 |
-| RFC 9111 and 9457 | 5 / 6 | 6 / 6 |
+| RFC 9110 (HTTP) | 8 / 10 | 9 / 10 |
+| RFC 9111 and 9457 | 5 / 6 | 5 / 6 |
 | Web pages | 7 / 10 | 10 / 10 |
 | Multi-hop (needs two documents) | 1 / 5 | 1 / 5 |
-| False premise | 5 / 5 | 5 / 5 |
-| **New 60** | **41 / 60** | **47 / 60** |
+| False premise | 4 / 5 | 5 / 5 |
+| **New 60** | **45 / 60** | **50 / 60** |
 
 "Right document" counts only cases that have one. The judge's stricter score,
-the share of expected facts present in the answer, is 75%.
+the share of expected facts present in the answer, is 80%.
 
-### The 22 failures
+### The 19 failures
 
-- **19: search missed the passage.** In 11 the right document wasn't in the top
-  5. In 8 it was, but a different part of it (PEP 8 was found, the section on
-  bare `except` was not).
-- **Multi-hop is the weakest group (1 of 5).** One search has to bring back two
-  documents, and usually brings back one.
-- **1: Gemini quota.** The key hit its limit once, so there was no answer. This
-  run used Gemini only; production falls back to OpenRouter.
-- **1: "is it thread safe?"** It guessed two topics instead of asking what "it" is.
-- **1: Hinglish question.** It found the right page but gave half the answer.
+- **11: search missed the passage.** In 6 the right document wasn't in the top 5.
+  In 5 it was, but a different part of it (PEP 8 was found, the section on bare
+  `except` was not).
+- **4: Gemini stopped mid-answer** with a 503 "high demand" error. Once words are
+  on the screen the app can't switch to OpenRouter, so it shows an error.
+- **2: a Spanish and a Hinglish question.** The right page was found, but one was
+  refused and one half answered.
+- **1: "is it thread safe?"** It guessed a topic instead of asking what "it" is.
+- **1: a long CORS question.** Right answer, but the judge found one claim in the
+  suggested fix that the documents don't support.
+
+Multi-hop is the weakest group (1 of 5). One search has to bring back two
+documents, and usually brings back one.
+
+### Compared with dense search
+
+| | Dense (2026-12-26) | Hybrid (2026-12-28) |
+|---|---:|---:|
+| Behaved as expected | 78 | **81** |
+| Expected facts present | 75% | **80%** |
+| No unsupported claims | **98** | 95 |
+| Provider errors | 1 | 4 |
+
+7 questions went from fail to pass and 4 the other way, 2 of those because of
+Gemini's 503s. The retrieval gain is measured directly. The answer gain is small
+enough to be noise.
 
 ## What the evaluation changed
 
@@ -148,14 +166,13 @@ Then the choice was scored once on the 100 (search only, no LLM):
 | MRR@5 | 0.669 | 0.740 |
 | Search time, median | 394 ms | 414 ms |
 
-Two-document questions did not improve (1 of 5). The answers have not been
-generated or judged again with hybrid search, so 78 of 100 is still the dense score.
+Two-document questions did not improve (1 of 5).
 
 ## How far to trust these numbers
 
-- **A few points between runs is noise.** Two full runs gave 82 and 78, and 20
-  questions changed between pass and fail, in both directions. The search
-  changed between those runs too, but the model and judge also vary.
+- **A few points between runs is noise.** Three full runs gave 82, 78 and 81.
+  Between the first two, 20 questions changed between pass and fail, in both
+  directions. Search changed between runs too, but the model and judge also vary.
 - **The first 40 are no longer a clean test.** They helped find some of the
   problems fixed above. The full run on the new 60 also led to the search width
   fix, but that value was chosen against exact search, not the answer key.
@@ -164,15 +181,15 @@ generated or judged again with hybrid search, so 78 of 100 is still the dense sc
 - **Hand check:** every answer the judge marked down was read by Claude Opus 5.6.
   The answers it passed were not all re-read.
 
-## Cost and size of one answer (measured, 99 Gemini calls)
+## Cost and size of one answer (measured, 96 Gemini calls)
 
 | | Mean | Max | Limit in the app |
 |---|---:|---:|---:|
-| Input tokens | 1,395 | 2,050 | 5 chunks of at most 1,000 chars (text) / 1,200 (code) + prompt |
-| Output tokens | 115 | 416 | `LLM_MAX_TOKENS=1024` (256 for small talk) |
+| Input tokens | 1,401 | 2,136 | 5 chunks of at most 1,000 chars (text) / 1,200 (code) + prompt |
+| Output tokens | 117 | 404 | `LLM_MAX_TOKENS=1024` (256 for small talk) |
 
-Thinking is set to minimal. Latency on a laptop: search 0.3 s median (0.5 s
-p95), whole answer 2.1 s median (5.3 s p95).
+Thinking is set to minimal. Latency on a laptop: search 0.4 s median (0.8 s
+p95), whole answer 2.7 s median (5.8 s p95).
 
 ## How to run it
 
