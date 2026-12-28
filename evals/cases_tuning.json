@@ -1,0 +1,302 @@
+[
+ {
+  "id": "dev-uv-venv",
+  "question": "Do I have to create and activate a virtualenv myself if I use uv for my FastAPI project?",
+  "gold": [
+   "docs/en/docs/virtual-environments.md"
+  ],
+  "evidence": [
+   "You don't need to create or activate one yourself."
+  ]
+ },
+ {
+  "id": "dev-exclude-schema",
+  "question": "If I hide fields with response_model_exclude, do they disappear from the API docs too?",
+  "gold": [
+   "docs/en/docs/tutorial/response-model.md"
+  ],
+  "evidence": [
+   "will still be the one for the complete model"
+  ]
+ },
+ {
+  "id": "dev-otel-spans",
+  "question": "Can FastAPI's telemetry skip health check requests?",
+  "gold": [
+   "docs/en/docs/advanced/opentelemetry.md"
+  ],
+  "evidence": [
+   "Skip requests when a function receiving the ASGI scope returns `True`"
+  ]
+ },
+ {
+  "id": "dev-otel-ws",
+  "question": "Does the built-in OpenTelemetry support cover WebSocket connections?",
+  "gold": [
+   "docs/en/docs/advanced/opentelemetry.md"
+  ],
+  "evidence": [
+   "WebSocket connections also provide traces and logs."
+  ]
+ },
+ {
+  "id": "dev-class-dep",
+  "question": "What does FastAPI do when I pass a class to Depends?",
+  "gold": [
+   "docs/en/docs/tutorial/dependencies/classes-as-dependencies.md"
+  ],
+  "evidence": [
+   "This creates an \"instance\" of that class"
+  ]
+ },
+ {
+  "id": "dev-test-httpclient",
+  "question": "How can I test routes that call GitHub without touching the network?",
+  "gold": [
+   "docs/en/docs/advanced/testing-lifespan.md"
+  ],
+  "evidence": [
+   "Give the app's HTTP client a `MockTransport`"
+  ]
+ },
+ {
+  "id": "dev-403-401",
+  "question": "My clients expect 403 for missing credentials but newer FastAPI sends 401. Can I get the old behaviour back?",
+  "gold": [
+   "docs/en/docs/how-to/authentication-error-status-code.md"
+  ],
+  "evidence": [
+   "you can revert to it by overriding the method `make_not_authenticate"
+  ]
+ },
+ {
+  "id": "dev-www-redirect",
+  "question": "What does the www_redirect option of the trusted host middleware do?",
+  "gold": [
+   "docs/en/docs/advanced/middleware.md"
+  ],
+  "evidence": [
+   "requests to non-www versions of the allowed hosts will be redirected to their www counterparts"
+  ]
+ },
+ {
+  "id": "dev-bad-host",
+  "question": "What status does a client get when its Host header isn't on my allowed list?",
+  "gold": [
+   "docs/en/docs/advanced/middleware.md"
+  ],
+  "evidence": [
+   "If an incoming request does not validate correctly then a `400` response will be sent."
+  ]
+ },
+ {
+  "id": "dev-gzip",
+  "question": "When does GZipMiddleware compress a response?",
+  "gold": [
+   "docs/en/docs/advanced/middleware.md"
+  ],
+  "evidence": [
+   "Handles GZip responses for any request that includes `\"gzip\"` in the `Accept-Encoding` header."
+  ]
+ },
+ {
+  "id": "dev-ws-params",
+  "question": "Which FastAPI parameter helpers can I use inside a WebSocket endpoint?",
+  "gold": [
+   "docs/en/docs/advanced/websockets.md"
+  ],
+  "evidence": [
+   "They work the same way as for other FastAPI endpoints"
+  ]
+ },
+ {
+  "id": "dev-uvicorn",
+  "question": "Why can't I just use Uvicorn on its own instead of a web framework?",
+  "gold": [
+   "docs/en/docs/alternatives.md"
+  ],
+  "evidence": [
+   "it doesn't provide tools for routing by paths"
+  ]
+ },
+ {
+  "id": "dev-strict-ct",
+  "question": "How could a random website make my local AI agent API do things?",
+  "gold": [
+   "docs/en/docs/advanced/strict-content-type.md"
+  ],
+  "evidence": [
+   "The local API accepts requests without credentials because it trusts access from the local network."
+  ]
+ },
+ {
+  "id": "dev-oidc-error",
+  "question": "Which class builds the not-authenticated error for OpenID Connect in FastAPI?",
+  "gold": [
+   "fastapi/security/open_id_connect_url.py"
+  ],
+  "evidence": [
+   "def make_not_authenticated_error(self) -> HTTPException:"
+  ]
+ },
+ {
+  "id": "dev-empty-form",
+  "question": "How does FastAPI's dependency code treat an empty string sent in a form field?",
+  "gold": [
+   "fastapi/dependencies/utils.py"
+  ],
+  "evidence": [
+   "(isinstance(value, str) and value == \"\")"
+  ]
+ },
+ {
+  "id": "dev-jsonl",
+  "question": "Under which content type does the OpenAPI generator put the itemSchema for streamed JSON lines?",
+  "gold": [
+   "fastapi/openapi/utils.py"
+  ],
+  "evidence": [
+   "[\"application/jsonl\"] = jsonl_content"
+  ]
+ },
+ {
+  "id": "dev-ip-identity",
+  "question": "How is a server's identity checked when the https URL has an IP address instead of a name?",
+  "gold": [
+   "rfc9110.pdf#page=29"
+  ],
+  "evidence": [
+   "has a reference identity of type IP-ID"
+  ]
+ },
+ {
+  "id": "dev-multipart-range",
+  "question": "If I ask for several byte ranges, can I rely on getting them back in the order I asked?",
+  "gold": [
+   "rfc9110.pdf#page=130"
+  ],
+  "evidence": [
+   "a client cannot rely on receiving the same ranges that it requested"
+  ]
+ },
+ {
+  "id": "dev-dns-http",
+  "question": "How can attacks on DNS affect who is trusted for an http URL?",
+  "gold": [
+   "rfc9110.pdf#page=151"
+  ],
+  "evidence": [
+   "DNS Security Extensions (DNSSEC, ) are one way to improve authenticity"
+  ]
+ },
+ {
+  "id": "dev-content-range-416",
+  "question": "Why would a 416 response include a Content-Range header?",
+  "gold": [
+   "rfc9110.pdf#page=120"
+  ],
+  "evidence": [
+   "to provide information about the selected representation"
+  ]
+ },
+ {
+  "id": "dev-cc-connection",
+  "question": "Can Cache-Control be listed as a connection option?",
+  "gold": [
+   "rfc9110.pdf#page=50"
+  ],
+  "evidence": [
+   "Cache-Control is never appropriate as a connection option"
+  ]
+ },
+ {
+  "id": "dev-tg-body",
+  "question": "What happens to the other tasks if the code inside an asyncio.TaskGroup block itself raises?",
+  "gold": [
+   "docs.python.org/3/library/asyncio-task.html"
+  ],
+  "evidence": [
+   "this is treated the same as if one of the tasks failed"
+  ]
+ },
+ {
+  "id": "dev-fk-error",
+  "question": "Which sqlite3 exception do I catch when a foreign key check fails?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "evidence": [
+   "Exception raised when the relational integrity of the database is affected"
+  ]
+ },
+ {
+  "id": "dev-serialize",
+  "question": "Can I turn a whole SQLite database into bytes from Python?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "evidence": [
+   "Serialize a database into a bytes object."
+  ]
+ },
+ {
+  "id": "dev-authorizer",
+  "question": "What can a sqlite3 authorizer callback return to make a column look like NULL?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "evidence": [
+   "The column should be treated as a NULL value"
+  ]
+ },
+ {
+  "id": "dev-qmark",
+  "question": "What placeholder style does sqlite3's paramstyle constant report?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "evidence": [
+   "Hard-coded to \"qmark\""
+  ]
+ },
+ {
+  "id": "dev-two-setlevel",
+  "question": "Why do both loggers and handlers have a setLevel method?",
+  "gold": [
+   "docs.python.org/3/howto/logging.html"
+  ],
+  "evidence": [
+   "The level set in the logger determines which severity of messages it will pass to its handlers."
+  ]
+ },
+ {
+  "id": "dev-getlogger-same",
+  "question": "If two modules call getLogger with the same name, do they get separate loggers?",
+  "gold": [
+   "docs.python.org/3/howto/logging.html"
+  ],
+  "evidence": [
+   "will return a reference to the same logger object"
+  ]
+ },
+ {
+  "id": "dev-pep-consistency",
+  "question": "Should I follow PEP 8 or my project's existing style when they clash?",
+  "gold": [
+   "peps.python.org/pep-0008"
+  ],
+  "evidence": [
+   "Consistency within a project is more important."
+  ]
+ },
+ {
+  "id": "dev-pyd-mode",
+  "question": "Inside a Pydantic validator, how can I tell whether the input came from JSON or Python?",
+  "gold": [
+   "pydantic.dev/docs/validation/latest/concepts/validators"
+  ],
+  "evidence": [
+   "the current validation mode"
+  ]
+ }
+]

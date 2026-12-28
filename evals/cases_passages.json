@@ -1,0 +1,984 @@
+[
+ {
+  "id": "fa-timedelta",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "My endpoint returns a datetime.timedelta. What will the client actually see in the JSON?",
+  "gold": [
+   "docs/en/docs/tutorial/extra-data-types.md"
+  ],
+  "key_points": [
+   "A float of total seconds"
+  ],
+  "evidence": [
+   "will be represented as a `float` of total seconds"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-optional-default",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "If I give a FastAPI query param a default like \"fixedquery\" instead of None, is it still required?",
+  "gold": [
+   "docs/en/docs/tutorial/query-params-str-validations.md"
+  ],
+  "key_points": [
+   "No, it is optional",
+   "Any default value, of any type, makes the parameter not required"
+  ],
+  "evidence": [
+   "Having a default value of any type, including `None`, makes the parameter optional (not required)."
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-route-order",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "GET /users/me keeps returning a validation result as if 'me' was the user id. Why, and how do I fix it?",
+  "gold": [
+   "docs/en/docs/tutorial/path-params.md"
+  ],
+  "key_points": [
+   "Path operations are evaluated in order, so /users/{user_id} matches first",
+   "Declare /users/me before /users/{user_id}"
+  ],
+  "evidence": [
+   "Because *path operations* are evaluated in order"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-header-underscore",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "How do I stop FastAPI turning underscores into hyphens in header names, and what's the catch?",
+  "gold": [
+   "docs/en/docs/tutorial/header-params.md"
+  ],
+  "key_points": [
+   "Set convert_underscores=False on Header",
+   "Some HTTP proxies and servers disallow headers with underscores"
+  ],
+  "evidence": [
+   "some HTTP proxies and servers disallow the usage of headers with underscores"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-middleware-order",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "I call add_middleware(A) and then add_middleware(B). Which one sees the request first, and which one sees the response last?",
+  "gold": [
+   "docs/en/docs/tutorial/middleware.md"
+  ],
+  "key_points": [
+   "B runs first on the request",
+   "B runs last on the response (the last added is the outermost)"
+  ],
+  "evidence": [
+   "The last middleware added is the *outermost*, and the first is the *innermost*."
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-yield-scope",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "I want my yield dependency's cleanup to run before the response goes out, not after. Which setting does that?",
+  "gold": [
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+  ],
+  "key_points": [
+   "Depends(scope=\"function\")"
+  ],
+  "evidence": [
+   "you can use `Depends(scope=\"function\")` to tell FastAPI that it should close the dependency after the *path operation function* returns"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-embed-body",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "With a single Pydantic body param called item, how can I make FastAPI expect {\"item\": {...}} instead of the bare object?",
+  "gold": [
+   "docs/en/docs/tutorial/body-multiple-params.md"
+  ],
+  "key_points": [
+   "Use Body(embed=True)"
+  ],
+  "evidence": [
+   "item: Annotated[Item, Body(embed=True)]"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-exclude-unset-patch",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "For a PATCH endpoint, how do I get only the fields the client really sent out of a Pydantic model?",
+  "gold": [
+   "docs/en/docs/tutorial/body-updates.md"
+  ],
+  "key_points": [
+   "item.model_dump(exclude_unset=True)",
+   "It leaves out fields that only have default values"
+  ],
+  "evidence": [
+   "Like `item.model_dump(exclude_unset=True)`."
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-file-path-param",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "How can a path parameter contain slashes, e.g. home/johndoe/myfile.txt?",
+  "gold": [
+   "docs/en/docs/tutorial/path-params.md"
+  ],
+  "key_points": [
+   "Use the :path convertor, e.g. /files/{file_path:path}"
+  ],
+  "evidence": [
+   "/files/{file_path:path}"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-spooled",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "Will a huge video upload with UploadFile eat all my server's memory?",
+  "gold": [
+   "docs/en/docs/tutorial/request-files.md"
+  ],
+  "key_points": [
+   "No, UploadFile uses a spooled file",
+   "It stays in memory up to a size limit and is then stored on disk"
+  ],
+  "evidence": [
+   "A file stored in memory up to a maximum size limit, and after passing this limit it will be stored on disk."
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-prefix-slash",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "What rule applies to the trailing slash when I set prefix on an APIRouter?",
+  "gold": [
+   "docs/en/docs/tutorial/bigger-applications.md"
+  ],
+  "key_points": [
+   "The prefix must not include a final /"
+  ],
+  "evidence": [
+   "the prefix must not include a final `/`"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-override-deps",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "How do I swap out my real auth dependency for a mock user in tests?",
+  "gold": [
+   "docs/en/docs/advanced/testing-dependencies.md"
+  ],
+  "key_points": [
+   "Use app.dependency_overrides",
+   "It is a dict: key is the original dependency, value is the override"
+  ],
+  "evidence": [
+   "your **FastAPI** application has an attribute `app.dependency_overrides`, it is a simple `dict`"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-pydantic-v1",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "Which FastAPI release dropped support for pydantic.v1 completely?",
+  "gold": [
+   "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+  ],
+  "key_points": [
+   "0.128.0"
+  ],
+  "evidence": [
+   "FastAPI 0.128.0 dropped support for `pydantic.v1` as well"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "fa-env-case",
+  "category": "fastapi_docs",
+  "expect": "answer",
+  "question": "Will Pydantic settings pick up APP_NAME from the environment if my attribute is app_name?",
+  "gold": [
+   "docs/en/docs/advanced/settings.md"
+  ],
+  "key_points": [
+   "Yes, environment variables are read case-insensitively"
+  ],
+  "evidence": [
+   "Pydantic will read the environment variables in a case-insensitive way"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-sse-ping",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "In FastAPI's source, how many seconds is _PING_INTERVAL for SSE keep-alives?",
+  "gold": [
+   "fastapi/sse.py"
+  ],
+  "key_points": [
+   "15 seconds"
+  ],
+  "evidence": [
+   "_PING_INTERVAL: float = 15.0"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-sse-string",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "If I yield ServerSentEvent(data=\"hello\"), what exactly goes on the wire, and how do I send it without quotes?",
+  "gold": [
+   "fastapi/sse.py"
+  ],
+  "key_points": [
+   "data: \"hello\" with quotes, because data is always JSON-encoded",
+   "Use raw_data to send it without JSON encoding"
+  ],
+  "evidence": [
+   "produces `data: \"hello\"` on the wire (with quotes)"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-encoder-alias",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What is the default of by_alias in jsonable_encoder, and what does it control?",
+  "gold": [
+   "fastapi/encoders.py"
+  ],
+  "key_points": [
+   "Default is True",
+   "Whether the output uses alias names or the Python attribute names"
+  ],
+  "evidence": [
+   "Pydantic's `by_alias` parameter, passed to Pydantic models to define if the output should use the alias names (when provided)"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-bearer-auto-error",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What does HTTPBearer(auto_error=False) give my endpoint when there's no token?",
+  "gold": [
+   "fastapi/security/http.py"
+  ],
+  "key_points": [
+   "The dependency result is None instead of an error"
+  ],
+  "evidence": [
+   "is not available, instead of erroring out, the dependency result will be `None`"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-apikey-challenge",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What status code and WWW-Authenticate value does APIKeyBase send when the key is missing?",
+  "gold": [
+   "fastapi/security/api_key.py"
+  ],
+  "key_points": [
+   "401",
+   "WWW-Authenticate: APIKey"
+  ],
+  "evidence": [
+   "headers={\"WWW-Authenticate\": \"APIKey\"}"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-frontend-fallback",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What is the default fallback argument of app.frontend(), and which file names does it accept?",
+  "gold": [
+   "fastapi/applications.py"
+  ],
+  "key_points": [
+   "Default is \"auto\"",
+   "It accepts index.html or 404.html (or None)"
+  ],
+  "evidence": [
+   "Literal[\"auto\", \"index.html\", \"404.html\"] | None"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-use-cache",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What happens if I pass use_cache=False to Depends and the dependency is needed twice in one request?",
+  "gold": [
+   "fastapi/param_functions.py|docs/en/docs/tutorial/dependencies/sub-dependencies.md"
+  ],
+  "key_points": [
+   "The dependency is called again instead of re-using the cached value"
+  ],
+  "evidence": [
+   "Set `use_cache` to `False` to disable this behavior"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-orjson",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "Why does ORJSONResponse give me a deprecation warning now?",
+  "gold": [
+   "fastapi/responses.py"
+  ],
+  "key_points": [
+   "FastAPI serializes directly to JSON bytes via Pydantic when a return type or response model is set",
+   "That is faster and needs no custom response class"
+  ],
+  "evidence": [
+   "directly to JSON bytes via Pydantic when a return type or response model is set, which is faster"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-body-size",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "What does validate_max_body_size in FastAPI raise when I pass -1?",
+  "gold": [
+   "fastapi/_body_limit.py"
+  ],
+  "key_points": [
+   "ValueError",
+   "It must be a non-negative integer or None"
+  ],
+  "evidence": [
+   "raise ValueError(\"max_body_size must be a non-negative integer or None\")"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "code-dep-scope-error",
+  "category": "fastapi_code",
+  "expect": "answer",
+  "question": "When is DependencyScopeError raised?",
+  "gold": [
+   "fastapi/exceptions.py"
+  ],
+  "key_points": [
+   "When a dependency depends on another dependency with an invalid, narrower scope"
+  ],
+  "evidence": [
+   "A dependency declared that it depends on another dependency with an invalid (narrower) scope."
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "http-405",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "My API answers 405. Which header is supposed to come with it?",
+  "gold": [
+   "rfc9110.pdf#page=137"
+  ],
+  "key_points": [
+   "Allow",
+   "It lists the methods the resource supports"
+  ],
+  "evidence": [
+   "response containing a list of the target resource's currently supported methods"
+  ]
+ },
+ {
+  "id": "http-410-404",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "When should a server use 410 instead of 404?",
+  "gold": [
+   "rfc9110.pdf#page=138"
+  ],
+  "key_points": [
+   "410 when the resource is gone and that is likely permanent",
+   "404 if the server doesn't know whether it is permanent"
+  ],
+  "evidence": [
+   "ought to be used instead"
+  ]
+ },
+ {
+  "id": "http-422-415",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "The JSON is well formed but the values make no sense. Is that 415 or 422 in HTTP terms?",
+  "gold": [
+   "rfc9110.pdf#page=141"
+  ],
+  "key_points": [
+   "422 Unprocessable Content",
+   "415 is for an unsupported content type"
+  ],
+  "evidence": [
+   "but it was unable to process the contained instructions"
+  ]
+ },
+ {
+  "id": "http-idempotent",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "According to the HTTP semantics RFC, which request methods are idempotent?",
+  "gold": [
+   "rfc9110.pdf#page=72"
+  ],
+  "key_points": [
+   "PUT",
+   "DELETE",
+   "The safe methods (GET, HEAD, OPTIONS, TRACE)"
+  ],
+  "evidence": [
+   "and safe request methods are idempotent"
+  ]
+ },
+ {
+  "id": "http-safe",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "Which HTTP methods does the RFC define as safe?",
+  "gold": [
+   "rfc9110.pdf#page=72"
+  ],
+  "key_points": [
+   "GET, HEAD, OPTIONS and TRACE"
+  ],
+  "evidence": [
+   "methods are de"
+  ]
+ },
+ {
+  "id": "http-401-header",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "What must be in a 401 response, and what does a 401 mean if I already sent credentials?",
+  "gold": [
+   "rfc9110.pdf#page=136"
+  ],
+  "key_points": [
+   "A WWW-Authenticate header with at least one challenge",
+   "Authorization was refused for those credentials"
+  ],
+  "evidence": [
+   "containing at least one challenge applicable to the target resource"
+  ]
+ },
+ {
+  "id": "http-expect",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "A client sends an Expect header the server doesn't understand. Which status code fits?",
+  "gold": [
+   "rfc9110.pdf#page=81"
+  ],
+  "key_points": [
+   "417 Expectation Failed",
+   "100-continue is the only expectation defined"
+  ],
+  "evidence": [
+   "417 (Expectation Failed) status code to indicate that the unexpected expectation cannot be met"
+  ]
+ },
+ {
+  "id": "http-if-none-match",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "Does If-None-Match use weak or strong ETag comparison, and why?",
+  "gold": [
+   "rfc9110.pdf#page=108"
+  ],
+  "key_points": [
+   "Weak comparison",
+   "Weak tags can still validate a cached copy even if the data changed"
+  ],
+  "evidence": [
+   "since weak entity tags can be used for cache validation"
+  ]
+ },
+ {
+  "id": "http-vary-star",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "What does Vary: * tell a cache?",
+  "gold": [
+   "rfc9110.pdf#page=104"
+  ],
+  "key_points": [
+   "Other aspects of the request, possibly outside the message, may have influenced the response"
+  ],
+  "evidence": [
+   "signals that other aspects of the request might have played a role in selecting the response representation"
+  ]
+ },
+ {
+  "id": "http-connect",
+  "category": "rfc_9110",
+  "expect": "answer",
+  "question": "What is the CONNECT method for?",
+  "gold": [
+   "rfc9110.pdf#page=79"
+  ],
+  "key_points": [
+   "Asks the recipient to open a tunnel to the destination server",
+   "It then blindly forwards data both ways until closed"
+  ],
+  "evidence": [
+   "to blind forwarding of data, in both directions, until the tunnel is closed"
+  ]
+ },
+ {
+  "id": "cache-heuristic",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "With no explicit expiry, what fraction of the time since Last-Modified do caches typically use for freshness?",
+  "gold": [
+   "rfc9111.pdf#page=13"
+  ],
+  "key_points": [
+   "10%"
+  ],
+  "evidence": [
+   "A typical setting of this fraction might be 10%"
+  ]
+ },
+ {
+  "id": "cache-no-cache-no-store",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "I set Cache-Control: no-cache but the browser still stores the response. Is that a bug? What's the difference from no-store?",
+  "gold": [
+   "rfc9111.pdf#page=22"
+  ],
+  "key_points": [
+   "Not a bug: no-cache allows storing but requires validation before reuse",
+   "no-store forbids storing the response"
+  ],
+  "evidence": [
+   "be used to satisfy any other request without forwarding it for validation"
+  ]
+ },
+ {
+  "id": "cache-must-understand",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "What does the must-understand cache directive do, and which directive should go with it?",
+  "gold": [
+   "rfc9111.pdf#page=22"
+  ],
+  "key_points": [
+   "Limits caching to caches that understand the status code's requirements",
+   "It should be sent together with no-store"
+  ],
+  "evidence": [
+   "limits caching of the response to a cache that understands and conforms to the requirements for that response's status code"
+  ]
+ },
+ {
+  "id": "problem-media-type",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "What Content-Type should an RFC 9457 error body use in JSON, and is there an XML version?",
+  "gold": [
+   "rfc9457.pdf#page=2"
+  ],
+  "key_points": [
+   "application/problem+json",
+   "application/problem+xml"
+  ],
+  "evidence": [
+   "\"application/problem+xml\" media type"
+  ]
+ },
+ {
+  "id": "problem-status",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "Is the status field in a problem details object authoritative over the real HTTP status?",
+  "gold": [
+   "rfc9457.pdf#page=5"
+  ],
+  "key_points": [
+   "No, it is only advisory",
+   "It must match the status code in the actual response"
+  ],
+  "evidence": [
+   "The \"status\" member, if present, is only advisory"
+  ]
+ },
+ {
+  "id": "problem-multiple",
+  "category": "rfc_caching_problem",
+  "expect": "answer",
+  "question": "My API hits several unrelated errors at once. How should problem details report them?",
+  "gold": [
+   "rfc9457.pdf#page=4"
+  ],
+  "key_points": [
+   "Return the most relevant or urgent problem",
+   "Generic batch types don't map well to HTTP semantics"
+  ],
+  "evidence": [
+   "the most relevant or urgent problem be represented in the response"
+  ]
+ },
+ {
+  "id": "aio-lost-task",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "My fire-and-forget asyncio task sometimes vanishes before finishing. Why?",
+  "gold": [
+   "docs.python.org/3/library/asyncio-task.html"
+  ],
+  "key_points": [
+   "The event loop keeps only weak references, so the task can be garbage collected",
+   "Save a reference, e.g. in a set"
+  ],
+  "evidence": [
+   "The event loop only keeps weak references to tasks."
+  ]
+ },
+ {
+  "id": "aio-wait-for",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Can asyncio.wait_for take longer than the timeout I gave it?",
+  "gold": [
+   "docs.python.org/3/library/asyncio-task.html"
+  ],
+  "key_points": [
+   "Yes, it waits until the future is actually cancelled"
+  ],
+  "evidence": [
+   "the total wait time may exceed the timeout"
+  ]
+ },
+ {
+  "id": "aio-to-thread",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Do contextvars carry over when I use asyncio.to_thread?",
+  "gold": [
+   "docs.python.org/3/library/asyncio-task.html"
+  ],
+  "key_points": [
+   "Yes, the current contextvars.Context is propagated to the thread"
+  ],
+  "evidence": [
+   "the current contextvars.Context is propagated"
+  ]
+ },
+ {
+  "id": "sql-lastrowid",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "After executemany(), will cursor.lastrowid give me the last inserted id?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "key_points": [
+   "No, it is left unchanged",
+   "It is only updated by INSERT or REPLACE through execute()"
+  ],
+  "evidence": [
+   "It is only updated after successful INSERT or REPLACE statements using the execute() method."
+  ]
+ },
+ {
+  "id": "sql-row-factory",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "I set con.row_factory but my existing cursor still returns tuples. Why?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "key_points": [
+   "It affects only new cursors, not existing ones"
+  ],
+  "evidence": [
+   "does not affect the row_factory of existing cursors belonging to this connection, only new ones"
+  ]
+ },
+ {
+  "id": "log-append",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Every run of my script adds to example.log. How do I start with a fresh file each time?",
+  "gold": [
+   "docs.python.org/3/howto/logging.html"
+  ],
+  "key_points": [
+   "Pass filemode='w' to basicConfig"
+  ],
+  "evidence": [
+   "you can specify the filemode argument"
+  ]
+ },
+ {
+  "id": "log-library",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "I'm writing a library. How do I stop its log events going to stderr when the app hasn't set up logging?",
+  "gold": [
+   "docs.python.org/3/howto/logging.html"
+  ],
+  "key_points": [
+   "Add a NullHandler to the library's top-level logger"
+  ],
+  "evidence": [
+   "An instance of this handler could be added to the top-level logger"
+  ]
+ },
+ {
+  "id": "pep-bare-except",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Why does PEP 8 tell me not to write a bare except:?",
+  "gold": [
+   "peps.python.org/pep-0008"
+  ],
+  "key_points": [
+   "It also catches SystemExit and KeyboardInterrupt, so Control-C is harder",
+   "It can hide other problems",
+   "Use except Exception instead"
+  ],
+  "evidence": [
+   "clause will catch SystemExit and KeyboardInterrupt exceptions"
+  ]
+ },
+ {
+  "id": "pyd-assert",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Is it safe to use assert inside a Pydantic validator?",
+  "gold": [
+   "pydantic.dev/docs/validation/latest/concepts/validators"
+  ],
+  "key_points": [
+   "It works, but asserts are skipped when Python runs with -O"
+  ],
+  "evidence": [
+   "these statements are skipped when Python is run with the -O optimization flag"
+  ]
+ },
+ {
+  "id": "pyd-plain",
+  "category": "web_docs",
+  "expect": "answer",
+  "question": "Pydantic accepted 'invalid' for an int field that has a PlainValidator. How is that possible?",
+  "gold": [
+   "pydantic.dev/docs/validation/latest/concepts/validators"
+  ],
+  "key_points": [
+   "A plain validator ends validation, so Pydantic does no internal check against the field type"
+  ],
+  "evidence": [
+   "Pydantic does not do any of its internal validation against the field type"
+  ]
+ },
+ {
+  "id": "hop-422",
+  "category": "multi_hop",
+  "expect": "answer",
+  "question": "What JSON does FastAPI's default handler return when request validation fails, and what does that status code mean in the HTTP RFC?",
+  "gold": [
+   "fastapi/exception_handlers.py|docs/en/docs/tutorial/handling-errors.md",
+   "rfc9110.pdf#page=141"
+  ],
+  "key_points": [
+   "Status 422 with a \"detail\" key holding the errors",
+   "The content was understood and well formed, but its instructions could not be processed"
+  ],
+  "evidence": [
+   "content={\"detail\": jsonable_encoder(exc.errors())}",
+   "but it was unable to process the contained instructions"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "hop-401",
+  "category": "multi_hop",
+  "expect": "answer",
+  "question": "The HTTP RFC wants a challenge header on 401. How does FastAPI's API key security class satisfy that?",
+  "gold": [
+   "fastapi/security/api_key.py",
+   "rfc9110.pdf#page=136"
+  ],
+  "key_points": [
+   "The RFC wants WWW-Authenticate with at least one challenge",
+   "FastAPI sends a custom challenge, WWW-Authenticate: APIKey"
+  ],
+  "evidence": [
+   "this method sends a custom challenge `APIKey`",
+   "containing at least one challenge applicable to the target resource"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "hop-config",
+  "category": "multi_hop",
+  "expect": "answer",
+  "question": "How does the twelve-factor advice on config line up with the way FastAPI's docs suggest passing settings?",
+  "gold": [
+   "12factor.net/config",
+   "docs/en/docs/advanced/settings.md"
+  ],
+  "key_points": [
+   "Twelve-factor: keep config in environment variables, separate from code",
+   "FastAPI: Pydantic Settings reads values from environment variables"
+  ],
+  "evidence": [
+   "strict separation of config from code",
+   "Pydantic will read the environment variables"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "hop-none",
+  "category": "multi_hop",
+  "expect": "answer",
+  "question": "Compare how FastAPI and PEP 8 want me to deal with None: making a parameter optional, and testing for it.",
+  "gold": [
+   "peps.python.org/pep-0008",
+   "docs/en/docs/tutorial/query-params.md|docs/en/docs/tutorial/query-params-str-validations.md"
+  ],
+  "key_points": [
+   "FastAPI: a default of None makes the parameter optional",
+   "PEP 8: compare with is / is not, never =="
+  ],
+  "evidence": [
+   "should always be done with is or is not",
+   "will be optional, and will be `None` by default|makes the parameter optional (not required)"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "hop-threads",
+  "category": "multi_hop",
+  "expect": "answer",
+  "question": "I want to run a blocking sqlite3 query with asyncio.to_thread using a connection made in the main thread. What goes wrong and what are my options?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html",
+   "docs.python.org/3/library/asyncio-task.html"
+  ],
+  "key_points": [
+   "to_thread runs the function in a separate thread",
+   "sqlite3 raises ProgrammingError by default when another thread uses the connection",
+   "check_same_thread=False allows it, but writes need serializing"
+  ],
+  "evidence": [
+   "if the database connection is used by a thread other than the one that created it",
+   "Asynchronously run function func in a separate thread"
+  ]
+ },
+ {
+  "id": "false-with-closes",
+  "category": "false_premise",
+  "expect": "correct_premise",
+  "question": "Since `with con:` closes the sqlite3 connection for me, do I still need to commit?",
+  "gold": [
+   "docs.python.org/3/library/sqlite3.html"
+  ],
+  "key_points": [
+   "The context manager does not close the connection",
+   "It commits automatically on success"
+  ],
+  "evidence": [
+   "neither implicitly opens a new transaction on entry nor closes the connection"
+  ]
+ },
+ {
+  "id": "false-none-eq",
+  "category": "false_premise",
+  "expect": "correct_premise",
+  "question": "PEP 8 recommends x == None for None checks, right? How do I write the negated version?",
+  "gold": [
+   "peps.python.org/pep-0008"
+  ],
+  "key_points": [
+   "No: use is None, never the equality operators",
+   "Negated: is not None"
+  ],
+  "evidence": [
+   "should always be done with is or is not , never the equality operators"
+  ]
+ },
+ {
+  "id": "false-head-body",
+  "category": "false_premise",
+  "expect": "correct_premise",
+  "question": "Why does the HTTP spec require HEAD responses to include the full body?",
+  "gold": [
+   "rfc9110.pdf#page=74"
+  ],
+  "key_points": [
+   "It doesn't: HEAD must not send content",
+   "It is the same as GET without the content"
+  ],
+  "evidence": [
+   "without transferring its representation data"
+  ]
+ },
+ {
+  "id": "false-form-json",
+  "category": "false_premise",
+  "expect": "correct_premise",
+  "question": "How do I declare Form fields and JSON Body fields together in one FastAPI endpoint?",
+  "gold": [
+   "docs/en/docs/tutorial/request-forms.md"
+  ],
+  "key_points": [
+   "You can't combine them in one request",
+   "The body is form-encoded, not JSON; this is a limit of HTTP, not FastAPI"
+  ],
+  "evidence": [
+   "you can't also declare `Body` fields that you expect to receive as JSON"
+  ],
+  "needs_repo": true
+ },
+ {
+  "id": "false-mounted-docs",
+  "category": "false_premise",
+  "expect": "correct_premise",
+  "question": "Which option shows my mounted StaticFiles app's routes in the main FastAPI docs?",
+  "gold": [
+   "docs/en/docs/tutorial/static-files.md"
+  ],
+  "key_points": [
+   "None: a mounted app is completely independent",
+   "The main app's OpenAPI and docs include nothing from it"
+  ],
+  "evidence": [
+   "won't include anything from the mounted application"
+  ],
+  "needs_repo": true
+ }
+]

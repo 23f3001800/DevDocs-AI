@@ -35,11 +35,16 @@ class GeminiProvider:
     def __init__(self, api_key: str | None = None):
         # Imported lazily so the SDK is only loaded when actually used.
         from google import genai
+        from google.genai import types
 
         settings = get_settings()
         # BYOK: api_key (when given) is scoped to this one throwaway client —
         # never written back to settings or any shared state.
-        self.client = genai.Client(api_key=api_key or settings.google_api_key)
+        # The timeout bounds a hung call, so the fallback can still take over.
+        self.client = genai.Client(
+            api_key=api_key or settings.google_api_key,
+            http_options=types.HttpOptions(timeout=settings.llm_timeout_seconds * 1000),
+        )
         self.model = settings.gemini_model
 
     def _config(self, system: str, max_tokens: int):
@@ -97,14 +102,14 @@ class OpenRouterProvider:
     def __init__(self, api_key: str | None = None):
         import openai
         settings = get_settings()
-        self.client = openai.OpenAI(
-            api_key=api_key or settings.openrouter_api_key,
-            base_url="https://openrouter.ai/api/v1",
-        )
-        self.async_client = openai.AsyncOpenAI(
-            api_key=api_key or settings.openrouter_api_key,
-            base_url="https://openrouter.ai/api/v1",
-        )
+        options = {
+            "api_key": api_key or settings.openrouter_api_key,
+            "base_url": "https://openrouter.ai/api/v1",
+            "timeout": settings.llm_timeout_seconds,
+            "max_retries": 1,
+        }
+        self.client = openai.OpenAI(**options)
+        self.async_client = openai.AsyncOpenAI(**options)
         self.model = settings.openrouter_model
 
     def generate(self, system: str, user_message: str, max_tokens: int = 1024) -> LLMResponse:
@@ -131,6 +136,7 @@ class OpenRouterProvider:
             ],
             max_tokens=max_tokens,
             stream=True,
+            stream_options={"include_usage": True},  # token counts for traces
         )
         async for chunk in stream:
             if usage := getattr(chunk, "usage", None):

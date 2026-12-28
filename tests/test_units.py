@@ -26,8 +26,6 @@ from app.llm_providers import GeminiProvider, LLMManager, LLMResponse, MockProvi
 from app.main import validate_ingest_source
 from app.models import RAGResponse
 from app.vectorstore import get_cache_stats
-from evals.citations import citation_scores
-from evals.metrics import calculate_citation_coverage
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -227,26 +225,6 @@ def test_gemini_flash_thinking_does_not_eat_the_answer_budget():
     assert provider._config("s", 1024).thinking_config is None
 
 
-def test_citation_coverage_accepts_an_uncited_abstention():
-    assert calculate_citation_coverage(
-        "The answer is not in the knowledge base.", [], has_answer=False
-    ) == 1.0
-    assert calculate_citation_coverage("A supported answer", [], has_answer=True) == 0.0
-
-
-def test_citation_scores_separate_coverage_from_correctness():
-    rows = [
-        {"id": "right", "answer": "x", "retrieved_doc_ids": ["a", "a", "b"]},
-        {"id": "wrong", "answer": "x", "retrieved_doc_ids": ["b"]},
-        {"id": "refused", "answer": "not found", "retrieved_doc_ids": ["b", "c"]},
-    ]
-    scores = citation_scores(rows, {r["id"]: {"a"} for r in rows}, refused={"refused"})
-    assert scores["citation_coverage"] == 1.0  # both answers list a source
-    assert scores["right_source_cited"] == pytest.approx(1 / 3)
-    assert scores["citation_precision"] == pytest.approx(0.5 / 3)  # duplicates count once
-    assert scores["refusals_listing_sources"] == 1
-
-
 # ─────────────────────────────────────────────────────────────
 # llm_providers.py — MockProvider + fallback logic
 # ─────────────────────────────────────────────────────────────
@@ -327,7 +305,7 @@ def test_gemini_provider_byok_uses_the_caller_key_not_the_server_key(monkeypatch
     seen = {}
 
     class _FakeClient:
-        def __init__(self, api_key):
+        def __init__(self, api_key, **options):
             seen["api_key"] = api_key
 
     monkeypatch.setattr(genai_mod, "Client", _FakeClient)
@@ -381,10 +359,10 @@ def test_validate_ingest_source_rejects_internal(bad):
         validate_ingest_source(bad)
 
 
-def test_validate_ingest_source_allows_public_and_local():
-    # Public host and non-URL local paths should pass without raising.
+def test_validate_ingest_source_allows_public_urls_but_not_server_paths():
     validate_ingest_source("https://github.com/tiangolo/fastapi")
-    validate_ingest_source("/data/manual.pdf")
+    with pytest.raises(HTTPException):
+        validate_ingest_source("/data/manual.pdf")  # PDFs come in through upload
 
 
 # ─────────────────────────────────────────────────────────────
@@ -531,7 +509,7 @@ def test_embedder_is_a_shared_singleton(monkeypatch):
 
 def test_production_never_ships_an_anthropic_client():
     """Production LLMs are Gemini → OpenRouter only. Claude is the offline eval
-    judge (evals/judge.py, requirements-eval.txt) and must never reach the app
+    judge (evals/run.py, requirements-eval.txt) and must never reach the app
     image: not imported by app code, not in the runtime requirements, and the
     Dockerfile does not copy evals/."""
     from pathlib import Path
@@ -561,3 +539,18 @@ def test_provider_chain_is_gemini_then_openrouter(monkeypatch):
         llm_providers.OpenRouterProvider, "__init__", lambda self, api_key=None: None
     )
     assert llm_providers.LLMManager().provider_names() == ["gemini", "openrouter"]
+
+
+def test_the_suite_never_uses_a_real_llm_key():
+    """A real key in .env must not reach the tests (conftest.py blanks them)."""
+    from app.llm_providers import LLMManager
+
+    assert [p.name for p in LLMManager().providers] == ["mock"]
+
+
+def test_hybrid_search_without_reranker_is_the_default():
+    from app.config import Settings
+
+    fields = Settings.model_fields
+    assert fields["retrieval_sparse"].default is True
+    assert fields["rerank_mode"].default == "none"

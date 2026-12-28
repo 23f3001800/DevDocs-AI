@@ -27,7 +27,7 @@ def get_cache_stats() -> dict:
     }
 
 
-# Query-side instructions from each model's card; keep in sync with evals/index_cache.py.
+# Query-side instructions from each model's card; the earlier benchmark used the same ones (git history, commit 840571d).
 QUERY_PREFIX = {
     "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
 }
@@ -44,6 +44,14 @@ def _get_embedder() -> SentenceTransformer:
     if _embedder is None:
         _embedder = SentenceTransformer(get_settings().embedding_model)
     return _embedder
+
+
+# Chroma's index is approximate. Its default search width (10) is narrower than
+# the 20 candidates we ask for, and with an owner filter it missed 23% of the
+# true top 5 on a 9,000-chunk index. 200 finds 97% of them in the same time.
+# An index keeps the width it was created with (even though its metadata shows the
+# new value), so an older index must be deleted and ingested again.
+COLLECTION_METADATA = {"hnsw:space": "cosine", "hnsw:search_ef": 200}
 
 
 def _get_client() -> chromadb.ClientAPI:
@@ -64,7 +72,7 @@ def collection_count() -> int:
     (every 30s) never triggers the 90 MB embedder load."""
     settings = get_settings()
     collection = _get_client().get_or_create_collection(
-        name=settings.chroma_collection, metadata={"hnsw:space": "cosine"}
+        name=settings.chroma_collection, metadata=COLLECTION_METADATA
     )
     return collection.count()
 
@@ -76,8 +84,7 @@ def make_chunk_id(metadata: dict, fallback_index: int = 0) -> str:
     file_path can't collapse onto shared "doc_0" ids, and same-named files from
     different repos don't clobber each other. Determinism makes re-ingest
     idempotent. `commit_sha` and `owner` are appended ONLY when present (legacy
-    chunks keep their old ids): `commit_sha` makes repo ingests version-tagged
-    and non-destructive; `owner` keeps two sessions ingesting the same source
+    chunks keep their old ids): `commit_sha` makes repo ingests version-tagged; `owner` keeps two sessions ingesting the same source
     on independent, per-session-private rows.
     """
     source = str(metadata.get("source", ""))
@@ -93,6 +100,9 @@ def make_chunk_id(metadata: dict, fallback_index: int = 0) -> str:
     return hashlib.sha256(key.encode()).hexdigest()[:32]
 
 
+UPSERT_BATCH = 1000
+
+
 class VectorStore:
     def __init__(self, collection_name: str | None = None):
         settings = get_settings()
@@ -100,7 +110,7 @@ class VectorStore:
         self.client = _get_client()
         self.collection = self.client.get_or_create_collection(
             name=collection_name or settings.chroma_collection,
-            metadata={"hnsw:space": "cosine"},
+            metadata=COLLECTION_METADATA,
         )
 
     def _cached_encode(self, text: str) -> list[float]:
@@ -127,21 +137,42 @@ class VectorStore:
         """Embed and store documents. Returns count added."""
         if not docs:
             return 0
-        texts = [d.page_content for d in docs]
-        embeddings = self.embedder.encode(texts, show_progress_bar=False, batch_size=64).tolist()
         ids = [make_chunk_id(d.metadata, i) for i, d in enumerate(docs)]
-
-        # Sanitise metadata — ChromaDB only accepts str/int/float/bool
-        metadatas = []
-        for d in docs:
-            clean = {
-                k: (str(v) if not isinstance(v, str | int | float | bool) else v)
-                for k, v in d.metadata.items()
-            }
-            metadatas.append(clean)
-
-        self.collection.upsert(documents=texts, embeddings=embeddings, ids=ids, metadatas=metadatas)
+        # In batches: Chroma rejects very large writes, and a big repo's
+        # vectors never have to be in memory all at once.
+        for start in range(0, len(docs), UPSERT_BATCH):
+            batch = docs[start : start + UPSERT_BATCH]
+            # Sanitise metadata — ChromaDB only accepts str/int/float/bool
+            metadatas = [
+                {
+                    k: (v if isinstance(v, str | int | float | bool) else str(v))
+                    for k, v in d.metadata.items()
+                }
+                for d in batch
+            ]
+            self.collection.upsert(
+                documents=[d.page_content for d in batch],
+                embeddings=self.embedder.encode(
+                    [d.page_content for d in batch], show_progress_bar=False, batch_size=64
+                ).tolist(),
+                ids=ids[start : start + UPSERT_BATCH],
+                metadatas=metadatas,
+            )
         return len(docs)
+
+    def delete_stale(self, source: str, owner: str | None, keep: list[Document]) -> int:
+        """After a re-ingest: remove this owner's chunks of `source` that are
+        not in `keep` (an older commit, a deleted file, a page that shrank)."""
+        fresh = {make_chunk_id(d.metadata, i) for i, d in enumerate(keep)}
+        found = self.collection.get(where={"source": source}, include=["metadatas"])
+        ids = [
+            i
+            for i, m in zip(found["ids"], found["metadatas"], strict=True)
+            if i not in fresh and (m.get("owner") or None) == owner
+        ]
+        for start in range(0, len(ids), UPSERT_BATCH):
+            self.collection.delete(ids=ids[start : start + UPSERT_BATCH])
+        return len(ids)
 
     def delete_by_source(self, source: str, owner: str | None = None) -> int:
         """Remove chunks that came from `source`. Returns count deleted.
@@ -166,6 +197,13 @@ class VectorStore:
                 source,
                 f" (owner={owner})" if owner else "",
             )
+        return len(ids)
+
+    def delete_by_owner(self, owner: str) -> int:
+        """Remove every chunk one session ingested (used when it expires)."""
+        ids = self.collection.get(where={"owner": owner}, include=[]).get("ids") or []
+        if ids:
+            self.collection.delete(ids=ids)
         return len(ids)
 
     def query(

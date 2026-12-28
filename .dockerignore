@@ -40,3 +40,6 @@ LICENSE
 Dockerfile
 docker-compose.yml
 .dockerignore
+
+# Evaluation (cases, fixtures, and a large local cache): never in the image
+evals/

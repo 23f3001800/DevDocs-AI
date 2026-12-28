@@ -3,8 +3,8 @@ import logging
 import time
 
 from app.chunker import chunk_documents
-from app.config import configure_logging
-from app.loaders import load_github_repo, load_pdf, load_url
+from app.config import configure_logging, get_settings
+from app.loaders import load_github_repo, load_pdf, load_remote_pdf, load_url, source_kind
 from app.vectorstore import VectorStore
 
 log = logging.getLogger(__name__)
@@ -26,28 +26,23 @@ def ingest(source: str, owner: str | None = None) -> dict:
     start = time.time()
     log.info("Ingesting: %s (owner=%s)", source, owner or "-")
 
-    # Auto-detect source type. Repos are version-tagged and non-destructive
-    # (see below); URLs and PDFs are not, and stay delete-then-insert.
-    is_repo = source.startswith("https://github.com")
-    if is_repo:
-        docs = load_github_repo(source)
-        kind = "github"
-    elif source.startswith("http"):
-        docs = load_url(source)
-        kind = "url"
-    elif source.endswith(".pdf"):
-        docs = load_pdf(source)
-        kind = "pdf"
-    else:
-        raise ValueError(f"Unknown source type: {source}")
+    kind = source_kind(source)
+    is_repo = kind == "github"
+    loader = {
+        "github": load_github_repo,
+        "url": load_url,
+        "remote_pdf": load_remote_pdf,
+        "pdf": load_pdf,
+    }[kind]
+    docs = loader(source)
+    kind = "pdf" if kind == "remote_pdf" else kind
 
     if not docs:
-        log.warning("No documents loaded from %s — check the source", source)
-        return {"chunks_added": 0, "kind": kind, "commit_sha": ""}
+        raise ValueError(f"No readable documents found in {source}")
 
     # Repo docs already carry commit_sha from load_github_repo; URL/PDF docs
-    # don't have one, which is what keeps their chunk ids unchanged (see
-    # vectorstore.make_chunk_id) and their delete-then-insert behaviour below.
+    # don't have one, so their chunk ids stay the same between ingests (see
+    # vectorstore.make_chunk_id).
     commit_sha = docs[0].metadata.get("commit_sha", "") if is_repo else ""
 
     if owner:
@@ -55,26 +50,22 @@ def ingest(source: str, owner: str | None = None) -> dict:
             d.metadata["owner"] = owner
 
     chunks = chunk_documents(docs)
+    if not chunks:
+        raise ValueError(f"No readable text found in {source}. A scanned PDF has no text to read.")
+    max_chunks = get_settings().ingest_max_chunks
+    if len(chunks) > max_chunks:  # before embedding, which is the slow part
+        raise ValueError(
+            f"{source} is too large: {len(chunks):,} chunks, and the limit is {max_chunks:,}."
+        )
     vs = VectorStore()
 
-    if not is_repo:
-        # Delete-then-insert, scoped to this owner only. Upsert alone never
-        # removes anything, so a file deleted upstream — or a chunk index
-        # that shrank because a file got shorter — would linger and keep
-        # being retrieved. Scoping the delete to `owner` matters because two
-        # different users can independently ingest the same URL/PDF; one
-        # user's re-ingest must never delete another user's copy.
-        removed = vs.delete_by_source(source, owner=owner)
-        if removed:
-            log.info("Removed %d stale chunks for %s before re-ingest", removed, source)
-    # else: repo ingest is intentionally non-destructive — chunk ids are
-    # tagged with commit_sha, so a new commit's chunks are ADDED alongside
-    # chunks from older commits rather than overwriting them. Content dropped
-    # in the latest commit stays retrievable. Re-ingesting the SAME commit is
-    # still idempotent: the chunk ids are identical, so upsert just overwrites
-    # those exact rows in place.
-
+    # New chunks first, then this owner's outdated ones, so a failed re-ingest
+    # never loses the copy that already works. Another user's copy of the same
+    # source is never touched.
     added = vs.upsert(chunks)
+    removed = vs.delete_stale(source, owner, keep=chunks)
+    if removed:
+        log.info("Removed %d outdated chunks of %s", removed, source)
     log.info("Ingested %d chunks in %.1fs — %d total in DB", added, time.time() - start, vs.count())
     return {"chunks_added": added, "kind": kind, "commit_sha": commit_sha}
 

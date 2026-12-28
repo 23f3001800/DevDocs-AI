@@ -2,7 +2,7 @@
 
 **Today it is a single-process app, on purpose.** Run one uvicorn worker on one instance. This page says what breaks past that, and in what order to fix it.
 
-BM25 is **off by default** (`RETRIEVAL_SPARSE=false`), so problems 1–3 apply only when you turn hybrid search on. Problem 4 applies always.
+Hybrid search (BM25) is **on by default**, so all four problems apply. Setting `RETRIEVAL_SPARSE=false` avoids problems 1–3, but finds fewer passages.
 
 ## What breaks
 
@@ -48,7 +48,7 @@ Each step ships alone, and the next starts only when its trigger is real.
 3. **A second instance is needed → option B.**
    1. Move sessions, quota and chats from SQLite to Postgres. The quota statement works there almost unchanged.
    2. Write new chunks to both Chroma and Postgres (`vector(384)` + `tsvector`, indexed by `owner`), then copy the old ones.
-   3. Run `evals.run_evals` and `evals.tune` against Postgres. Switch reads only if nDCG@10 is not significantly worse.
+   3. Run `python -m evals.run` against Postgres. Switch reads only if Hit@5 and the edge-case results do not get worse.
    4. Move ingest to a queue and rate limits to Redis (`RATE_LIMIT_STORAGE_URI`), then raise the worker count.
 4. **Full-text ranking loses quality → option C** for the keyword half only.
 

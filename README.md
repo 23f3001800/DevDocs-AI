@@ -8,22 +8,38 @@
 |:---:|:---:|
 | <img src="assets/demo.gif" width="440" alt="Asking DevDocs AI a question and getting a cited answer" /> | <img src="assets/pipeline-flow.svg" width="440" alt="Ingest and query pipeline" /> |
 
-| **0.85** | **89%** | **52%** |
+| **81 / 100** | **86.3%** | **0** |
 |:---:|:---:|:---:|
-| Search score (nDCG@10) on 500 unseen StackOverflow questions; 0.40 on 506 Webmasters questions | Right answer is in the 5 chunks the LLM reads (StackOverflow) | Answer claims backed by the sources, 60 questions |
+| Edge-case questions handled as expected | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
 
-**Retrieval mode chosen by eval:** dense search is the default; hybrid (BM25) and reranking are settings for corpora where the eval favours them. [Evaluation and limits](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
+Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 81 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 69 of 80, and no user ever got another user's text. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
 ## How it works
 
 1. **Add a source.** Give it a GitHub repo, a docs URL or a PDF. The text is split into chunks, turned into vectors with MiniLM and stored in ChromaDB.
-2. **Ask a question.** The app finds the 5 chunks closest in meaning to your question.
+2. **Ask a question.** The app searches by meaning and by exact words, merges the two rankings and takes the best 5 chunks.
 3. **Get an answer.** Gemini writes an answer from those chunks only, streamed word by word, with the source paths listed.
 4. **If Gemini fails** before the first word, OpenRouter answers instead.
 
 **No accounts.** Your browser gets a signed cookie, and your documents and chats belong to that cookie. Each session gets 5 free questions a day (`FREE_DAILY_LIMIT`); failed answers are not counted. To continue past the limit, add your own Gemini key in the app.
+
+---
+
+## Evaluation results
+
+100 difficult questions through the real app: conflicting versions, prompt injection, two users, typos, missing answers and facts from code, RFCs and docs.
+
+| Search (top 5) | | Answers | |
+|---|---:|---|---:|
+| Hit rate | 86.3% | Behaved as expected | 81% |
+| Recall | 87.5% | Faithful (no unsupported claims) | 95% |
+| Precision | 43.2% | Expected facts given | 80% |
+| MRR | 0.74 | Correctly said "not in the documents" | 13 of 13 |
+| Exact passage found | 40 of 60 | Typical answer time | 2.7 s |
+
+**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)
 
 ---
 
@@ -100,11 +116,11 @@ The Docker image runs in production mode and needs these settings:
 |---|---|---|
 | `GOOGLE_API_KEY` | **Required** | The app will not start without it |
 | `SESSION_SECRET` | **Required**, 32+ characters | Signs the session cookies; the app will not start without it |
-| `GEMINI_MODEL` | Recommended: `gemini-2.5-flash` | The model the demo was recorded with; if unset, the code uses `gemini-3.6-flash` |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | The small model the evaluation was run with: cheap, and enough for answering from given text |
 | `OPENROUTER_API_KEY` | Recommended | Without it there is no fallback when Gemini fails |
 | `ALLOWED_ORIGINS` | Recommended | Defaults to `*`; set it to your site's address |
 
-The app uses **about 735 MB of RAM** before any documents, so choose a host with at least 1 GB. For Google Cloud Run settings, see [docs/SCALING.md](docs/SCALING.md#on-google-cloud-run).
+The app uses **about 735 MB of RAM** before any documents (the keyword index added about 40 MB for 9,000 chunks), so choose a host with at least 1 GB. For Google Cloud Run settings, see [docs/SCALING.md](docs/SCALING.md#on-google-cloud-run).
 
 <details>
 <summary><strong>Compare hosts</strong></summary>
@@ -192,13 +208,13 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | Part | Choice | Why |
 |---|---|---|
 | **LLM** | Gemini, then OpenRouter (`gpt-4o-mini`) | Low cost, and answers continue when Gemini is down. No Anthropic model runs in production |
-| **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in our tests (+0.061 nDCG@10) |
+| **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in an earlier benchmark (+0.061 nDCG@10, in git history) |
 | **Vector database** | ChromaDB | Runs inside the app, no separate server |
-| **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Tied with dense search on the tuning data |
-| **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
+| **Search** | Hybrid: vectors + BM25 keywords, merged by rank (RRF) | Found the exact passage for 23 of 30 tuning questions, vectors alone 17 |
+| **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Found 2 more of 80 documents, but made search about 10 times slower |
 | **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
-| **Evaluation** | Public benchmarks + Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
-| **CI** | GitHub Actions | Lint → tests → search-quality check → Docker build |
+| **Evaluation** | 100 questions through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
+| **CI** | GitHub Actions | Lint → tests → retrieval gate (Hit@5, user isolation) → Docker build |
 
 <details>
 <summary><strong>Project structure</strong></summary>
@@ -208,13 +224,14 @@ DevDocs-AI/
 ├── app/
 │   ├── main.py              # FastAPI app — routes, sessions, middleware
 │   ├── chain.py             # RAG chain — retrieval → Gemini → response
-│   ├── llm_providers.py     # Gemini provider + mock fallback + streaming
-│   ├── hybrid_retriever.py  # Dense (+ optional BM25/RRF, cross-encoder)
+│   ├── llm_providers.py     # Gemini, OpenRouter fallback, mock without keys
+│   ├── hybrid_retriever.py  # Dense + BM25 merged with RRF (+ optional cross-encoder)
 │   ├── vectorstore.py       # ChromaDB + embedding cache
 │   ├── bm25_retriever.py    # Sparse-matrix BM25 + stemming tokenizer
 │   ├── chunker.py           # Language-aware text splitting
 │   ├── loaders.py           # GitHub, URL, PDF document loaders
 │   ├── security.py          # SSRF guard for ingest URLs
+│   ├── tracing.py           # Optional LangSmith traces
 │   ├── models.py            # Pydantic response schemas
 │   ├── config.py            # Validated settings + fail-closed prod checks
 │   ├── database.py          # SQLite — per-session usage, sources, chat history
@@ -224,32 +241,34 @@ DevDocs-AI/
 │   ├── styles.css           # Dark mode + glassmorphism
 │   └── app.js               # SSE client + markdown render
 ├── evals/
-│   ├── tune.py              # DEV sweep + one-time TEST scoring (nDCG@10, bootstrap CIs)
-│   ├── e2e.py               # Full /ask pipeline: two setups compared, poisoned-doc slice
-│   ├── judge.py             # Claude Haiku 5.5 claim-level judge + controls
-│   ├── run_evals.py         # Leak-free in-repo fixture (CI regression gate)
-│   ├── requests_shipped.py  # Outside check: Requests code + PDF
-│   ├── relevance_gate.py    # Chooses the weak-retrieval cutoff
-│   ├── golden_runner.py, run_ablation.py, requests_*.py, gemini_generation.py  # Runner for the saved results in output/pdf
-│   ├── corpora.py, index_cache.py  # Benchmark loaders + cached embeddings
-│   └── results/             # Raw numbers behind docs/EVALUATION.md
-├── docs/                    # EVALUATION.md (all tables) + SCALING.md
-├── output/pdf/              # Requests benchmark: PDF, questions, raw results
+│   ├── run.py               # The evaluation: ingest via the API, ask /ask, check, judge
+│   ├── cases_manual.json    # 40 edge cases (the answer key; never ingested)
+│   ├── cases_passages.json  # 60 cases written from the source text, with evidence quotes
+│   ├── cases_tuning.json    # 30 separate questions used to choose the search settings
+│   ├── sources.py           # The corpus: repo, PDFs, web pages, fixture uploads
+│   ├── make_fixtures.py     # Builds the invented PDFs (conflict, injection, secret)
+│   ├── fixtures/            # Those PDFs
+│   └── results/             # One row per question: answer, sources, tokens, timings
+├── docs/                    # EVALUATION.md + SCALING.md
 ├── scripts/
 │   ├── ingest.py            # CLI ingestion tool
-│   └── build_eval_corpus.py # Extracts fixture docs, never the answer key
+│   ├── deploy_hf_space.py   # Deploys to a Hugging Face Space
+│   └── azure-setup.sh       # Azure setup (manual deploys only)
 ├── tests/
 │   ├── conftest.py          # Temp DB/Chroma isolation for the whole suite
 │   ├── test_api.py          # API integration tests
 │   ├── test_units.py        # Offline unit tests
 │   ├── test_retrieval.py    # RRF fusion + rerank ordering + chunk IDs
-│   ├── test_eval_integrity.py # Fails if the answer key leaks into the eval corpus
+│   ├── test_ingest_pipeline.py # Encoding, repo limits, symlinks, stale versions
+│   ├── test_review_fixes.py # Limits, deletion, timeouts, sources shown
+│   ├── test_tracing.py      # What traces may and may not contain
+│   ├── test_eval_harness.py # Case files valid, answer key never ingested, leak checks work
 │   └── test_stream.py       # SSE framing + stream fallback
 ├── .github/workflows/ci.yml # CI/CD pipeline
 ├── Dockerfile               # Multi-stage production build
 ├── docker-compose.yml       # One-command deployment
 ├── requirements.txt         # Python dependencies
-├── requirements-eval.txt    # Offline eval extras (datasets, anthropic)
+├── requirements-eval.txt    # Evaluation extras (anthropic, reportlab)
 └── pyproject.toml           # Ruff + pytest config
 ```
 
@@ -260,7 +279,9 @@ DevDocs-AI/
 ## Known limitations
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
-- **The default is not best for every document type.** On the one PDF manual we tested, smaller chunks worked better. See [docs/EVALUATION.md](docs/EVALUATION.md#5-other-documents-it-is-not-always-dense).
+- **Weak spots the evaluation found.** Search is the weak part: it found the exact passage for 40 of 60 questions, and questions that need two documents mostly fail (1 of 5). When it finds the passage and Gemini finishes, the answer is right. Gemini cut 4 of 100 answers short with a 503. Vague and non-English questions are also weaker. See [docs/EVALUATION.md](docs/EVALUATION.md).
+- **Follow-up questions ignore the chat.** Each question is searched on its own, so "what about in Python?" loses its context.
+- **Old indexes must be rebuilt.** Chroma keeps the search width an index was created with. If yours is from before December 26, 2026, delete `CHROMA_PATH` and ingest again.
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 

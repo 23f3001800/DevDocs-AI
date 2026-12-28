@@ -84,7 +84,56 @@ Rules:
 5. When chunks conflict, explain the conflict and attribute each claim to its
    source. Prefer a source only when its metadata makes it newer or authoritative.
 6. Write a clear, well-formatted Markdown answer. Do NOT wrap it in JSON.
-7. Reference relevant file paths inline when they help the reader."""
+7. Reference relevant file paths inline when they help the reader.
+8. End with one last line naming the chunk numbers you used, exactly like
+   [[SOURCES: 1, 3]]. If the context does not contain the answer, end with
+   [[SOURCES: none]]."""
+
+# The trailer the model ends a grounded answer with (rule 8 above). The user
+# never sees it: it decides which sources are shown.
+_TRAILER = re.compile(r"\[\[\s*SOURCES\s*:\s*([^\]]*)\]\][\s.)*_`]*$", re.IGNORECASE)
+
+
+class _TrailerFilter:
+    """Streams answer text while holding back a possible trailer.
+
+    Text from the first "[[" on is held until the stream ends; anything before
+    it streams as usual. A held "[[" that turns out not to be the trailer (an
+    index like a[[0]]) is released at the end, so no text is ever lost.
+    """
+
+    def __init__(self):
+        self.held = ""
+
+    def feed(self, token: str) -> str:
+        text = self.held + token
+        start = text.find("[[")
+        if start == -1:
+            start = len(text) - 1 if text.endswith("[") else len(text)
+        # Trailing whitespace waits too: it may be the line break before the trailer.
+        ready = text[:start].rstrip()
+        self.held = text[len(ready):]
+        return ready
+
+    def finish(self) -> tuple[str, list[int] | None]:
+        """(remaining text, chunk numbers). Numbers are None without a trailer,
+        and [] for [[SOURCES: none]]."""
+        match = _TRAILER.search(self.held)
+        if not match:
+            return self.held, None
+        numbers = [int(n) for n in re.findall(r"\d+", match.group(1))]
+        return self.held[: match.start()].rstrip(), numbers
+
+
+def _cited_sources(numbers: list[int] | None, sources: list[str]) -> list[str]:
+    """Map the model's chunk numbers to file paths, deduplicated in order.
+    Without a usable trailer, fall back to every retrieved source."""
+    if numbers is None:
+        return list(dict.fromkeys(sources))
+    if not numbers:
+        return []
+    cited = [sources[n - 1] for n in numbers if 1 <= n <= len(sources)]
+    return list(dict.fromkeys(cited)) or list(dict.fromkeys(sources))
 
 def _relevance(chunk: dict) -> float:
     """0..1 relevance of a retrieved chunk: the retriever's own value (cosine, or
@@ -324,12 +373,17 @@ async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_ke
     yield "status", {"phase": "thinking", "message": "Reviewing the retrieved evidence…"}
     yield "status", {"phase": "composing", "message": "Writing a source-backed answer…"}
     generation_started = time.perf_counter()
+    trailer = _TrailerFilter()
     async for token in _stream_llm(
         STREAM_SYSTEM, user_message, get_settings().llm_max_tokens, api_key
     ):
-        yield "token", token
+        if text := trailer.feed(token):
+            yield "token", text
+    rest, numbers = trailer.finish()
+    if rest:
+        yield "token", rest
 
-    unique_sources = list(dict.fromkeys(sources))
+    unique_sources = _cited_sources(numbers, sources)
     generation_ms = (time.perf_counter() - generation_started) * 1000
     yield "sources", unique_sources
     yield "metrics", {
@@ -339,5 +393,6 @@ async def ask_stream(question: str, k: int = 5, owner: str | None = None, api_ke
         "retrieval_ms": round(retrieval_ms),
         "generation_ms": round(generation_ms),
         "total_latency_ms": round((time.perf_counter() - total_started) * 1000),
-        "answer_mode": "grounded",
+        # not_found: the model read the chunks and said they lack the answer.
+        "answer_mode": "not_found" if numbers == [] else "grounded",
     }

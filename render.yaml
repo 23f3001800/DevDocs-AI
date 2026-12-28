@@ -23,7 +23,7 @@ services:
       - key: OPENROUTER_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.5-flash-lite
       - key: OPENROUTER_MODEL
         value: openai/gpt-4o-mini
 
@@ -42,9 +42,9 @@ services:
       - key: ALLOWED_ORIGINS
         value: "*"
 
-      # ── Retrieval: the benchmark-tuned defaults (docs/EVALUATION.md) ──
+      # ── Retrieval: the defaults chosen in docs/EVALUATION.md ──
       - key: RETRIEVAL_SPARSE
-        value: "false"
+        value: "true"
       - key: RERANK_MODE
         value: none
 

@@ -19,8 +19,8 @@ answers grounded in your own docs, with sources.
 session gets a private knowledge base through a session cookie, and browsers
 do not send that cookie to the embedded iframe on this page.
 
-- Retrieval: MiniLM dense search over 1,000-char chunks, chosen on benchmarks
-  (dev/test split, bootstrap CIs) over hybrid BM25 and cross-encoder reranking.
+- Retrieval: hybrid search (MiniLM vectors + BM25 keywords) over chunks of about
+  1,000 characters, no reranker.
 - Answers: Gemini, with OpenRouter as a fallback.
 - Free-tier caveat: the disk resets when the Space restarts, so ingested docs
   and chat history do not persist.

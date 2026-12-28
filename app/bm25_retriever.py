@@ -1,12 +1,10 @@
 """BM25 sparse retrieval, tuned for developer documentation.
 
 BM25 matches literal tokens (identifiers, error codes, version strings) that
-dense embeddings blur. It is off by default (RETRIEVAL_SPARSE=false): on the
-DEV benchmarks the tuned hybrid tied dense-only, and on TEST it was ~1 nDCG
-point ahead (docs/EVALUATION.md). It stays
-available, tuned, for corpora where exact tokens matter more.
+dense embeddings blur. It runs next to dense search by default; set
+RETRIEVAL_SPARSE=false to turn it off (docs/EVALUATION.md has the comparison).
 
-What was tuned on the DEV benchmarks (python -m evals.tune):
+What was tuned on the DEV benchmarks (the earlier benchmark (git history, commit 840571d)):
 
 1. **Tokenizer**: Lucene's 33-word English stop list + Snowball stemming
    (+0.016 nDCG@10, CI above 0). Identifier splitting (`getElementById` →

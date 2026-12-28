@@ -1,7 +1,11 @@
 import logging
 import os
+import re
 import shutil
+import signal
+import subprocess
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -21,6 +25,90 @@ DOC_EXTENSIONS = {".md", ".mdx", ".txt", ".rst"}
 SKIP_DIRS = {"node_modules", ".git", "__pycache__", "dist", "build", ".venv", "venv"}
 
 
+MAX_PDF_BYTES = 20 * 1024 * 1024
+MAX_PAGE_BYTES = 5 * 1024 * 1024
+
+# Folder names that are a language code: "de", "zh-hant", "pt_BR", "zh-Hans".
+_LANG_DIR = re.compile(
+    r"(ar|az|bn|cs|da|de|el|es|fa|fi|fr|he|hi|hu|id|it|ja|ko|nl|no|pl|pt|ro|ru|sv|th|tr|uk|ur|vi|yo|zh)"
+    r"([-_][a-z]{2,4})?",
+    re.IGNORECASE,
+)
+_ENGLISH_DIRS = {"en", "en-us", "en_us", "en-gb", "en_gb"}
+
+
+def _drop_translations(dirs: list[str]) -> list[str]:
+    """Drop language folders that sit next to an English one. Without an
+    English sibling nothing is dropped: "docs/fr" may be the only docs."""
+    if not any(d.lower() in _ENGLISH_DIRS for d in dirs):
+        return dirs
+    return [d for d in dirs if not _LANG_DIR.fullmatch(d)]
+
+
+def _tree_bytes(root: str) -> int:
+    total = 0
+    for folder, _, files in os.walk(root):
+        for name in files:
+            try:
+                total += os.lstat(os.path.join(folder, name)).st_size
+            except OSError:  # git moves files around while it works
+                pass
+    return total
+
+
+def _clone(repo_url: str, dest: str) -> None:
+    """Shallow clone that is stopped when it takes too long or grows too big."""
+    settings = get_settings()
+    max_bytes = settings.ingest_max_repo_mb * 2**20
+    deadline = time.monotonic() + settings.ingest_clone_timeout_seconds
+    with tempfile.TemporaryFile() as errors:
+        process = subprocess.Popen(
+            ["git", "clone", "--quiet", "--depth", "1", "--", repo_url, dest],
+            stdout=subprocess.DEVNULL,
+            stderr=errors,
+            # Fail on a private repo instead of waiting for a password.
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+            start_new_session=True,  # so git's helper processes stop with it
+        )
+        problem = ""
+        while process.poll() is None:
+            if time.monotonic() > deadline:
+                problem = f"took longer than {settings.ingest_clone_timeout_seconds} seconds"
+            elif _tree_bytes(dest) > max_bytes:
+                problem = f"is larger than {settings.ingest_max_repo_mb} MB"
+            if problem:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+                break
+            time.sleep(0.25)
+        # A quick clone can finish between two checks.
+        if not problem and process.returncode == 0 and _tree_bytes(dest) > max_bytes:
+            problem = f"is larger than {settings.ingest_max_repo_mb} MB"
+        if problem:
+            raise ValueError(f"Stopped cloning {repo_url}: it {problem}.")
+        if process.returncode != 0:
+            errors.seek(0)
+            log.warning("git clone failed: %s", errors.read(2000).decode(errors="replace"))
+            raise ValueError(f"Could not clone {repo_url}. Is it public, and is the URL right?")
+
+
+def source_kind(source: str) -> str:
+    """github | url | remote_pdf | pdf. Decided on the parsed URL, never on a
+    string prefix: "HTTP://" is a valid URL, and "https://github.com.evil.io"
+    is not GitHub."""
+    parsed = urlparse(source)
+    scheme = parsed.scheme.lower()
+    if scheme in ("http", "https"):
+        if scheme == "https" and (parsed.hostname or "") == "github.com":
+            return "github"
+        return "remote_pdf" if parsed.path.lower().endswith(".pdf") else "url"
+    if "://" in source:
+        raise ValueError(f"Unsupported source scheme: {source}")
+    if source.lower().endswith(".pdf"):
+        return "pdf"
+    raise ValueError(f"Unknown source type: {source}")
+
+
 def _revalidate_before_fetch(url: str) -> None:
     """Re-resolve DNS and re-check is-global right before the network hop.
 
@@ -34,7 +122,7 @@ def _revalidate_before_fetch(url: str) -> None:
     call that makes the request closes that window.
     """
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https"):
+    if parsed.scheme.lower() not in ("http", "https"):
         raise SSRFError(f"Refusing to fetch — disallowed scheme in {url!r}")
     host = parsed.hostname
     if not host:
@@ -46,16 +134,16 @@ def load_github_repo(repo_url: str) -> list[Document]:
     """Clone a GitHub repo and load all code + doc files.
 
     Each Document carries the HEAD commit SHA in metadata["commit_sha"] so
-    chunk ids stay distinct across re-ingests at different commits (versioned,
-    non-destructive) — content dropped later stays retrievable.
+    chunk ids differ between commits; ingest removes the older commit's chunks
+    once the new ones are stored.
     """
     _revalidate_before_fetch(repo_url)
     tmpdir = tempfile.mkdtemp()
     try:
         log.info("Cloning %s", repo_url)
-        repo = git.Repo.clone_from(repo_url, tmpdir, depth=1)
+        _clone(repo_url, tmpdir)
         try:
-            commit_sha = repo.head.commit.hexsha
+            commit_sha = git.Repo(tmpdir).head.commit.hexsha
         except Exception:
             # Extremely defensive — a clone that "succeeds" with no HEAD
             # commit would be unusual, but ingest must not crash over it.
@@ -65,11 +153,17 @@ def load_github_repo(repo_url: str) -> list[Document]:
             # Slice assignment mutates the list os.walk reads, pruning the
             # traversal. `dirs = [...]` would rebind a local and change nothing.
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+            if get_settings().ingest_skip_translations:
+                dirs[:] = _drop_translations(dirs)
             for file in files:
                 ext = Path(file).suffix.lower()
                 if ext not in CODE_EXTENSIONS | DOC_EXTENSIONS:
                     continue
                 filepath = os.path.join(root, file)
+                # A repo can contain "notes.md" as a link to any file on this
+                # server; reading it would hand that file to the user.
+                if os.path.islink(filepath):
+                    continue
                 rel_path = os.path.relpath(filepath, tmpdir)
                 try:
                     with open(filepath, encoding="utf-8", errors="ignore") as f:
@@ -105,63 +199,84 @@ def load_url(url: str) -> list[Document]:
     has already passed. Refusing to follow redirects closes that hole; the
     operator can pass the final URL directly.
     """
-    settings = get_settings()
-    # Outside the try/except below on purpose: an SSRFError must fail the
-    # ingest job loudly (surfaced as job status "failed"), not be swallowed by
-    # the generic `except Exception: return []` that treats every other error
-    # here as "nothing to load".
     _revalidate_before_fetch(url)
-    try:
-        r = requests.get(
-            url,
-            timeout=settings.ingest_timeout_seconds,
-            headers={"User-Agent": "DevDocsAI/1.0"},
-            allow_redirects=False,
+    data = _download(url, MAX_PAGE_BYTES)
+
+    # Bytes, not text: BeautifulSoup reads the page's own charset. requests
+    # assumes Latin-1 when the header names none, which garbles UTF-8 pages.
+    soup = BeautifulSoup(data, "html.parser")
+    # Strip boilerplate: repeated nav/footer text appears in every chunk and
+    # destroys BM25's IDF signal (a term in every doc carries no information).
+    for tag in soup(["nav", "footer", "script", "style"]):
+        tag.decompose()
+    text = soup.get_text(separator="\n", strip=True)
+    if not text.strip():
+        raise ValueError(f"No text found at {url}. Pages built by JavaScript can't be read.")
+
+    # file_path must be set and unique per source — the vector store derives
+    # chunk IDs from it, and a missing value used to collapse every URL onto
+    # the same "doc_0, doc_1, ..." ID space (silently overwriting each other).
+    parsed = urlparse(url)
+    file_path = f"{parsed.netloc}{parsed.path}" or parsed.netloc
+    return [
+        Document(
+            page_content=text,
+            metadata={
+                "source": url,
+                "file_path": file_path.rstrip("/") or parsed.netloc,
+                "file_type": "html",
+                "is_code": False,
+            },
         )
+    ]
+
+
+def _download(url: str, max_bytes: int) -> bytes:
+    """GET with a timeout, no redirects and a size cap. Raises with a message
+    for the user, so a failed ingest is reported as failed."""
+    with requests.get(
+        url,
+        timeout=get_settings().ingest_timeout_seconds,
+        headers={"User-Agent": "DevDocsAI/1.0"},
+        allow_redirects=False,
+        stream=True,
+    ) as r:
         if r.is_redirect or r.is_permanent_redirect:
-            log.warning(
-                "Refusing to follow redirect from %s to %r — pass the final URL directly.",
-                url,
-                r.headers.get("Location"),
-            )
-            return []
+            log.warning("Refusing redirect from %s to %r", url, r.headers.get("Location"))
+            raise ValueError(f"Refusing to follow a redirect from {url}; pass the final URL.")
         r.raise_for_status()
+        data = b""
+        for block in r.iter_content(64 * 1024):
+            data += block
+            if len(data) > max_bytes:
+                raise ValueError(f"{url} is larger than {max_bytes // 2**20} MB")
+    return data
 
-        soup = BeautifulSoup(r.text, "html.parser")
-        # Strip boilerplate: repeated nav/footer text appears in every chunk and
-        # destroys BM25's IDF signal (a term in every doc carries no information).
-        for tag in soup(["nav", "footer", "script", "style"]):
-            tag.decompose()
-        text = soup.get_text(separator="\n", strip=True)
-        if not text.strip():
-            log.warning("No text extracted from %s", url)
-            return []
 
-        # file_path must be set and unique per source — the vector store derives
-        # chunk IDs from it, and a missing value used to collapse every URL onto
-        # the same "doc_0, doc_1, ..." ID space (silently overwriting each other).
-        parsed = urlparse(url)
-        file_path = f"{parsed.netloc}{parsed.path}" or parsed.netloc
-        return [
-            Document(
-                page_content=text,
-                metadata={
-                    "source": url,
-                    "file_path": file_path.rstrip("/") or parsed.netloc,
-                    "file_type": "html",
-                    "is_code": False,
-                },
-            )
-        ]
-    except Exception as e:
-        log.error("Failed to load %s: %s", url, e)
-        return []
+def load_remote_pdf(url: str) -> list[Document]:
+    """Download a PDF with the same guards as load_url, then parse it locally.
+
+    PyPDFLoader can download URLs itself, but it follows redirects, has no
+    timeout and skips the address check, so it is only ever given a file.
+    """
+    _revalidate_before_fetch(url)
+    data = _download(url, MAX_PDF_BYTES)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / (Path(urlparse(url).path).name or "document.pdf")
+        path.write_bytes(data)
+        docs = load_pdf(str(path))
+    for d in docs:
+        d.metadata["source"] = url
+    return docs
 
 
 def load_pdf(path: str) -> list[Document]:
     """Load a local PDF file, one Document per page."""
     from langchain_community.document_loaders import PyPDFLoader
 
+    if not os.path.isfile(path):
+        # Also stops PyPDFLoader from treating the string as a URL to download.
+        raise ValueError(f"Not a PDF file on this machine: {path}")
     loader = PyPDFLoader(path)
     docs = loader.load()
     name = Path(path).name

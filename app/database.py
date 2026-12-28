@@ -128,8 +128,9 @@ def _connect():
 # ── Sources (per-session "what have I ingested") ────────────────
 def record_source(session_id: str, source: str, kind: str, chunks: int, commit_sha: str = "") -> None:
     """Record a successful ingest so it shows up under GET /sources/mine and
-    can later be deleted by its owner."""
+    can later be deleted by its owner. A re-ingest replaces the old row."""
     with _connect() as conn:
+        conn.execute("DELETE FROM sources WHERE owner = ? AND source = ?", (session_id, source))
         conn.execute(
             "INSERT INTO sources (owner, source, kind, chunks, commit_sha, created) "
             "VALUES (?, ?, ?, ?, ?, ?)",
@@ -264,32 +265,97 @@ def get_usage_count(session_id: str, day: str | None = None) -> int:
 
 
 def reserve_usage(session_id: str, limit: int, day: str | None = None) -> int | None:
-    """Atomically take one free question. Returns the new count, or None when the
-    daily limit is already used up.
-
-    The limit check and the increment are one statement, so concurrent requests
-    (other threads, or other processes on the same database file) cannot both
-    take the last slot. Pair with release_usage() if no answer was delivered.
-    """
+    """Atomically take one free question for one bucket. Returns the new count,
+    or None when the daily limit is already used up."""
     if limit <= 0:
         return None
     with _connect() as conn:
-        row = conn.execute(
-            "INSERT INTO usage (owner, day, count) VALUES (?, ?, 1) "
-            "ON CONFLICT(owner, day) DO UPDATE SET count = count + 1 WHERE count < ? "
-            "RETURNING count",
-            (session_id, day or usage_day(), limit),
-        ).fetchone()
+        count = _take(conn, session_id, limit, day or usage_day())
         conn.commit()
-        return row["count"] if row else None
+        return count
+
+
+def _take(conn: sqlite3.Connection, key: str, limit: int, day: str) -> int | None:
+    """Check-and-increment in one statement, so concurrent requests (threads or
+    processes on the same file) can never both take the last slot."""
+    row = conn.execute(
+        "INSERT INTO usage (owner, day, count) VALUES (?, ?, 1) "
+        "ON CONFLICT(owner, day) DO UPDATE SET count = count + 1 WHERE count < ? "
+        "RETURNING count",
+        (key, day, limit),
+    ).fetchone()
+    return row["count"] if row else None
+
+
+def reserve_usage_all(buckets: list[tuple[str, int]], day: str | None = None) -> str | None:
+    """Take one free question from every (key, limit) bucket, or from none.
+
+    Returns None on success, else the key of the first bucket that was full;
+    the buckets taken before it are rolled back. One cookie alone is not a
+    limit: a client can drop it and get a new one, so the caller also passes
+    a per-IP bucket and a server-wide one.
+    """
+    day = day or usage_day()
+    with _connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")  # one writer: all buckets or none
+        for key, limit in buckets:
+            if limit <= 0 or _take(conn, key, limit, day) is None:
+                conn.rollback()
+                return key
+        conn.commit()
+        return None
 
 
 def release_usage(session_id: str, day: str | None = None) -> None:
     """Give back a reserved question whose answer failed. Pass the day it was
     reserved on, so a request that crosses midnight refunds the right row."""
+    release_usage_all([session_id], day)
+
+
+def release_usage_all(keys: list[str], day: str | None = None) -> None:
+    with _connect() as conn:
+        for key in keys:
+            conn.execute(
+                "UPDATE usage SET count = count - 1 WHERE owner = ? AND day = ? AND count > 0",
+                (key, day or usage_day()),
+            )
+        conn.commit()
+
+
+# ── Expiry: a session's data lives no longer than its cookie ────
+def stale_owners(cutoff_iso: str) -> list[str]:
+    """Owners with no chat, ingest or question since `cutoff_iso` (UTC ISO).
+    Their cookie has expired, so nobody can reach this data again."""
+    with _connect() as conn:
+        rows = conn.execute(
+            """
+            SELECT owner, MAX(last) AS last FROM (
+                SELECT owner, updated AS last FROM conversations
+                UNION ALL SELECT owner, created FROM sources
+                UNION ALL SELECT owner, day FROM usage
+                    WHERE owner NOT LIKE 'ip:%' AND owner != 'server'
+            ) GROUP BY owner HAVING MAX(last) < ?
+            """,
+            (cutoff_iso,),
+        ).fetchall()
+        return [r["owner"] for r in rows]
+
+
+def purge_owner(owner: str) -> None:
+    """Delete every row belonging to `owner`. Chunks are removed separately."""
     with _connect() as conn:
         conn.execute(
-            "UPDATE usage SET count = count - 1 WHERE owner = ? AND day = ? AND count > 0",
-            (session_id, day or usage_day()),
+            "DELETE FROM messages WHERE conversation_id IN "
+            "(SELECT id FROM conversations WHERE owner = ?)",
+            (owner,),
         )
+        for table in ("conversations", "sources", "usage"):
+            conn.execute(f"DELETE FROM {table} WHERE owner = ?", (owner,))
+        conn.commit()
+
+
+def purge_old_usage(cutoff_day: str) -> None:
+    """Per-IP and server counters are only needed for today."""
+    with _connect() as conn:
+        conn.execute("DELETE FROM usage WHERE day < ?", (cutoff_day,))
         conn.commit()
