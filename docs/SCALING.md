@@ -2,7 +2,7 @@
 
 **Today it is a single-process app, on purpose.** Run one uvicorn worker on one instance. This page says what breaks past that, and in what order to fix it.
 
-BM25 is **off by default** (`RETRIEVAL_SPARSE=false`), so problems 1–3 apply only when you turn hybrid search on. Problem 4 applies always.
+Hybrid search (BM25) is **on by default**, so all four problems apply. Setting `RETRIEVAL_SPARSE=false` avoids problems 1–3, but finds fewer passages.
 
 ## What breaks
 

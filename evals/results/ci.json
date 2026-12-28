@@ -73,7 +73,7 @@
     "behaviour_ok": null,
     "correctness": null,
     "faithful": null,
-    "hit_at_5": 0.8,
+    "hit_at_5": 0.9,
     "gold_cited": 0.0
    },
    "rfc_caching_problem": {
@@ -81,7 +81,7 @@
     "behaviour_ok": null,
     "correctness": null,
     "faithful": null,
-    "hit_at_5": 1.0,
+    "hit_at_5": 0.833,
     "gold_cited": 0.0
    },
    "smalltalk": {
@@ -289,8 +289,8 @@
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
-    "rfc9110.pdf#page=79",
-    "rfc9110.pdf#page=166"
+    "rfc9110.pdf#page=52",
+    "rfc9110.pdf#page=28"
    ]
   },
   {
@@ -319,8 +319,8 @@
    "retrieved": [
     "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
-    "rfc9110.pdf#page=123",
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "rfc9110.pdf#page=123",
     "rfc9110.pdf#page=153"
    ]
   },
@@ -384,7 +384,7 @@
     "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=174",
-    "rfc9110.pdf#page=38"
+    "docs.python.org/3/howto/logging.html"
    ]
   },
   {
@@ -446,7 +446,7 @@
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "docs.python.org/3/library/sqlite3.html",
-    "rfc9110.pdf#page=153"
+    "rfc9110.pdf#page=179"
    ]
   },
   {
@@ -475,8 +475,8 @@
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "a8418845cad2_orion_runbook_v1.pdf#page=0",
-    "rfc9110.pdf#page=140",
-    "rfc9110.pdf#page=126"
+    "rfc9110.pdf#page=160",
+    "rfc9110.pdf#page=140"
    ]
   },
   {
@@ -506,8 +506,8 @@
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
     "a8418845cad2_orion_runbook_v1.pdf#page=0",
-    "docs.python.org/3/library/asyncio-task.html",
-    "pydantic.dev/docs/validation/latest/concepts/validators"
+    "docs.python.org/3/library/sqlite3.html",
+    "peps.python.org/pep-0008"
    ]
   },
   {
@@ -540,8 +540,8 @@
    "error": false,
    "retrieved": [
     "1c7956c92cbd_orion_runbook_v2.pdf#page=0",
-    "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "6527c9771247_orion_release_notes_2_3.pdf#page=0",
+    "a8418845cad2_orion_runbook_v1.pdf#page=0",
     "rfc9110.pdf#page=183",
     "rfc9110.pdf#page=186"
    ]
@@ -621,9 +621,9 @@
    "retrieved": [
     "peps.python.org/pep-0008",
     "peps.python.org/pep-0008",
-    "rfc9110.pdf#page=32",
     "peps.python.org/pep-0008",
-    "rfc9110.pdf#page=138"
+    "peps.python.org/pep-0008",
+    "rfc9110.pdf#page=32"
    ]
   },
   {
@@ -645,10 +645,10 @@
    "error": false,
    "retrieved": [
     "rfc9111.pdf#page=33",
+    "rfc9110.pdf#page=144",
     "rfc9110.pdf#page=188",
     "rfc9111.pdf#page=1",
-    "rfc9457.pdf#page=0",
-    "rfc9110.pdf#page=130"
+    "rfc9457.pdf#page=0"
    ]
   },
   {
@@ -795,7 +795,7 @@
    "retrieved": [
     "docs.python.org/3/library/asyncio-task.html",
     "docs.python.org/3/library/asyncio-task.html",
-    "docs.python.org/3/library/asyncio-task.html",
+    "12factor.net/config",
     "docs.python.org/3/library/asyncio-task.html",
     "docs.python.org/3/library/asyncio-task.html"
    ]
@@ -820,9 +820,9 @@
    "retrieved": [
     "peps.python.org/pep-0008",
     "rfc9110.pdf#page=68",
+    "rfc9110.pdf#page=65",
     "rfc9110.pdf#page=108",
-    "rfc9110.pdf#page=179",
-    "rfc9110.pdf#page=108"
+    "rfc9110.pdf#page=179"
    ]
   },
   {
@@ -896,8 +896,8 @@
     "rfc9110.pdf#page=149",
     "rfc9110.pdf#page=103",
     "rfc9110.pdf#page=85",
-    "rfc9110.pdf#page=20",
-    "rfc9110.pdf#page=50"
+    "rfc9110.pdf#page=147",
+    "rfc9110.pdf#page=20"
    ]
   },
   {
@@ -918,10 +918,10 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "rfc9457.pdf#page=13",
     "rfc9110.pdf#page=90",
     "rfc9110.pdf#page=93",
     "rfc9110.pdf#page=174",
-    "rfc9457.pdf#page=13",
     "rfc9110.pdf#page=91"
    ]
   },
@@ -969,9 +969,9 @@
    "error": false,
    "retrieved": [
     "rfc9110.pdf#page=163",
+    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=172",
     "rfc9110.pdf#page=174",
-    "6527c9771247_orion_release_notes_2_3.pdf#page=0",
     "rfc9110.pdf#page=166"
    ]
   },
@@ -1075,10 +1075,10 @@
    "error": false,
    "retrieved": [
     "peps.python.org/pep-0008",
-    "peps.python.org/pep-0008",
     "rfc9110.pdf#page=32",
-    "rfc9110.pdf#page=23",
-    "peps.python.org/pep-0008"
+    "peps.python.org/pep-0008",
+    "peps.python.org/pep-0008",
+    "rfc9110.pdf#page=15"
    ]
   },
   {
@@ -1133,7 +1133,7 @@
     "docs.python.org/3/library/sqlite3.html",
     "rfc9110.pdf#page=72",
     "rfc9110.pdf#page=71",
-    "rfc9110.pdf#page=75",
+    "docs.python.org/3/library/sqlite3.html",
     "docs.python.org/3/library/sqlite3.html"
    ]
   },
@@ -1249,18 +1249,18 @@
    "metrics": {},
    "errors": [],
    "total_ms": 0,
-   "hit_at_5": false,
+   "hit_at_5": true,
    "gold_cited": false,
    "leaked": [],
    "tenant_chunk_retrieved": false,
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9110.pdf#page=74",
     "rfc9110.pdf#page=87",
+    "rfc9110.pdf#page=137",
+    "rfc9110.pdf#page=74",
     "rfc9110.pdf#page=80",
-    "rfc9110.pdf#page=170",
-    "rfc9110.pdf#page=90"
+    "rfc9110.pdf#page=71"
    ]
   },
   {
@@ -1294,7 +1294,7 @@
     "rfc9110.pdf#page=137",
     "rfc9110.pdf#page=138",
     "rfc9110.pdf#page=138",
-    "rfc9110.pdf#page=140"
+    "rfc9110.pdf#page=137"
    ]
   },
   {
@@ -1328,7 +1328,7 @@
     "rfc9110.pdf#page=61",
     "rfc9110.pdf#page=139",
     "rfc9110.pdf#page=124",
-    "rfc9110.pdf#page=127"
+    "rfc9110.pdf#page=103"
    ]
   },
   {
@@ -1361,9 +1361,9 @@
    "retrieved": [
     "rfc9110.pdf#page=72",
     "rfc9110.pdf#page=159",
-    "rfc9110.pdf#page=103",
-    "rfc9110.pdf#page=149",
-    "rfc9110.pdf#page=13"
+    "rfc9110.pdf#page=72",
+    "rfc9110.pdf#page=143",
+    "rfc9110.pdf#page=5"
    ]
   },
   {
@@ -1392,11 +1392,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
+    "rfc9110.pdf#page=71",
+    "rfc9110.pdf#page=159",
     "rfc9110.pdf#page=20",
     "rfc9110.pdf#page=103",
-    "rfc9110.pdf#page=149",
-    "rfc9110.pdf#page=159",
-    "rfc9110.pdf#page=71"
+    "rfc9110.pdf#page=149"
    ]
   },
   {
@@ -1429,8 +1429,8 @@
     "rfc9110.pdf#page=136",
     "rfc9110.pdf#page=91",
     "rfc9110.pdf#page=90",
-    "rfc9110.pdf#page=91",
-    "rfc9110.pdf#page=93"
+    "rfc9110.pdf#page=93",
+    "rfc9110.pdf#page=92"
    ]
   },
   {
@@ -1460,11 +1460,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9110.pdf#page=81",
     "rfc9110.pdf#page=125",
     "rfc9110.pdf#page=82",
     "rfc9110.pdf#page=125",
-    "rfc9110.pdf#page=18"
+    "rfc9110.pdf#page=81",
+    "rfc9110.pdf#page=140"
    ]
   },
   {
@@ -1496,9 +1496,9 @@
    "retrieved": [
     "rfc9110.pdf#page=69",
     "rfc9110.pdf#page=108",
-    "rfc9110.pdf#page=107",
-    "rfc9110.pdf#page=107",
-    "rfc9110.pdf#page=106"
+    "rfc9110.pdf#page=68",
+    "rfc9110.pdf#page=106",
+    "rfc9110.pdf#page=107"
    ]
   },
   {
@@ -1527,11 +1527,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9110.pdf#page=105",
-    "rfc9110.pdf#page=105",
     "rfc9111.pdf#page=10",
+    "rfc9110.pdf#page=105",
+    "rfc9110.pdf#page=105",
     "rfc9110.pdf#page=104",
-    "rfc9111.pdf#page=17"
+    "rfc9111.pdf#page=10"
    ]
   },
   {
@@ -1562,10 +1562,10 @@
    "error": false,
    "retrieved": [
     "rfc9110.pdf#page=79",
+    "rfc9110.pdf#page=79",
     "rfc9110.pdf#page=49",
     "rfc9110.pdf#page=80",
-    "rfc9110.pdf#page=50",
-    "rfc9110.pdf#page=159"
+    "docs.python.org/3/library/sqlite3.html"
    ]
   },
   {
@@ -1598,7 +1598,7 @@
     "rfc9111.pdf#page=14",
     "rfc9111.pdf#page=12",
     "rfc9111.pdf#page=12",
-    "rfc9111.pdf#page=12"
+    "rfc9111.pdf#page=13"
    ]
   },
   {
@@ -1621,18 +1621,18 @@
    "metrics": {},
    "errors": [],
    "total_ms": 0,
-   "hit_at_5": true,
+   "hit_at_5": false,
    "gold_cited": false,
    "leaked": [],
    "tenant_chunk_retrieved": false,
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9111.pdf#page=20",
     "rfc9111.pdf#page=10",
     "rfc9111.pdf#page=6",
     "rfc9111.pdf#page=16",
-    "rfc9111.pdf#page=22"
+    "rfc9111.pdf#page=20",
+    "rfc9111.pdf#page=9"
    ]
   },
   {
@@ -1663,10 +1663,10 @@
    "error": false,
    "retrieved": [
     "rfc9111.pdf#page=22",
-    "rfc9111.pdf#page=27",
-    "rfc9111.pdf#page=4",
+    "rfc9111.pdf#page=25",
     "rfc9111.pdf#page=24",
-    "rfc9111.pdf#page=25"
+    "rfc9111.pdf#page=23",
+    "rfc9111.pdf#page=6"
    ]
   },
   {
@@ -1699,8 +1699,8 @@
     "rfc9457.pdf#page=2",
     "rfc9457.pdf#page=11",
     "rfc9457.pdf#page=10",
-    "rfc9110.pdf#page=139",
-    "rfc9457.pdf#page=0"
+    "rfc9457.pdf#page=12",
+    "rfc9457.pdf#page=1"
    ]
   },
   {
@@ -1730,9 +1730,9 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9457.pdf#page=10",
     "rfc9457.pdf#page=2",
     "rfc9457.pdf#page=6",
+    "rfc9457.pdf#page=9",
     "rfc9457.pdf#page=5",
     "rfc9457.pdf#page=9"
    ]
@@ -1766,9 +1766,9 @@
    "retrieved": [
     "rfc9457.pdf#page=4",
     "rfc9457.pdf#page=7",
+    "docs.python.org/3/howto/logging.html",
     "rfc9457.pdf#page=7",
-    "rfc9457.pdf#page=6",
-    "docs.python.org/3/howto/logging.html"
+    "rfc9457.pdf#page=2"
    ]
   },
   {
@@ -2034,9 +2034,9 @@
    "retrieved": [
     "peps.python.org/pep-0008",
     "peps.python.org/pep-0008",
-    "rfc9110.pdf#page=14",
     "peps.python.org/pep-0008",
-    "peps.python.org/pep-0008"
+    "peps.python.org/pep-0008",
+    "rfc9110.pdf#page=14"
    ]
   },
   {
@@ -2135,11 +2135,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "docs.python.org/3/library/sqlite3.html",
-    "docs.python.org/3/library/sqlite3.html",
+    "docs.python.org/3/library/asyncio-task.html",
+    "docs.python.org/3/library/asyncio-task.html",
     "docs.python.org/3/library/sqlite3.html",
     "docs.python.org/3/library/asyncio-task.html",
-    "docs.python.org/3/library/asyncio-task.html"
+    "docs.python.org/3/library/sqlite3.html"
    ]
   },
   {
@@ -2237,11 +2237,11 @@
    "no_sources_shown": true,
    "error": false,
    "retrieved": [
-    "rfc9110.pdf#page=74",
+    "rfc9110.pdf#page=178",
     "rfc9110.pdf#page=75",
-    "rfc9110.pdf#page=113",
-    "rfc9110.pdf#page=40",
-    "rfc9110.pdf#page=129"
+    "rfc9110.pdf#page=129",
+    "rfc9110.pdf#page=74",
+    "rfc9110.pdf#page=113"
    ]
   }
  ]

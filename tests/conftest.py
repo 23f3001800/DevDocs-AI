@@ -28,10 +28,11 @@ os.environ["DB_PATH"] = str(_TMP / "sessions.db")
 os.environ["CHROMA_PATH"] = str(_TMP / "chroma")
 os.environ["UPLOAD_DIR"] = str(_TMP / "uploads")
 # Explicitly blank, not merely absent: pydantic-settings also reads the real
-# .env file, which does carry a GOOGLE_API_KEY. A set-but-empty environment
-# variable wins over the file, so LLMManager falls back to MockProvider and the
-# suite can never make a paid API call.
-os.environ["GOOGLE_API_KEY"] = ""
+# .env file, which does carry real keys. A set-but-empty environment variable
+# wins over the file, so LLMManager falls back to MockProvider and the suite can
+# never make a paid API call.
+for _name in ("GOOGLE_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "LANGSMITH_API_KEY"):
+    os.environ[_name] = ""
 # Both names: the suite must never send traces, even from a shell that exports them.
 for _name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2"):
     os.environ[_name] = "false"

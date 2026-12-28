@@ -539,3 +539,18 @@ def test_provider_chain_is_gemini_then_openrouter(monkeypatch):
         llm_providers.OpenRouterProvider, "__init__", lambda self, api_key=None: None
     )
     assert llm_providers.LLMManager().provider_names() == ["gemini", "openrouter"]
+
+
+def test_the_suite_never_uses_a_real_llm_key():
+    """A real key in .env must not reach the tests (conftest.py blanks them)."""
+    from app.llm_providers import LLMManager
+
+    assert [p.name for p in LLMManager().providers] == ["mock"]
+
+
+def test_hybrid_search_without_reranker_is_the_default():
+    from app.config import Settings
+
+    fields = Settings.model_fields
+    assert fields["retrieval_sparse"].default is True
+    assert fields["rerank_mode"].default == "none"

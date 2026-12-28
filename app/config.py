@@ -53,12 +53,10 @@ class Settings(BaseSettings):
     retriever_warmup_enabled: bool = False
 
     # ── Retrieval knobs ──────────────────────────────────────
-    # Every default below was chosen on DEV benchmarks, then scored once on
-    # held-out TEST sets (the earlier benchmark (git history, commit 840571d)).
-    # Dense-only won on DEV: tuned hybrid tied it (on TEST it was ~1 nDCG point
-    # ahead) and the ms-marco cross-encoder lowered nDCG while adding seconds
-    # per query, so both are opt-in.
-    retrieval_sparse: bool = False  # True → dense + BM25 fused with RRF
+    # Hybrid (dense + BM25) is on: with the same 1000/1200-character chunks it
+    # found the exact passage for 23 of 30 tuning questions, dense alone 17
+    # (docs/EVALUATION.md). The cross-encoder adds seconds per query, so it is opt-in.
+    retrieval_sparse: bool = True  # False → dense only
     rerank_mode: Literal["none", "ce", "ce+rrf"] = "none"
     retrieval_initial_k: int = Field(20, ge=1, le=200)
     # Used only when retrieval_sparse is on: the best fusion found on DEV
@@ -83,7 +81,7 @@ class Settings(BaseSettings):
     retrieval_min_cosine: float = Field(0.25, ge=0.0, le=1.0)
     chunk_size_code: int = Field(1200, ge=100)
     chunk_overlap_code: int = Field(100, ge=0)
-    chunk_size_text: int = Field(1000, ge=100)  # 1000 beat 600 on DEV
+    chunk_size_text: int = Field(1000, ge=100)  # beat 600, 512 and 240 tokens
     chunk_overlap_text: int = Field(100, ge=0)
 
     # ── Session database ─────────────────────────────────────

@@ -2,8 +2,8 @@
 
 One test of the whole system: real documents go in through the app's own
 upload and ingest API, real questions go through `/ask`, and every answer is
-checked. The app runs with its shipped defaults (dense search, 5 chunks,
-Gemini 3.5 Flash-Lite).
+checked. This run used dense search, 5 chunks and Gemini 3.5 Flash-Lite. Hybrid
+search became the default afterwards; see "Choosing chunk size and search".
 
 ## The result in short (2026-12-26)
 
@@ -110,15 +110,46 @@ fix must be deleted and ingested again.
 
 | Mode | Found | First 40 | New 60 | Time per search |
 |---|---:|---:|---:|---:|
-| **Dense (default)** | 65 | 18 | 47 | 0.3 s |
+| Dense (default at the time) | 65 | 18 | 47 | 0.3 s |
 | Hybrid (dense + BM25) | 68 | 18 | 50 | 0.3 s |
 | Dense + reranker | 66 | 17 | 49 | 1.9 s |
 | Hybrid + reranker | 70 | 19 | 51 | 3.2 s |
 
-Hybrid looks slightly better at no cost in time, but 3 questions is a small
-gap, and picking the winner here would be tuning on the test set. The default
-is unchanged. (Dense scored 66 in the final run: the index was built again, and
-approximate search varies a little.)
+Hybrid looked better, but picking a winner here would be tuning on the test set.
+So the choice was made on 30 new questions instead. (Dense scored 66 in the final
+run: the index was built again, and approximate search varies a little.)
+
+## Choosing chunk size and search
+
+30 new questions (`evals/cases_tuning.json`), written from randomly drawn
+passages, none reusing a quote from the 100. "Found" means the exact passage was
+in the text sent to the model. Smaller chunks got more slots, so every setup
+sends about 1,000 to 1,100 tokens.
+
+| Chunk size | Chunks sent | Dense | Hybrid |
+|---|---:|---:|---:|
+| **1,000 characters (text) / 1,200 (code)** | 5 | 17 / 30 | **23 / 30** |
+| 240 tokens | 5 | 17 / 30 | 22 / 30 |
+| 600 characters | 8 | 18 / 30 | 19 / 30 |
+| 512 characters | 10 | 14 / 30 | 16 / 30 |
+
+**Chosen: hybrid, with the chunk size unchanged.** Hybrid fixed 6 questions and
+broke none. 37% of the current chunks are longer than the 256 tokens MiniLM
+reads, but cutting them to fit did not help.
+
+Then the choice was scored once on the 100 (search only, no LLM):
+
+| | Dense | Hybrid |
+|---|---:|---:|
+| Right document in top 5 | 66 / 80 | **69 / 80** |
+| Exact passage in top 5 | 35 / 60 | **40 / 60** |
+| Recall@5 | 0.838 | 0.875 |
+| Precision@5 | 0.412 | 0.432 |
+| MRR@5 | 0.669 | 0.740 |
+| Search time, median | 394 ms | 414 ms |
+
+Two-document questions did not improve (1 of 5). The answers have not been
+generated or judged again with hybrid search, so 78 of 100 is still the dense score.
 
 ## How far to trust these numbers
 
@@ -164,8 +195,8 @@ ever retrieved for another. It scored Hit@5 0.957 (44 of 46) when last run local
 
 ## Earlier tuning
 
-The chunk sizes, the embedding model (MiniLM beat bge-small) and leaving
-BM25 and the reranker off came from an earlier benchmark evaluation on public
+The embedding model (MiniLM beat bge-small), the BM25 and fusion settings and
+leaving the reranker off came from an earlier benchmark evaluation on public
 question sets. That code and its results were removed to keep one clear
 evaluation. They are still in git history at commit `840571d`
 (`evals/`, `docs/EVALUATION.md`).

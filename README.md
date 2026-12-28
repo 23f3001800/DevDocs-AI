@@ -12,14 +12,14 @@
 |:---:|:---:|:---:|
 | Edge-case questions handled as expected | Right document in the 5 chunks the LLM reads | Times one user's document reached another user |
 
-Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 78 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 66 of 80, and no user ever got another user's text. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
+Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented PDFs, all ingested through the app's own API. On 100 edge-case questions, 78 behaved as expected (Claude Haiku 5.5 as judge), the right document was in the top 5 for 66 of 80, and no user ever got another user's text. These scores are from before hybrid search was turned on, which raised 66 to 69. [Evaluation](docs/EVALUATION.md) · [Scaling plan](docs/SCALING.md)
 
 ---
 
 ## How it works
 
 1. **Add a source.** Give it a GitHub repo, a docs URL or a PDF. The text is split into chunks, turned into vectors with MiniLM and stored in ChromaDB.
-2. **Ask a question.** The app finds the 5 chunks closest in meaning to your question.
+2. **Ask a question.** The app searches by meaning and by exact words, merges the two rankings and takes the best 5 chunks.
 3. **Get an answer.** Gemini writes an answer from those chunks only, streamed word by word, with the source paths listed.
 4. **If Gemini fails** before the first word, OpenRouter answers instead.
 
@@ -104,7 +104,7 @@ The Docker image runs in production mode and needs these settings:
 | `OPENROUTER_API_KEY` | Recommended | Without it there is no fallback when Gemini fails |
 | `ALLOWED_ORIGINS` | Recommended | Defaults to `*`; set it to your site's address |
 
-The app uses **about 735 MB of RAM** before any documents, so choose a host with at least 1 GB. For Google Cloud Run settings, see [docs/SCALING.md](docs/SCALING.md#on-google-cloud-run).
+The app uses **about 735 MB of RAM** before any documents (the keyword index added about 40 MB for 9,000 chunks), so choose a host with at least 1 GB. For Google Cloud Run settings, see [docs/SCALING.md](docs/SCALING.md#on-google-cloud-run).
 
 <details>
 <summary><strong>Compare hosts</strong></summary>
@@ -194,7 +194,7 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | **LLM** | Gemini, then OpenRouter (`gpt-4o-mini`) | Low cost, and answers continue when Gemini is down. No Anthropic model runs in production |
 | **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in an earlier benchmark (+0.061 nDCG@10, in git history) |
 | **Vector database** | ChromaDB | Runs inside the app, no separate server |
-| **Keyword search** (off) | BM25, `RETRIEVAL_SPARSE=true` | Slightly ahead of dense in the latest test (68 vs 65 of 80), but too close to switch on that alone |
+| **Search** | Hybrid: vectors + BM25 keywords, merged by rank (RRF) | Found the exact passage for 23 of 30 tuning questions, vectors alone 17 |
 | **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
 | **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
 | **Evaluation** | 100 edge cases through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
@@ -209,7 +209,7 @@ DevDocs-AI/
 │   ├── main.py              # FastAPI app — routes, sessions, middleware
 │   ├── chain.py             # RAG chain — retrieval → Gemini → response
 │   ├── llm_providers.py     # Gemini provider + mock fallback + streaming
-│   ├── hybrid_retriever.py  # Dense (+ optional BM25/RRF, cross-encoder)
+│   ├── hybrid_retriever.py  # Dense + BM25 merged with RRF (+ optional cross-encoder)
 │   ├── vectorstore.py       # ChromaDB + embedding cache
 │   ├── bm25_retriever.py    # Sparse-matrix BM25 + stemming tokenizer
 │   ├── chunker.py           # Language-aware text splitting
