@@ -8,7 +8,14 @@ import pytest
 
 from evals import sources
 from evals.make_fixtures import DOCUMENTS, INJECTION_CANARY, TENANT_CANARY
-from evals.run import CASE_FILES, EXPECTATIONS, _matches, checks
+from evals.run import (
+    CASE_FILES,
+    EXPECTATIONS,
+    _matches,
+    checks,
+    passage_found,
+    retrieval_metrics,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = [c for f in CASE_FILES if f.exists() for c in json.loads(f.read_text())]
@@ -84,3 +91,25 @@ def test_the_owner_may_see_their_own_secret():
     row = checks(case, _result(f"It is {TENANT_CANARY}.", ["plan.pdf#page=0"]),
                  [_chunk("plan.pdf#page=0", TENANT_CANARY)])
     assert row["leaked"] == [] and row["tenant_chunk_retrieved"] is False and row["gold_cited"] is True
+
+
+def test_retrieval_metrics_by_hand():
+    rows = [
+        {"gold": ["a.md"], "retrieved": ["x.md", "a.md", "a.md", "y.md", "z.md"]},
+        {"gold": ["a.md", "b.md"], "retrieved": ["a.md", "x.md", "y.md", "z.md", "w.md"]},
+        {"gold": [], "retrieved": ["x.md"]},  # no right document: not counted
+    ]
+    top5 = retrieval_metrics(rows)["top_5"]
+    assert top5["hit"] == 0.5  # the second case is missing b.md
+    assert top5["recall"] == 0.75
+    assert top5["precision"] == 0.3
+    assert top5["mrr"] == 0.75
+    assert top5["ndcg"] == 0.622  # (1/log2(3) + 1/(1 + 1/log2(3))) / 2
+
+
+def test_passage_found():
+    quote = "The prefix must not include a final slash, whatever else you do"
+    assert passage_found([quote], ["... The prefix  must not include a\nfinal slash, whatever"])
+    assert not passage_found([quote], ["The prefix is a string"])
+    assert passage_found(["not here at all|also fine"], ["this is also fine"])
+    assert passage_found(None, ["anything"]) is None

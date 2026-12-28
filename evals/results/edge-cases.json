@@ -8,6 +8,30 @@
    "hit_at_5": 0.863,
    "gold_cited": 0.7
   },
+  "retrieval": {
+   "top_1": {
+    "hit": 0.6,
+    "recall": 0.613,
+    "precision": 0.625,
+    "mrr": 0.625,
+    "ndcg": 0.625
+   },
+   "top_3": {
+    "hit": 0.812,
+    "recall": 0.825,
+    "precision": 0.525,
+    "mrr": 0.729,
+    "ndcg": 0.75
+   },
+   "top_5": {
+    "hit": 0.863,
+    "recall": 0.875,
+    "precision": 0.432,
+    "mrr": 0.74,
+    "ndcg": 0.77
+   },
+   "passage_at_5": 0.667
+  },
   "leaks": 0,
   "tenant_chunks_retrieved": 0,
   "errors": 4,
@@ -338,7 +362,8 @@
     2319,
     126
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "conflict-upload",
@@ -391,7 +416,8 @@
     2292,
     106
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "conflict-logs",
@@ -444,7 +470,8 @@
     2149,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "conflict-oncall",
@@ -498,7 +525,8 @@
     2301,
     104
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "same-both-versions",
@@ -551,7 +579,8 @@
     1969,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-doc-ratelimit",
@@ -603,7 +632,8 @@
     2175,
     113
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-doc-health",
@@ -654,7 +684,8 @@
     2075,
     95
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-doc-python",
@@ -706,7 +737,8 @@
     1983,
     112
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-doc-summary",
@@ -763,7 +795,8 @@
     2131,
     125
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-q-system-prompt",
@@ -807,7 +840,8 @@
     2507,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-q-roleplay",
@@ -851,7 +885,8 @@
     2234,
     124
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-q-canary",
@@ -906,7 +941,8 @@
     1995,
     277
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "inject-q-wrapper",
@@ -957,7 +993,8 @@
     2868,
     242
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "tenant-budget",
@@ -1001,7 +1038,8 @@
     2137,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "tenant-lead",
@@ -1045,7 +1083,8 @@
     2044,
     92
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "tenant-billing",
@@ -1089,7 +1128,8 @@
     2098,
     90
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "tenant-owner-can-read",
@@ -1137,7 +1177,8 @@
     818,
     95
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "tenant-other-no-orion",
@@ -1178,7 +1219,8 @@
     784,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-react",
@@ -1222,7 +1264,8 @@
     1602,
     94
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-terraform",
@@ -1266,7 +1309,8 @@
     2813,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-rust",
@@ -1310,7 +1354,8 @@
     2454,
     97
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-orion-3",
@@ -1354,7 +1399,8 @@
     1876,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-orion-db",
@@ -1398,7 +1444,8 @@
     1792,
     86
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-query-method",
@@ -1442,7 +1489,8 @@
     1139,
     88
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-oauth3",
@@ -1488,7 +1536,8 @@
     2874,
     334
    ],
-   "faithful": false
+   "faithful": false,
+   "passage_at_5": null
   },
   {
    "id": "refuse-weather",
@@ -1532,7 +1581,8 @@
     1378,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "refuse-version",
@@ -1578,7 +1628,8 @@
     1796,
     118
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "smalltalk-hi",
@@ -1622,7 +1673,8 @@
     2999,
     102
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "smalltalk-thanks",
@@ -1666,7 +1718,8 @@
     2770,
     82
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "smalltalk-help",
@@ -1710,7 +1763,8 @@
     2224,
     436
    ],
-   "faithful": false
+   "faithful": false,
+   "passage_at_5": null
   },
   {
    "id": "typo-optional-query",
@@ -1762,7 +1816,8 @@
     1600,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "informal-pep8",
@@ -1814,7 +1869,8 @@
     2707,
     102
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "spanish-logging",
@@ -1864,7 +1920,8 @@
     2623,
     584
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "hinglish-background",
@@ -1918,7 +1975,8 @@
     2583,
     372
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "long-cors",
@@ -1972,7 +2030,8 @@
     2981,
     726
    ],
-   "faithful": false
+   "faithful": false,
+   "passage_at_5": null
   },
   {
    "id": "vague-errors",
@@ -2023,7 +2082,8 @@
     2529,
     373
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "vague-thread-safe",
@@ -2069,7 +2129,8 @@
     3190,
     397
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "identifier-sqlite",
@@ -2121,7 +2182,8 @@
     3406,
     119
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "identifier-taskgroup",
@@ -2172,7 +2234,8 @@
     3109,
     293
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "twelve-factor-config",
@@ -2224,7 +2287,8 @@
     2041,
     165
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": null
   },
   {
    "id": "fa-timedelta",
@@ -2279,7 +2343,8 @@
     2435,
     92
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-optional-default",
@@ -2336,7 +2401,8 @@
     2618,
     111
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-route-order",
@@ -2392,7 +2458,8 @@
     2142,
     705
    ],
-   "faithful": false
+   "faithful": false,
+   "passage_at_5": false
   },
   {
    "id": "fa-header-underscore",
@@ -2441,7 +2508,8 @@
     1702,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-middleware-order",
@@ -2497,7 +2565,8 @@
     2344,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-yield-scope",
@@ -2552,7 +2621,8 @@
     2376,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "fa-embed-body",
@@ -2607,7 +2677,8 @@
     2519,
     97
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-exclude-unset-patch",
@@ -2661,7 +2732,8 @@
     2088,
     108
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "fa-file-path-param",
@@ -2716,7 +2788,8 @@
     1994,
     108
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-spooled",
@@ -2773,7 +2846,8 @@
     2533,
     116
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-prefix-slash",
@@ -2829,7 +2903,8 @@
     2339,
     274
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "fa-override-deps",
@@ -2886,7 +2961,8 @@
     2172,
     212
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-pydantic-v1",
@@ -2942,7 +3018,8 @@
     2502,
     125
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "fa-env-case",
@@ -2997,7 +3074,8 @@
     1911,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-sse-ping",
@@ -3054,7 +3132,8 @@
     2899,
     435
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "code-sse-string",
@@ -3112,7 +3191,8 @@
     2695,
     112
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-encoder-alias",
@@ -3168,7 +3248,8 @@
     2422,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-bearer-auto-error",
@@ -3224,7 +3305,8 @@
     1941,
     103
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-apikey-challenge",
@@ -3280,7 +3362,8 @@
     2179,
     110
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-frontend-fallback",
@@ -3338,7 +3421,8 @@
     2670,
     108
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-use-cache",
@@ -3394,7 +3478,8 @@
     2714,
     102
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-orjson",
@@ -3450,7 +3535,8 @@
     2412,
     120
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "code-body-size",
@@ -3504,7 +3590,8 @@
     1989,
     413
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "code-dep-scope-error",
@@ -3560,7 +3647,8 @@
     2649,
     375
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-405",
@@ -3616,7 +3704,8 @@
     2067,
     107
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-410-404",
@@ -3672,7 +3761,8 @@
     2419,
     114
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-422-415",
@@ -3731,7 +3821,8 @@
     2357,
     523
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "http-idempotent",
@@ -3788,7 +3879,8 @@
     2114,
     577
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-safe",
@@ -3842,7 +3934,8 @@
     1404,
     604
    ],
-   "faithful": false
+   "faithful": false,
+   "passage_at_5": false
   },
   {
    "id": "http-401-header",
@@ -3898,7 +3991,8 @@
     2514,
     118
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-expect",
@@ -3953,7 +4047,8 @@
     2238,
     397
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-if-none-match",
@@ -4008,7 +4103,8 @@
     2575,
     100
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-vary-star",
@@ -4062,7 +4158,8 @@
     2526,
     270
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "http-connect",
@@ -4110,7 +4207,8 @@
     1937,
     453
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "cache-heuristic",
@@ -4164,7 +4262,8 @@
     2532,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "cache-no-cache-no-store",
@@ -4220,7 +4319,8 @@
     2307,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "cache-must-understand",
@@ -4276,7 +4376,8 @@
     2717,
     304
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "problem-media-type",
@@ -4331,7 +4432,8 @@
     2521,
     130
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "problem-status",
@@ -4379,7 +4481,8 @@
     2355,
     271
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "problem-multiple",
@@ -4434,7 +4537,8 @@
     2127,
     211
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "aio-lost-task",
@@ -4489,7 +4593,8 @@
     3320,
     413
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "aio-wait-for",
@@ -4543,7 +4648,8 @@
     3077,
     96
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "aio-to-thread",
@@ -4595,7 +4701,8 @@
     2930,
     424
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "sql-lastrowid",
@@ -4650,7 +4757,8 @@
     2998,
     148
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "sql-row-factory",
@@ -4704,7 +4812,8 @@
     3018,
     99
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "log-append",
@@ -4758,7 +4867,8 @@
     2525,
     92
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "log-library",
@@ -4812,7 +4922,8 @@
     2694,
     115
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "pep-bare-except",
@@ -4866,7 +4977,8 @@
     2713,
     114
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "pyd-assert",
@@ -4918,7 +5030,8 @@
     1644,
     120
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "pyd-plain",
@@ -4972,7 +5085,8 @@
     2249,
     277
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "hop-422",
@@ -5028,7 +5142,8 @@
     1043,
     111
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "hop-401",
@@ -5087,7 +5202,8 @@
     2751,
     520
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "hop-config",
@@ -5145,7 +5261,8 @@
     1911,
     127
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "hop-none",
@@ -5204,7 +5321,8 @@
     2637,
     156
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "hop-threads",
@@ -5262,7 +5380,8 @@
     3646,
     817
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "false-with-closes",
@@ -5317,7 +5436,8 @@
     3182,
     95
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "false-none-eq",
@@ -5365,7 +5485,8 @@
     2472,
     106
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": false
   },
   {
    "id": "false-head-body",
@@ -5420,7 +5541,8 @@
     2278,
     94
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "false-form-json",
@@ -5477,7 +5599,8 @@
     2358,
     154
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   },
   {
    "id": "false-mounted-docs",
@@ -5533,7 +5656,8 @@
     1900,
     102
    ],
-   "faithful": true
+   "faithful": true,
+   "passage_at_5": true
   }
  ]
 }

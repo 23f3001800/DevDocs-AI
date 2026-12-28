@@ -27,6 +27,22 @@ Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented 
 
 ---
 
+## Evaluation results
+
+100 difficult questions through the real app: conflicting versions, prompt injection, two users, typos, missing answers and facts from code, RFCs and docs.
+
+| Search (top 5) | | Answers | |
+|---|---:|---|---:|
+| Hit rate | 86.3% | Behaved as expected | 81% |
+| Recall | 87.5% | Faithful (no unsupported claims) | 95% |
+| Precision | 43.2% | Expected facts given | 80% |
+| MRR | 0.74 | Correctly said "not in the documents" | 13 of 13 |
+| Exact passage found | 40 of 60 | Typical answer time | 2.7 s |
+
+**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)
+
+---
+
 ## Quick start
 
 **1. Install**
@@ -195,9 +211,9 @@ cloud-metadata addresses are rejected) before the server makes any network call.
 | **Embeddings** | all-MiniLM-L6-v2 | Beat bge-small-en-v1.5 in an earlier benchmark (+0.061 nDCG@10, in git history) |
 | **Vector database** | ChromaDB | Runs inside the app, no separate server |
 | **Search** | Hybrid: vectors + BM25 keywords, merged by rank (RRF) | Found the exact passage for 23 of 30 tuning questions, vectors alone 17 |
-| **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Lowered quality on developer Q&A and took seconds per question |
+| **Reranker** (off) | ms-marco cross-encoder, `RERANK_MODE=ce` | Found 2 more of 80 documents, but made search about 10 times slower |
 | **Backend** | FastAPI + SQLite | Streaming, with chats and usage in one file |
-| **Evaluation** | 100 edge cases through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
+| **Evaluation** | 100 questions through the real API; Claude Haiku 5.5 as judge | The judge comes from a different company than the model it grades |
 | **CI** | GitHub Actions | Lint → tests → retrieval gate (Hit@5, user isolation) → Docker build |
 
 <details>
@@ -208,13 +224,14 @@ DevDocs-AI/
 ├── app/
 │   ├── main.py              # FastAPI app — routes, sessions, middleware
 │   ├── chain.py             # RAG chain — retrieval → Gemini → response
-│   ├── llm_providers.py     # Gemini provider + mock fallback + streaming
+│   ├── llm_providers.py     # Gemini, OpenRouter fallback, mock without keys
 │   ├── hybrid_retriever.py  # Dense + BM25 merged with RRF (+ optional cross-encoder)
 │   ├── vectorstore.py       # ChromaDB + embedding cache
 │   ├── bm25_retriever.py    # Sparse-matrix BM25 + stemming tokenizer
 │   ├── chunker.py           # Language-aware text splitting
 │   ├── loaders.py           # GitHub, URL, PDF document loaders
 │   ├── security.py          # SSRF guard for ingest URLs
+│   ├── tracing.py           # Optional LangSmith traces
 │   ├── models.py            # Pydantic response schemas
 │   ├── config.py            # Validated settings + fail-closed prod checks
 │   ├── database.py          # SQLite — per-session usage, sources, chat history
@@ -225,20 +242,26 @@ DevDocs-AI/
 │   └── app.js               # SSE client + markdown render
 ├── evals/
 │   ├── run.py               # The evaluation: ingest via the API, ask /ask, check, judge
-│   ├── cases_manual.json    # 40 hand-written edge cases (the answer key; never ingested)
+│   ├── cases_manual.json    # 40 edge cases (the answer key; never ingested)
 │   ├── cases_passages.json  # 60 cases written from the source text, with evidence quotes
+│   ├── cases_tuning.json    # 30 separate questions used to choose the search settings
 │   ├── sources.py           # The corpus: repo, PDFs, web pages, fixture uploads
 │   ├── make_fixtures.py     # Builds the invented PDFs (conflict, injection, secret)
 │   ├── fixtures/            # Those PDFs
 │   └── results/             # One row per question: answer, sources, tokens, timings
 ├── docs/                    # EVALUATION.md + SCALING.md
 ├── scripts/
-│   └── ingest.py            # CLI ingestion tool
+│   ├── ingest.py            # CLI ingestion tool
+│   ├── deploy_hf_space.py   # Deploys to a Hugging Face Space
+│   └── azure-setup.sh       # Azure setup (manual deploys only)
 ├── tests/
 │   ├── conftest.py          # Temp DB/Chroma isolation for the whole suite
 │   ├── test_api.py          # API integration tests
 │   ├── test_units.py        # Offline unit tests
 │   ├── test_retrieval.py    # RRF fusion + rerank ordering + chunk IDs
+│   ├── test_ingest_pipeline.py # Encoding, repo limits, symlinks, stale versions
+│   ├── test_review_fixes.py # Limits, deletion, timeouts, sources shown
+│   ├── test_tracing.py      # What traces may and may not contain
 │   ├── test_eval_harness.py # Case files valid, answer key never ingested, leak checks work
 │   └── test_stream.py       # SSE framing + stream fallback
 ├── .github/workflows/ci.yml # CI/CD pipeline
@@ -257,6 +280,8 @@ DevDocs-AI/
 
 - **One instance only.** Documents, chats, job status and metrics live on one machine. The plan to grow is in [docs/SCALING.md](docs/SCALING.md).
 - **Weak spots the evaluation found.** Search is the weak part: it found the exact passage for 40 of 60 questions, and questions that need two documents mostly fail (1 of 5). When it finds the passage and Gemini finishes, the answer is right. Gemini cut 4 of 100 answers short with a 503. Vague and non-English questions are also weaker. See [docs/EVALUATION.md](docs/EVALUATION.md).
+- **Follow-up questions ignore the chat.** Each question is searched on its own, so "what about in Python?" loses its context.
+- **Old indexes must be rebuilt.** Chroma keeps the search width an index was created with. If yours is from before December 26, 2026, delete `CHROMA_PATH` and ingest again.
 - **A session is a cookie, not an account.** It cannot be forged, but anyone who steals it has that session, and clearing cookies loses the documents and chats.
 - **URL safety check has a small gap.** Private addresses are blocked, but the address is looked up again when the page is fetched (DNS rebinding).
 

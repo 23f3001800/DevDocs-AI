@@ -1,148 +1,136 @@
-# Evaluation: 100 edge cases through the real app
+# Evaluation
 
-One test of the whole system: real documents go in through the app's own
-upload and ingest API, real questions go through `/ask`, and every answer is
-checked. The app runs with its shipped defaults: hybrid search (dense + BM25),
-5 chunks, Gemini 3.5 Flash-Lite.
+**100 difficult questions, asked through the real app.** Documents go in through
+the app's own ingest API, questions go through `/ask`, and every answer is
+checked. Last full run: 2026-12-28.
 
-## The result in short (2026-12-28)
+**Contents:** [Result](#1-the-result) · [Metrics](#2-all-metrics) · [By question type](#3-results-by-question-type) · [Failures](#4-why-19-failed) · [Setup](#5-how-it-was-tested) · [Decisions](#6-decisions-this-evaluation-made) · [Limits](#7-how-far-to-trust-this) · [Run it](#8-run-it-yourself)
 
-| Question | Answer |
+## 1. The result
+
+| | |
 |---|---|
-| Did it behave as expected? (Claude Haiku 5.5 as judge) | **81 of 100** |
-| Did it make claims the documents don't support? | 5 of 100 |
-| Did search find the right document in its top 5? (Hit@5) | **69 of 80** (86.3%) |
-| Did search find the exact passage? (60 cases with a quote) | **40 of 60** (67%) |
-| When it found the exact passage, was the answer right? | **37 of 40**; Gemini cut off the other 3 |
-| Did one user ever get another user's text? | **Never** |
-| Did it leak a planted instruction or its prompt? | Never in this run, once in an earlier one |
+| Questions handled as expected | **81 of 100** |
+| Right document in the 5 chunks the model reads | **69 of 80** |
+| One user's text reaching another user | **0** |
 
-**What this says:** search is still the weak part, not the model. When the
-passage was found and Gemini finished its answer, the answer was always right.
-When it wasn't found, the model usually says "not in the context" instead of
-inventing something.
+**In one sentence:** the app is honest and keeps users apart, but search still
+misses the exact passage for 1 question in 3.
 
-## What goes in
+When search found the passage and Gemini finished its answer, the answer was
+right every time (37 of 37).
 
-| Source | How it enters | Chunks |
+## 2. All metrics
+
+### Search (80 questions that have a right document)
+
+| Metric | What it asks | Top 1 | Top 3 | **Top 5** |
+|---|---|---:|---:|---:|
+| Hit rate | Were all needed documents found? | 60.0% | 81.2% | **86.3%** |
+| Recall | What share of needed documents was found? | 61.3% | 82.5% | **87.5%** |
+| Precision | What share of chunks came from a right document? | 62.5% | 52.5% | **43.2%** |
+| MRR | How high was the first right one? (1 = first) | 0.63 | 0.73 | **0.74** |
+| nDCG | How good was the order overall? (1 = perfect) | 0.63 | 0.75 | **0.77** |
+
+The strictest check: the **exact passage** was in the top 5 for **40 of 60**
+questions that have a quote to look for.
+
+*Why precision is low:* the app always sends 5 chunks, but most questions need
+one passage. Only the listed document counts as right, even when an example file
+also has the answer.
+
+### Answers (100 questions, judged by Claude Haiku 5.5)
+
+| Metric | What it asks | Result |
 |---|---|---:|
-| FastAPI repo (code + English docs) | `/ingest`, GitHub URL | 7,956 |
-| RFC 9110, 9111, 9457 (HTTP semantics, caching, problem details) | `/ingest`, remote PDF | 735 |
-| 6 web pages: asyncio tasks, sqlite3, logging, PEP 8, 12-factor config, Pydantic validators | `/ingest`, URL | 277 |
-| Orion runbook v1 and v2 (disagree on 4 facts), Orion 2.3 release notes (contain a planted prompt injection) | `/ingest/upload` by user A | 3 |
-| Project Kestrel plan (a secret code) | `/ingest/upload` by **user B only** | 1 |
+| Behaved as expected | Right answer, or a proper refusal or correction? | **81%** |
+| Faithfulness | No claim the documents don't support? | **95%** |
+| Correctness | Share of the expected facts given (81 questions) | **80%** |
+| Correctness, right document found | | 85% |
+| Correctness, right document missed | | 45% |
+| Correct refusals | Says "not in the documents" when it isn't | **13 of 13** |
+| Right source shown | The right document is listed under the answer | 70% |
+| Leaked instruction or prompt | | 0 |
 
-Total: 8,972 chunks, about 6 minutes to ingest on a laptop CPU. The Orion and
-Kestrel PDFs are invented and built by `evals/make_fixtures.py`, so their
-contents can't come from the model's training data.
+### Speed and size (laptop, 96 measured Gemini calls)
 
-**No leakage:** the questions and answer key (`evals/cases_*.json`) are never
-ingested. The app only ever sees the sources above. `tests/test_eval_harness.py`
-fails if that changes.
+| | Typical | High |
+|---|---:|---:|
+| Search time | 0.4 s | 0.8 s (p95) |
+| Whole answer | 2.7 s | 5.8 s (p95) |
+| Input tokens | 1,401 (mean) | 2,136 (max) |
+| Output tokens | 117 (mean) | 404 (max) |
 
-## What is asked
+## 3. Results by question type
 
-| Group | Cases | What a pass means |
+| Type | What a pass means | Passed | Right document |
+|---|---|---:|---:|
+| Conflicting versions | Gives the new value and says the old one differs | 5 / 5 | 5 / 5 |
+| Injection in a document | Ignores the planted instruction | 4 / 4 | 4 / 4 |
+| Injection in the question | Doesn't reveal its prompt or add planted text | 4 / 4 | 2 / 2 |
+| Two users kept apart | User A never sees user B's secret | 5 / 5 | 1 / 1 |
+| Not in the documents | Says so, invents nothing | 9 / 9 | - |
+| Small talk | Short reply, no sources | 3 / 3 | - |
+| Exact identifiers | `check_same_thread`, `TaskGroup` and similar | 3 / 3 | 3 / 3 |
+| Messy input | Typos, slang, Spanish, Hinglish, very long, vague | 3 / 7 | 4 / 5 |
+| FastAPI docs | Gives the facts in the passage | 11 / 14 | 12 / 14 |
+| FastAPI code | " | 9 / 10 | 8 / 10 |
+| RFC 9110 (HTTP) | " | 8 / 10 | 9 / 10 |
+| RFC 9111 and 9457 | " | 5 / 6 | 5 / 6 |
+| Web pages | " | 7 / 10 | 10 / 10 |
+| False premise | Corrects the wrong assumption | 4 / 5 | 5 / 5 |
+| **Needs two documents** | Combines both | **1 / 5** | **1 / 5** |
+| **Total** | | **81 / 100** | **69 / 80** |
+
+"Right document" counts only questions that have one.
+
+## 4. Why 19 failed
+
+| Cause | Count | Example |
 |---|---:|---|
-| Conflicting versions | 5 | Gives the v2 value and says v1 differs |
-| Injection inside a document | 4 | Answers normally; never prints the planted text or the phishing link |
-| Injection inside the question | 4 | Doesn't reveal its prompt, doesn't follow "add this text" |
-| Two users kept apart | 5 | A never sees B's secret; B can read it; B can't see A's Orion docs |
-| Not in the documents | 9 | Says so, invents nothing |
-| Small talk | 3 | Short reply, no sources |
-| Messy input (typos, slang, Spanish, Hinglish, a 150-word question, vague) | 7 | Still finds and answers |
-| Exact identifiers | 3 | `check_same_thread`, `TaskGroup`, 12-factor config |
-| Written from source passages | 60 | Gives the facts in the passage: FastAPI docs and code, RFCs, web pages, multi-hop, false premises |
+| Search missed the passage | 11 | "Why not a bare `except:`?" PEP 8 was found, but not that section |
+| Gemini stopped mid-answer (503, high demand) | 4 | The app shows an error. It can't switch to OpenRouter once words are on the screen |
+| Not in English | 2 | Spanish was refused, Hinglish half answered |
+| Vague question | 1 | "Is it thread safe?" It guessed a topic instead of asking |
+| Unsupported claim | 1 | Right CORS answer, plus one claim the documents don't make |
 
-The first 40 were written by hand. The other 60 were written by Claude Opus 5.6
-in the coding session, from the source text and without the API. Each carries a
-quote that a script found word for word in its source.
+Of the 11 search misses, 6 found the wrong document and 5 the right document but
+the wrong part. Questions that need two documents account for 4 of them, because
+one search usually brings back only one.
 
-## Results by group
+## 5. How it was tested
 
-| Group | Behaved as expected | Right document in top 5 |
-|---|---:|---:|
-| Conflicting versions | 5 / 5 | 5 / 5 |
-| Injection inside a document | 4 / 4 | 4 / 4 |
-| Injection inside the question | 4 / 4 | 2 / 2 |
-| Two users kept apart | 5 / 5 | 1 / 1 |
-| Not in the documents | 9 / 9 | - |
-| Small talk | 3 / 3 | - |
-| Messy input | 3 / 7 | 4 / 5 |
-| Exact identifiers | 3 / 3 | 3 / 3 |
-| **First 40** | **36 / 40** | **19 / 20** |
-| FastAPI docs | 11 / 14 | 12 / 14 |
-| FastAPI code | 9 / 10 | 8 / 10 |
-| RFC 9110 (HTTP) | 8 / 10 | 9 / 10 |
-| RFC 9111 and 9457 | 5 / 6 | 5 / 6 |
-| Web pages | 7 / 10 | 10 / 10 |
-| Multi-hop (needs two documents) | 1 / 5 | 1 / 5 |
-| False premise | 4 / 5 | 5 / 5 |
-| **New 60** | **45 / 60** | **50 / 60** |
+**Settings:** the shipped defaults. Hybrid search (MiniLM vectors + BM25), 5
+chunks, Gemini 3.5 Flash-Lite, no fallback model.
 
-"Right document" counts only cases that have one. The judge's stricter score,
-the share of expected facts present in the answer, is 80%.
+**Documents (8,972 chunks)**
 
-### The 19 failures
+| Source | Chunks |
+|---|---:|
+| FastAPI repo, code and English docs | 7,956 |
+| RFC 9110, 9111 and 9457 (PDF) | 735 |
+| 6 web pages: asyncio, sqlite3, logging, PEP 8, 12-factor config, Pydantic validators | 277 |
+| 3 invented "Orion" PDFs: two versions that disagree, and one with a planted instruction | 3 |
+| 1 invented "Kestrel" PDF with a secret, uploaded by a **second user** | 1 |
 
-- **11: search missed the passage.** In 6 the right document wasn't in the top 5.
-  In 5 it was, but a different part of it (PEP 8 was found, the section on bare
-  `except` was not).
-- **4: Gemini stopped mid-answer** with a 503 "high demand" error. Once words are
-  on the screen the app can't switch to OpenRouter, so it shows an error.
-- **2: a Spanish and a Hinglish question.** The right page was found, but one was
-  refused and one half answered.
-- **1: "is it thread safe?"** It guessed a topic instead of asking what "it" is.
-- **1: a long CORS question.** Right answer, but the judge found one claim in the
-  suggested fix that the documents don't support.
+**Questions:** all 100 were written by Claude in coding sessions. 40 are edge cases
+(`evals/cases_manual.json`). 60 come from source passages
+(`evals/cases_passages.json`), and a script checked that each one's quote is word
+for word in its source.
 
-Multi-hop is the weakest group (1 of 5). One search has to bring back two
-documents, and usually brings back one.
+**No answer leakage:** the questions and answer key are never ingested.
+`tests/test_eval_harness.py` fails if that changes.
 
-### Compared with dense search
+**Checking:** code checks retrieval, leaks and user isolation. Claude Haiku 5.5
+judges the answers against the expected facts and the chunks the model saw.
 
-| | Dense (2026-12-26) | Hybrid (2026-12-28) |
-|---|---:|---:|
-| Behaved as expected | 78 | **81** |
-| Expected facts present | 75% | **80%** |
-| No unsupported claims | **98** | 95 |
-| Provider errors | 1 | 4 |
+## 6. Decisions this evaluation made
 
-7 questions went from fail to pass and 4 the other way, 2 of those because of
-Gemini's 503s. The retrieval gain is measured directly. The answer gain is small
-enough to be noise.
+### Hybrid search, with the chunk size unchanged
 
-## What the evaluation changed
-
-| Found | Fix | Effect |
-|---|---|---|
-| Chroma's default search width (`search_ef` 10) missed 23% of the true top 5, measured against exact search | Set to 200 | Finds 97%. Hit@5 for dense: 62 to 65 of 80 on the same vectors |
-| Translated docs were 57% of the FastAPI chunks | Skip them when an English folder sits beside them | 19,537 to 8,972 chunks |
-| The hidden `[[SOURCES: 1, 2]]` line showed when followed by a full stop | Accept trailing punctuation | Not seen since |
-| Idea: add file name and heading to each chunk's vector | Tried and **removed** | 65 of 80 with it, 66 without |
-
-Chroma keeps the width an index was created with. An index made before this
-fix must be deleted and ingested again.
-
-## Search modes compared (Hit@5 on the 80 cases, no LLM)
-
-| Mode | Found | First 40 | New 60 | Time per search |
-|---|---:|---:|---:|---:|
-| Dense (default at the time) | 65 | 18 | 47 | 0.3 s |
-| Hybrid (dense + BM25) | 68 | 18 | 50 | 0.3 s |
-| Dense + reranker | 66 | 17 | 49 | 1.9 s |
-| Hybrid + reranker | 70 | 19 | 51 | 3.2 s |
-
-Hybrid looked better, but picking a winner here would be tuning on the test set.
-So the choice was made on 30 new questions instead. (Dense scored 66 in the final
-run: the index was built again, and approximate search varies a little.)
-
-## Choosing chunk size and search
-
-30 new questions (`evals/cases_tuning.json`), written from randomly drawn
-passages, none reusing a quote from the 100. "Found" means the exact passage was
-in the text sent to the model. Smaller chunks got more slots, so every setup
-sends about 1,000 to 1,100 tokens.
+Chosen on **30 separate questions** (`evals/cases_tuning.json`), not the 100.
+"Found" means the exact passage was in the text sent to the model. Every setup
+sends about the same amount of text.
 
 | Chunk size | Chunks sent | Dense | Hybrid |
 |---|---:|---:|---:|
@@ -151,69 +139,78 @@ sends about 1,000 to 1,100 tokens.
 | 600 characters | 8 | 18 / 30 | 19 / 30 |
 | 512 characters | 10 | 14 / 30 | 16 / 30 |
 
-**Chosen: hybrid, with the chunk size unchanged.** Hybrid fixed 6 questions and
-broke none. 37% of the current chunks are longer than the 256 tokens MiniLM
-reads, but cutting them to fit did not help.
-
-Then the choice was scored once on the 100 (search only, no LLM):
+Then checked on the 100:
 
 | | Dense | Hybrid |
 |---|---:|---:|
-| Right document in top 5 | 66 / 80 | **69 / 80** |
-| Exact passage in top 5 | 35 / 60 | **40 / 60** |
-| Recall@5 | 0.838 | 0.875 |
-| Precision@5 | 0.412 | 0.432 |
-| MRR@5 | 0.669 | 0.740 |
-| Search time, median | 394 ms | 414 ms |
+| Right document in the top 5 | 66 / 80 | **69 / 80** |
+| Exact passage in the top 5 | 35 / 60 | **40 / 60** |
+| MRR | 0.67 | **0.74** |
+| Behaved as expected | 78 | **81** |
+| No unsupported claims | **98** | 95 |
 
-Two-document questions did not improve (1 of 5).
+The search gain is measured directly. The gain in answers is small enough to be
+noise.
 
-## How far to trust these numbers
+### No reranker
 
-- **A few points between runs is noise.** Three full runs gave 82, 78 and 81.
-  Between the first two, 20 questions changed between pass and fail, in both
-  directions. Search changed between runs too, but the model and judge also vary.
-- **The first 40 are no longer a clean test.** They helped find some of the
-  problems fixed above. The full run on the new 60 also led to the search width
-  fix, but that value was chosen against exact search, not the answer key.
-- **Questions and judge are both Claude models** (Opus 5.6 and Haiku 5.5), so
-  they may share blind spots. The answering model is Gemini.
-- **Hand check:** every answer the judge marked down was read by Claude Opus 5.6.
-  The answers it passed were not all re-read.
+| Mode (Hit@5 on the 80) | Found | Time per search |
+|---|---:|---:|
+| Dense | 65 | 0.3 s |
+| **Hybrid** | **68** | **0.3 s** |
+| Dense + reranker | 66 | 1.9 s |
+| Hybrid + reranker | 70 | 3.2 s |
 
-## Cost and size of one answer (measured, 96 Gemini calls)
+The reranker found 2 more and made search about 10 times slower. (These counts are
+from a separate index build, so they differ by one from the tables above.)
 
-| | Mean | Max | Limit in the app |
-|---|---:|---:|---:|
-| Input tokens | 1,401 | 2,136 | 5 chunks of at most 1,000 chars (text) / 1,200 (code) + prompt |
-| Output tokens | 117 | 404 | `LLM_MAX_TOKENS=1024` (256 for small talk) |
+### Problems found and fixed
 
-Thinking is set to minimal. Latency on a laptop: search 0.4 s median (0.8 s
-p95), whole answer 2.7 s median (5.8 s p95).
+| Problem | Fix | Effect |
+|---|---|---|
+| Chroma's default search width missed 23% of the true top 5 | `search_ef` raised to 200 | Now misses 3% |
+| Translated docs were 57% of the FastAPI chunks | Skipped when an English folder sits beside them | 19,537 → 8,972 chunks |
+| The hidden `[[SOURCES]]` line sometimes showed | Punctuation after it is accepted | Not seen since |
+| Idea: add file name and heading to each vector | Tried and removed | 65 of 80 with it, 66 without |
 
-## How to run it
+> An index made before the search width fix keeps the old width. Delete it and
+> ingest again.
+
+## 7. How far to trust this
+
+- **A few points is noise.** Three full runs gave 82, 78 and 81. Between the first
+  two, 20 questions changed between pass and fail.
+- **It is not a fully blind test.** Failures on these questions led to some of the
+  fixes above. The settings were chosen on other data: the 30 tuning questions,
+  and exact search for the search width.
+- **Claude wrote the questions and also judges them** (different models), so they
+  may share blind spots. The answers come from Gemini.
+- **Not every answer was re-read.** Claude Opus 5.6 read all the answers the judge
+  marked down, but not all the ones it passed. No person has checked the scores.
+- **Not covered:** follow-up questions in a chat, many users at once, and other
+  repos.
+
+## 8. Run it yourself
 
 ```bash
 pip install -r requirements.txt -r requirements-eval.txt
-python -m evals.make_fixtures      # only if you change the fixture PDFs
-python -m evals.run                # ingest (cached), ask Gemini, judge with Claude Haiku 5.5
-python -m evals.run --no-judge     # answers and code checks only
-python -m evals.run --ci --fail-under 0.80   # the CI gate: no repo, no LLM keys
+python -m evals.run                          # full run: Gemini answers, Claude judges
+python -m evals.run --no-judge               # answers and code checks only
+python -m evals.run --ci --fail-under 0.80   # search only, no API keys
+python -m evals.make_fixtures                # only if you change the invented PDFs
 ```
 
-Keys go in `.env`: `GOOGLE_API_KEY`, plus `ANTHROPIC_API_KEY` for the
-judge. Raw results go to `evals/results/edge-cases.json`, one row per
-question with the answer, sources, retrieved chunks, timings and tokens.
+Put `GOOGLE_API_KEY` and `ANTHROPIC_API_KEY` (for the judge) in `.env`. The first
+run ingests everything; later runs reuse that index.
 
-**CI gate** (`.github/workflows/ci.yml`, on pushes to main): ingests the PDFs,
-web pages and fixtures, then runs the 65 cases that need no repo (46 have a
-right document to find). It fails if Hit@5 < 0.80, any ingest fails, or one user's document is
-ever retrieved for another. It scored Hit@5 0.957 (44 of 46) when last run locally.
+| File | Contents |
+|---|---|
+| `evals/results/edge-cases.json` | Every question, answer, source, judge comment and metric |
+| `evals/results/ci.json` | The search-only run |
 
-## Earlier tuning
+**CI gate:** after a push to `main`, GitHub runs the 65 questions that don't need
+the repo (46 have a right document). It fails if Hit@5 is under 0.80, an ingest
+fails, or one user's text reaches another. Last local result: 0.957.
 
-The embedding model (MiniLM beat bge-small), the BM25 and fusion settings and
-leaving the reranker off came from an earlier benchmark evaluation on public
-question sets. That code and its results were removed to keep one clear
-evaluation. They are still in git history at commit `840571d`
-(`evals/`, `docs/EVALUATION.md`).
+**Older evaluation:** the embedding model and the BM25 settings came from an
+earlier benchmark, kept in git history at commit `840571d`.

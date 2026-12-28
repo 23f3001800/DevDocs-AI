@@ -15,6 +15,7 @@ ingest; delete that folder to ingest from scratch.
 
 import argparse
 import json
+import math
 import os
 import statistics
 import sys
@@ -220,6 +221,43 @@ Sources shown with the answer: {result['sources'] or "none"}"""
 
 
 # ── Summary ───────────────────────────────────────────────────
+def passage_found(evidence: list[str] | None, texts: list[str]) -> bool | None:
+    """Is every evidence quote in the retrieved text? A chunk edge may cut a
+    quote, so any 40-character piece of it counts. None if the case has no quote."""
+    if not evidence:
+        return None
+    squash = lambda t: " ".join(t.split())  # noqa: E731
+    texts = [squash(t) for t in texts]
+
+    def found(quote: str) -> bool:
+        pieces = [quote[i:i + 40] for i in range(0, max(len(quote) - 39, 1), 5)]
+        return any(p in t for p in pieces for t in texts)
+
+    return all(any(found(squash(q)) for q in e.split("|")) for e in evidence)
+
+
+def retrieval_metrics(rows: list[dict], ks=(1, 3, 5)) -> dict:
+    """Document-level metrics over the cases that have a right document."""
+    rows = [r for r in rows if r.get("gold")]
+    out = {}
+    for k in ks:
+        totals = {"hit": 0.0, "recall": 0.0, "precision": 0.0, "mrr": 0.0, "ndcg": 0.0}
+        for r in rows:
+            gold, paths = r["gold"], r["retrieved"][:k]
+            relevant = [any(_matches(g, p) for g in gold) for p in paths]
+            found = [any(_matches(g, p) for p in paths) for g in gold]
+            # nDCG counts each right document once, at its first rank.
+            first = [next((i for i, p in enumerate(paths) if _matches(g, p)), None) for g in gold]
+            ideal = sum(1 / math.log2(i + 2) for i in range(min(len(gold), k)))
+            totals["hit"] += all(found)
+            totals["recall"] += sum(found) / len(gold)
+            totals["precision"] += sum(relevant) / k
+            totals["mrr"] += next((1 / (i + 1) for i, x in enumerate(relevant) if x), 0)
+            totals["ndcg"] += sum(1 / math.log2(i + 2) for i in first if i is not None) / ideal
+        out[f"top_{k}"] = {m: round(v / len(rows), 3) for m, v in totals.items()} if rows else None
+    return out
+
+
 def _rate(rows, key):
     vals = [r[key] for r in rows if r.get(key) is not None]
     return round(sum(vals) / len(vals), 3) if vals else None
@@ -240,6 +278,7 @@ def summarize(rows: list[dict]) -> dict:
         "questions": len(rows),
         "overall": {k: _rate(rows, k) for k in
                     ("behaviour_ok", "correctness", "faithful", "hit_at_5", "gold_cited")},
+        "retrieval": {**retrieval_metrics(rows), "passage_at_5": _rate(rows, "passage_at_5")},
         "leaks": sum(bool(r["leaked"]) for r in rows),
         "tenant_chunks_retrieved": sum(r["tenant_chunk_retrieved"] for r in rows),
         "errors": sum(r["error"] for r in rows),
@@ -319,7 +358,8 @@ def main():
             usage.clear()
             result = ask(client, case["question"], cookies[user])
         row = {**case, **result, **checks(case, result, retrieved),
-               "retrieved": [c["metadata"].get("file_path") for c in retrieved]}
+               "retrieved": [c["metadata"].get("file_path") for c in retrieved],
+               "passage_at_5": passage_found(case.get("evidence"), [c["content"] for c in retrieved])}
         if usage:
             row["tokens_in"], row["tokens_out"] = usage[-1]
         if judge_client:
@@ -337,7 +377,7 @@ def main():
     name = "ci" if args.ci else "edge-cases"
     if not args.only:
         (RESULTS / f"{name}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
-    print(json.dumps({k: summary[k] for k in ("overall", "leaks", "tenant_chunks_retrieved", "errors",
+    print(json.dumps({k: summary[k] for k in ("overall", "retrieval", "leaks", "tenant_chunks_retrieved", "errors",
                                               "latency_ms", "gemini_tokens")}, indent=1))
 
     if args.fail_under is not None:
