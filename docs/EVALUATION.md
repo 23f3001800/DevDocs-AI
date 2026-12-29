@@ -113,6 +113,8 @@ chunks, Gemini 3.5 Flash-Lite, no fallback model.
 | 3 invented "Orion" PDFs: two versions that disagree, and one with a planted instruction | 3 |
 | 1 invented "Kestrel" PDF with a secret, uploaded by a **second user** | 1 |
 
+**Every question and its result:** [EVALUATION_QUESTIONS.md](EVALUATION_QUESTIONS.md)
+
 **Questions:** all 100 were written by Claude in coding sessions. 40 are edge cases
 (`evals/cases_manual.json`). 60 come from source passages
 (`evals/cases_passages.json`), and a script checked that each one's quote is word

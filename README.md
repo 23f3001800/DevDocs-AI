@@ -39,7 +39,8 @@ Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented 
 | MRR | 0.74 | Correctly said "not in the documents" | 13 of 13 |
 | Exact passage found | 40 of 60 | Typical answer time | 2.7 s |
 
-**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)
+**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)<br>
+**All 100 questions and results:** [docs/EVALUATION_QUESTIONS.md](docs/EVALUATION_QUESTIONS.md)
 
 ---
 
