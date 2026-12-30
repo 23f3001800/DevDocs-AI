@@ -2,6 +2,8 @@
 
 **Ask questions about any GitHub repo, docs site or PDF, and get streamed answers with their sources. No sign-up.**
 
+**[Try it live →](https://d21dv5c3bnqsc.cloudfront.net)** 5 free questions a day.
+
 [![CI/CD](https://github.com/23f3001800/DevDocs-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/23f3001800/DevDocs-AI/actions) [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python)](https://python.org) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 | Demo | Architecture |
@@ -39,7 +41,8 @@ Tested end to end on a FastAPI repo, three RFC PDFs, six web pages and invented 
 | MRR | 0.74 | Correctly said "not in the documents" | 13 of 13 |
 | Exact passage found | 40 of 60 | Typical answer time | 2.7 s |
 
-**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)
+**What they mean, every failure and the limits:** [docs/EVALUATION.md](docs/EVALUATION.md)<br>
+**All 100 questions and results:** [docs/EVALUATION_QUESTIONS.md](docs/EVALUATION_QUESTIONS.md)
 
 ---
 
@@ -128,11 +131,9 @@ The app uses **about 735 MB of RAM** before any documents (the keyword index add
 | Host | Free RAM | Fits? | Notes |
 |---|---|---|---|
 | Hugging Face Spaces (Docker) | 16 GB, 2 vCPU | ✅ with PRO | Docker Spaces need a PRO subscription (free accounts get HTTP 402). `python scripts/deploy_hf_space.py` deploys it. |
+| **AWS EC2** (`t3.small`) | 2 GB | ✅ in use | Runs the live demo behind CloudFront (HTTPS). Data stays on the server's disk. About $25 a month, paid from free-plan credits. |
 | Google Cloud Run | set per service (1 GiB+) | ✅ | Free monthly allowance, but needs a billing account; scales to zero, so the first request after idle waits for the models to load. |
-| Render (`render.yaml`) | 512 MB | ❌ on free/starter | The blueprint works as-is on the paid `standard` plan (2 GB). |
 | Koyeb / Railway / Fly | ≤ 512 MB or trial credit | ❌ | |
-
-**Render:** Dashboard → New → Blueprint → select this repo. `render.yaml` builds the Dockerfile, generates `SESSION_SECRET`, and prompts for `GOOGLE_API_KEY` and `OPENROUTER_API_KEY`. Change `plan: free` to `standard` before deploying, or the service will hit the 512 MB limit.
 
 </details>
 
