@@ -2,7 +2,7 @@
 
 **Ask questions about any GitHub repo, docs site or PDF, and get streamed answers with their sources. No sign-up.**
 
-**[Try it live →](https://d21dv5c3bnqsc.cloudfront.net)** Online 9 am to 9 pm India time (UTC+5:30), 5 free questions a day.
+**[Try it live →](https://d21dv5c3bnqsc.cloudfront.net)** 5 free questions a day.
 
 [![CI/CD](https://github.com/23f3001800/DevDocs-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/23f3001800/DevDocs-AI/actions) [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python)](https://python.org) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -131,7 +131,7 @@ The app uses **about 735 MB of RAM** before any documents (the keyword index add
 | Host | Free RAM | Fits? | Notes |
 |---|---|---|---|
 | Hugging Face Spaces (Docker) | 16 GB, 2 vCPU | ✅ with PRO | Docker Spaces need a PRO subscription (free accounts get HTTP 402). `python scripts/deploy_hf_space.py` deploys it. |
-| **AWS EC2** (`t3.small`) | 2 GB | ✅ in use | Runs the live demo behind CloudFront (HTTPS). Data stays on the server's disk. Runs 9 am to 9 pm India time, about $15 a month, paid from free-plan credits. |
+| **AWS EC2** (`t3.small`) | 2 GB | ✅ in use | Runs the live demo behind CloudFront (HTTPS). Data stays on the server's disk. About $25 a month, paid from free-plan credits. |
 | Google Cloud Run | set per service (1 GiB+) | ✅ | Free monthly allowance, but needs a billing account; scales to zero, so the first request after idle waits for the models to load. |
 | Koyeb / Railway / Fly | ≤ 512 MB or trial credit | ❌ | |
 
