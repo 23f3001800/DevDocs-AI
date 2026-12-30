@@ -202,3 +202,22 @@ def test_source_line_is_hidden_even_with_punctuation_after_it(ending):
     shown = trailer.feed("Every two weeks ") + trailer.feed("[[SOURCES: 1, 2]]" + ending)
     rest, numbers = trailer.finish()
     assert shown + rest == "Every two weeks" and numbers == [1, 2]
+
+
+@pytest.mark.parametrize(
+    "answer, shown, numbers",
+    [
+        ("In env vars [[SOURCES: 1, 2]].\n\n[[SOURCES: 1, 2]]", "In env vars.", [1, 2]),
+        ("First [[SOURCES: 2]]. Second.\n[[SOURCES: 1]].", "First. Second.", [2, 1]),
+        ("Use a [[SOURCES: 3]] and more text.", "Use a and more text.", [3]),
+        ("Index a[[0]] here.\n[[SOURCES: 1]]", "Index a[[0]] here.", [1]),
+    ],
+)
+def test_source_tags_inside_the_answer_are_hidden(answer, shown, numbers):
+    from app.chain import _TrailerFilter
+
+    trailer = _TrailerFilter()
+    streamed = "".join(trailer.feed(answer[i:i + 5]) for i in range(0, len(answer), 5))
+    rest, found = trailer.finish()
+    assert streamed + rest == shown
+    assert found == numbers

@@ -92,6 +92,8 @@ Rules:
 # The trailer the model ends a grounded answer with (rule 8 above). The user
 # never sees it: it decides which sources are shown.
 _TRAILER = re.compile(r"\[\[\s*SOURCES\s*:\s*([^\]]*)\]\][\s.)*_`]*$", re.IGNORECASE)
+# The model sometimes also cites inside a sentence: "... variables [[SOURCES: 1]]."
+_SOURCE_TAG = re.compile(r"\s*\[\[\s*SOURCES\s*:\s*([^\]]*)\]\]", re.IGNORECASE)
 
 
 class _TrailerFilter:
@@ -118,11 +120,13 @@ class _TrailerFilter:
     def finish(self) -> tuple[str, list[int] | None]:
         """(remaining text, chunk numbers). Numbers are None without a trailer,
         and [] for [[SOURCES: none]]."""
-        match = _TRAILER.search(self.held)
-        if not match:
+        tags = _SOURCE_TAG.findall(self.held)
+        if not tags:
             return self.held, None
-        numbers = [int(n) for n in re.findall(r"\d+", match.group(1))]
-        return self.held[: match.start()].rstrip(), numbers
+        numbers = list(dict.fromkeys(int(n) for n in re.findall(r"\d+", " ".join(tags))))
+        match = _TRAILER.search(self.held)
+        text = self.held[: match.start()].rstrip() if match else self.held
+        return _SOURCE_TAG.sub("", text), numbers
 
 
 def _cited_sources(numbers: list[int] | None, sources: list[str]) -> list[str]:
